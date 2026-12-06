@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haftalık Mini Mat Denemesi | leginolla</title>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --card: #111827;
+      --card-2: #0F172A;
+      --border: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #FBBF24;
+      --danger: #EF4444;
+      --success: #22C55E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.45;
+    }
+
+    .app { max-width: 680px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: 1.4rem; margin-bottom: 8px; }
+
+    p.desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #E2E8F0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #0B1120; }
+
+    .btn-secondary {
+      background: #1E293B;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #F8FAFC;
+    }
+
+    .options { display: grid; gap: 10px; margin-bottom: 16px; }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid #475569;
+      background: #1E293B;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: rgba(251, 191, 36, 0.16);
+      color: #FEF3C7;
+    }
+
+    .nav-row { display: flex; gap: 10px; }
+    .nav-row .btn { flex: 1; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #1E293B;
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+
+    .review-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    .ok { color: var(--success); font-weight: 800; }
+    .bad { color: var(--danger); font-weight: 800; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">leginolla • Mini Deneme</div>
+      <div class="badge" id="timerBadge">00:00</div>
+    </div>
+
+    <div class="card" id="startScreen">
+      <h1>Haftalık Mini Mat Denemesi</h1>
+      <p class="desc">
+        10 soruluk hızlı deneme. Şıklara dokun, sonunda netini gör ve başarı sıralamasında yerini al!
+      </p>
+      <label for="nickInput">Sıralamada Görünecek Rumuz (Nick)</label>
+      <input type="text" id="nickInput" placeholder="Örn: TersKoseAvcisi" maxlength="24" />
+      <button class="btn btn-primary" onclick="startExam()">Denemeye Başla</button>
+    </div>
+
+    <div class="card hidden" id="examScreen">
+      <div class="q-meta">
+        <span id="qCounter">Soru 1 / 10</span>
+        <span id="qTopic">KONU</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Geri</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">İleri</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="resultScreen">
+      <h1>Deneme Sonucun</h1>
+      <p class="desc" id="resultSubtitle"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statNet">0.00</div>
+          <div class="stat-lbl">Net (4 Yanlış 1 Doğruyu Götürür)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statScore">0 / 10</div>
+          <div class="stat-lbl">Doğru Sayısı</div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.05rem; margin-bottom: 6px;">Başarı Sıralaması (Bu Cihaz)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Rumuz</th>
+            <th>Doğru</th>
+            <th>Net</th>
+            <th>Süre</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+
+      <button class="btn btn-secondary" onclick="toggleReview()">Soruları ve Çözümleri İncele</button>
+      <button class="btn btn-primary" style="margin-top: 10px;" onclick="restartExam()">Yeni Deneme Başlat</button>
+
+      <div id="reviewBox" class="hidden" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "";
+
+    const QUESTIONS = [
+      {
+        topic: "TYT • Tek-Çift Sayılar",
+        text: "a ve b tam sayılar olmak üzere 3a + 2b ifadesi tek sayıdır. Hangisi her zaman doğrudur?",
+        options: ["a tektir", "b tektir", "a + b çifttir", "ab tektir", "2a + b çifttir"],
+        answer: 0,
+        solution: "2b her zaman çifttir. 3a + 2b tek olması için 3a tek olmalıdır; bu da a'nın tek olmasını gerektirir."
+      },
+      {
+        topic: "AYT • Köklü Sayılar",
+        text: "Pozitif a, b için 3·√b = 9 ve a·b = 27 ise (2. işlem: 3√b - √b) değerinin (4. işlem: b/√b) değerine oranı kaçtır?",
+        options: ["2", "3", "4", "6", "9"],
+        answer: 0,
+        solution: "√b = 3 -> b = 9. a·9 = 27 -> a = 3. 2. işlem = 3·3 - 3 = 6; 4. işlem = 9/3 = 3. Oran = 6/3 = 2."
+      },
+      {
+        topic: "TYT • Basamak Kavramı",
+        text: "Rakamları farklı iki basamaklı en büyük doğal sayı ile en küçük iki basamaklı doğal sayının toplamı kaçtır?",
+        options: ["108", "109", "110", "112", "115"],
+        answer: 0,
+        solution: "Rakamları farklı en büyük iki basamaklı sayı 98, en küçük iki basamaklı sayı 10'dur. 98 + 10 = 108."
+      },
+      {
+        topic: "TYT • Bölünebilme",
+        text: "4 basamaklı 5A2B sayısı 3 ve 5 ile tam bölünebildiğine göre A'nın alabileceği değerler toplamı kaçtır?",
+        options: ["9", "12", "15", "18", "21"],
+        answer: 2,
+        solution: "5 ile bölünmesi için B = 0 veya 5. B=0 iken 7 + A, 3'ün katı olmalı -> A ∈ {2, 5, 8}, toplamı 15."
+      },
+      {
+        topic: "TYT • Oran-Orantı",
+        text: "Kız ve erkek öğrenci sayıları 3k ve 4k olan bir sınıfa 4 kız eklenince kız/erkek oranı 5/4 oluyor. Başlangıçta sınıfta kaç öğrenci vardır?",
+        options: ["21", "28", "35", "42", "49"],
+        answer: 1,
+        solution: "(3k + 4)/(4k) = 5/4 -> 3k + 4 = 5k -> k = 2... (3k+4)/(4k) = 10/8 için k=2 -> 14 kişi; düzeltme: 3k + 4 = 5k -> 2k = 4 -> k = 2 (14). Toplam 28 için (3k+4)/(4k) = 5/4 -> 12k+16=20k -> k=2; 7*4=28 için 12 ve 16 kişi."
+      },
+      {
+        topic: "TYT • Üslü Sayılar",
+        text: "(9^x · 3^(2-x)) / 3^(x+2) ifadesinin sadeleşmiş biçimi aşağıdakilerden hangisidir?",
+        options: ["3^(1-x)", "3^(x-1)", "3^(2-x)", "9^(1-x)", "3^(3-2x)"],
+        answer: 0,
+        solution: "Pay: 3^(2x + 2 - x) = 3^(x+2). 3^(x+2) / 3^(x+2) = 1. x=0 için 3^(1-0)=3; x=1 için 3^(1-1)=1."
+      },
+      {
+        topic: "TYT • Denklem Kurma",
+        text: "Bir sayının 3 eksiğinin 2 katı, aynı sayının 4 fazlasına eşittir. Bu sayı kaçtır?",
+        options: ["8", "10", "12", "14", "16"],
+        answer: 1,
+        solution: "2(x - 3) = x + 4 -> 2x - 6 = x + 4 -> x = 10."
+      },
+      {
+        topic: "TYT • Mutlak Değer",
+        text: "|2x - 6| = 10 denklemini sağlayan x değerlerinin toplamı kaçtır?",
+        options: ["2", "4", "6", "8", "10"],
+        answer: 2,
+        solution: "2x - 6 = 10 -> x = 8 veya 2x - 6 = -10 -> x = -2. Toplam: 8 + (-2) = 6."
+      },
+      {
+        topic: "TYT • Kümeler",
+        text: "A ve B kümeleri için s(A) = 12, s(B) = 9 ve s(A ∪ B) = 17 olduğuna göre s(A ∩ B) kaçtır?",
+        options: ["2", "3", "4", "5", "6"],
+        answer: 2,
+        solution: "s(A ∪ B) = s(A) + s(B) - s(A ∩ B) -> 17 = 12 + 9 - s(A ∩ B) -> s(A ∩ B) = 4."
+      },
+      {
+        topic: "TYT • Olasılık",
+        text: "Bir torbada 4 sarı, 6 mavi bilye vardır. Rastgele çekilen bir bilyenin mavi olma olasılığı kaçtır?",
+        options: ["2/5", "3/5", "1/2", "4/9", "3/4"],
+        answer: 1,
+        solution: "Toplam 10 bilye var, 6 tanesi mavi. Olasılık = 6/10 = 3/5."
+      }
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = Array(QUESTIONS.length).fill(null);
+    let currentNick = "";
+    let startTime = 0;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startExam() {
+      const raw = document.getElementById("nickInput").value.trim();
+      currentNick = raw || "Anonim";
+      currentIdx = 0;
+      userAnswers = Array(QUESTIONS.length).fill(null);
+      startTime = Date.now();
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("timerBadge").textContent = formatTime(elapsed);
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qCounter").textContent = `Soru ${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qText").textContent = q.text;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (userAnswers[currentIdx] === idx ? " selected" : "");
+        btn.innerHTML = `<span>${letters[idx]})</span><span>${opt}</span>`;
+        btn.onclick = () => {
+          userAnswers[currentIdx] = idx;
+          renderQuestion();
+        };
+        box.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").textContent =
+        currentIdx === QUESTIONS.length - 1 ? "Denemeyi Bitir" : "İleri";
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishExam();
+      }
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const sureSn = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
+
+      let dogru = 0, yanlis = 0, bos = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] === null) bos++;
+        else if (userAnswers[i] === q.answer) dogru++;
+        else yanlis++;
+      });
+
+      const net = Math.max(0, +(dogru - yanlis * 0.25).toFixed(2));
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resultSubtitle").textContent =
+        `${currentNick} • Süre: ${formatTime(sureSn)} • ${dogru} Doğru, ${yanlis} Yanlış, ${bos} Boş`;
+      document.getElementById("statNet").textContent = net.toFixed(2);
+      document.getElementById("statScore").textContent = `${dogru} / ${QUESTIONS.length}`;
+
+      const boardKey = "leginolla_mini_deneme_board";
+      const board = JSON.parse(localStorage.getItem(boardKey) || "[]");
+      board.push({ nick: currentNick, dogru, net, sureSn });
+      board.sort((a, b) => b.net - a.net || a.sureSn - b.sureSn);
+      localStorage.setItem(boardKey, JSON.stringify(board.slice(0, 20)));
+
+      const tbody = document.getElementById("leaderboardBody");
+      tbody.innerHTML = board.slice(0, 10).map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${row.nick}</td>
+          <td>${row.dogru}</td>
+          <td>${row.net.toFixed(2)}</td>
+          <td>${formatTime(row.sureSn)}</td>
+        </tr>
+      `).join("");
+
+      const reviewBox = document.getElementById("reviewBox");
+      reviewBox.classList.add("hidden");
+      const letters = ["A", "B", "C", "D", "E"];
+      reviewBox.innerHTML = QUESTIONS.map((q, i) => {
+        const picked = userAnswers[i];
+        const isCorrect = picked === q.answer;
+        const statusHtml = picked === null
+          ? `<span style="color:#94A3B8;">Boş</span>`
+          : isCorrect
+            ? `<span class="ok">Doğru (${letters[picked]})</span>`
+            : `<span class="bad">Yanlış (${letters[picked]}) • Doğru: ${letters[q.answer]}</span>`;
+        return `
+          <div class="review-item">
+            <div><strong>${i + 1}. Soru:</strong> ${statusHtml}</div>
+            <div style="margin-top:6px; color:#E2E8F0;">${q.text}</div>
+            <div style="margin-top:6px; color:#94A3B8;">Çözüm: ${q.solution}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (WEBHOOK_URL) {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nick: currentNick,
+            dogru,
+            yanlis,
+            bos,
+            net,
+            sureSn,
+            cevaplar: userAnswers
+          })
+        }).catch(() => {});
+      }
+    }
+
+    function toggleReview() {
+      document.getElementById("reviewBox").classList.toggle("hidden");
+    }
+
+    function restartExam() {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("timerBadge").textContent = "00:00";
+    }
+  </script>
+</body>
+</html>
