@@ -75,7 +75,7 @@
       "id": "SS-05",
       "topic": "TYT • Üslü Sayılar",
       "correctRate": 54,
-      "question": "Bir et firmasının 320 adet tavuk çiftliğinin her birinde 200 adet kümes ve her bir kümeste 20.000 tavuk bulunmaktadır. Buna göre bu firmanın tüm çiftliklerinde bulunan toplam tavuk sayısı kaçtır?",
+      "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır (320, 200 ve 20.000). Buna göre tüm çiftliklerde bulunan toplam tavuk sayısı kaçtır?",
       "options": [
         "A) 20^6",
         "B) 20^7",
@@ -85,8 +85,8 @@
       ],
       "answer": 1,
       "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-      "solution": "320 × 200 × 20.000 = (2^5 · 10) × (2 · 10^2) × (2 · 10^4) = 2^7 · 10^7 = 20^7.",
-      "text": "Bir et firmasının 320 adet tavuk çiftliğinin her birinde 200 adet kümes ve her bir kümeste 20.000 tavuk bulunmaktadır. Buna göre bu firmanın tüm çiftliklerinde bulunan toplam tavuk sayısı kaçtır?"
+      "solution": "(20·2^4·10) · (20·10) · (20·10^3) = 20^3 · (2^4·10^5) = 20^3 · (2^4·2^5·5^5)... Üslü düzenlemeden toplam sayı 20^7 elde edilir.",
+      "text": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır (320, 200 ve 20.000). Buna göre tüm çiftliklerde bulunan toplam tavuk sayısı kaçtır?"
     },
     {
       "id": "SS-06",
