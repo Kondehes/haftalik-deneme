@@ -8,100 +8,170 @@
       "topic": "TYT • Sayı Problemleri",
       "correctRate": 52,
       "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Daha sonra Mert, tarlasının hemen yanındaki 300 metrekarelik tarlayı da satın alarak ekim yapacağı alanı büyütmüştür. Yeni aldığı tarlanın da yine %30'unu buğdaya ayıran Mert, buğday ekili alanın eski duruma göre %20 arttığını fark ettiğine göre Mert'in tarlasının alanı başlangıçta kaç metrekaredir?",
-      "options": ["A) 2500", "B) 2000", "C) 1500", "D) 1000", "E) 800"],
+      "options": [
+        "A) 2500",
+        "B) 2000",
+        "C) 1500",
+        "D) 1000",
+        "E) 800"
+      ],
       "answer": 2,
       "trap": "Yeni eklenen 300 m²'nin %30'unu (90 m²) buğday artışına eklemeyi unutmak.",
-      "solution": "Başlangıç alanı A ise buğday 0,3A olur. 300 m²'nin %30'u = 90 m² eklenince 0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
+      "solution": "Başlangıç alanı A ise buğday 0,3A olur. 300 m²'nin %30'u = 90 m² eklenince 0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500.",
+      "text": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Daha sonra Mert, tarlasının hemen yanındaki 300 metrekarelik tarlayı da satın alarak ekim yapacağı alanı büyütmüştür. Yeni aldığı tarlanın da yine %30'unu buğdaya ayıran Mert, buğday ekili alanın eski duruma göre %20 arttığını fark ettiğine göre Mert'in tarlasının alanı başlangıçta kaç metrekaredir?"
     },
     {
       "id": "SS-02",
       "topic": "TYT • Sayı Problemleri",
       "correctRate": 55,
       "question": "Bir hayvan barınağındaki hayvanların %60'ı köpek, %40'ı kedidir. Bir süre sonra bazı köpekler sahiplendirilip yerlerine sahiplendirilen köpek sayısı kadar kedi alınmıştır. Bu değişiklik sonunda barınaktaki köpek ve kedi sayısı eşit hale gelmiştir. Buna göre kedi sayısı başlangıca göre yüzde kaç artmıştır?",
-      "options": ["A) 20", "B) 25", "C) 30", "D) 35", "E) 40"],
+      "options": [
+        "A) 20",
+        "B) 25",
+        "C) 30",
+        "D) 35",
+        "E) 40"
+      ],
       "answer": 1,
       "trap": "Artış yüzdesini başlangıçtaki kedi sayısına (40k) değil toplam hayvan sayısına (100k) oranlamak.",
-      "solution": "60k - x = 40k + x => x = 10k. Kedi sayısı 40k'dan 50k'ya çıktığı için artış oranı 10k / 40k = %25'tir."
+      "solution": "60k - x = 40k + x => x = 10k. Kedi sayısı 40k'dan 50k'ya çıktığı için artış oranı 10k / 40k = %25'tir.",
+      "text": "Bir hayvan barınağındaki hayvanların %60'ı köpek, %40'ı kedidir. Bir süre sonra bazı köpekler sahiplendirilip yerlerine sahiplendirilen köpek sayısı kadar kedi alınmıştır. Bu değişiklik sonunda barınaktaki köpek ve kedi sayısı eşit hale gelmiştir. Buna göre kedi sayısı başlangıca göre yüzde kaç artmıştır?"
     },
     {
       "id": "SS-03",
       "topic": "TYT • Sayı Problemleri",
       "correctRate": 36,
       "question": "Bir parkta oturan 6 arkadaş hacim ölçüleri 500 ml olan büyük boy, 300 ml olan orta boy ve x ml olan küçük boy limonatalardan her bir kişi istediği boyda bir limonata sipariş etmiştir. Toplamda 2020 ml limonata siparişi veren bu 6 arkadaştan dördünün verdiği siparişin toplam hacmi ikisinin verdiği siparişin toplam hacminden 20 ml fazladır. Buna göre x kaç olabilir?",
-      "options": ["A) 200", "B) 180", "C) 280", "D) 240", "E) 250"],
+      "options": [
+        "A) 200",
+        "B) 180",
+        "C) 280",
+        "D) 240",
+        "E) 250"
+      ],
       "answer": 3,
       "trap": "İki kişinin toplamını 1000 ml bulup kalan dört kişinin toplamını 1020 ml'ye eşitlemeyi atlamak.",
-      "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000 (500+500) ve S4 = 1020. Kalan 4 kişiden biri 300 ml, üçü x ml seçerse 300 + 3x = 1020 => x = 240."
+      "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000 (500+500) ve S4 = 1020. Kalan 4 kişiden biri 300 ml, üçü x ml seçerse 300 + 3x = 1020 => x = 240.",
+      "text": "Bir parkta oturan 6 arkadaş hacim ölçüleri 500 ml olan büyük boy, 300 ml olan orta boy ve x ml olan küçük boy limonatalardan her bir kişi istediği boyda bir limonata sipariş etmiştir. Toplamda 2020 ml limonata siparişi veren bu 6 arkadaştan dördünün verdiği siparişin toplam hacmi ikisinin verdiği siparişin toplam hacminden 20 ml fazladır. Buna göre x kaç olabilir?"
     },
     {
       "id": "SS-04",
       "topic": "TYT • Çarpanlara Ayırma",
       "correctRate": 49,
       "question": "x ve y birer gerçek sayı olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
-      "options": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 5"],
+      "options": [
+        "A) 1",
+        "B) 2",
+        "C) 3",
+        "D) 4",
+        "E) 5"
+      ],
       "answer": 2,
       "trap": "x + y = 1 ve x·y = -1 bulduktan sonra (x + y)² açılımında -2xy işaretini karıştırmak.",
-      "solution": "(x - y)(x + y - 1) = 0; x = y gerçek sayılarda x·y = -1 ile çelişir. x + y = 1 ise x² + y² = (x + y)² - 2xy = 1 - 2(-1) = 3."
+      "solution": "(x - y)(x + y - 1) = 0; x = y gerçek sayılarda x·y = -1 ile çelişir. x + y = 1 ise x² + y² = (x + y)² - 2xy = 1 - 2(-1) = 3.",
+      "text": "x ve y birer gerçek sayı olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?"
     },
     {
       "id": "SS-05",
       "topic": "TYT • Üslü Sayılar",
       "correctRate": 54,
       "question": "Bir et firmasının 320 adet tavuk çiftliğinin her birinde 200 adet kümes ve her bir kümeste 20.000 tavuk bulunmaktadır. Buna göre bu firmanın tüm çiftliklerinde bulunan toplam tavuk sayısı kaçtır?",
-      "options": ["A) 20^6", "B) 20^7", "C) 2·20^7", "D) 5·20^7", "E) 20^8"],
+      "options": [
+        "A) 20^6",
+        "B) 20^7",
+        "C) 2·20^7",
+        "D) 5·20^7",
+        "E) 20^8"
+      ],
       "answer": 1,
       "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-      "solution": "320 × 200 × 20.000 = (2^5 · 10) × (2 · 10^2) × (2 · 10^4) = 2^7 · 10^7 = 20^7."
+      "solution": "320 × 200 × 20.000 = (2^5 · 10) × (2 · 10^2) × (2 · 10^4) = 2^7 · 10^7 = 20^7.",
+      "text": "Bir et firmasının 320 adet tavuk çiftliğinin her birinde 200 adet kümes ve her bir kümeste 20.000 tavuk bulunmaktadır. Buna göre bu firmanın tüm çiftliklerinde bulunan toplam tavuk sayısı kaçtır?"
     },
     {
       "id": "SS-06",
       "topic": "TYT • Mutlak Değer",
       "correctRate": 47,
       "question": "Her sorusu 10 puan değerinde 10 soruluk matematik sınavına giren Ulaş ile sınavı kontrol eden öğretmeni arasında şöyle bir konuşma geçiyor: Öğretmen: İlk 7 soruda toplam 56 puan aldın. Ulaş: Kalan 3 soruda umarım hatam yoktur. Buna göre Ulaş'ın 10 soruluk matematik sınavının sonucunun tüm değerlerini gösteren eşitsizlik aşağıdakilerden hangisidir?",
-      "options": ["A) |x - 78| ≤ 10", "B) |x - 71| ≤ 15", "C) |x - 22| ≤ 10", "D) |x - 78| ≤ 22", "E) |x - 56| ≤ 38"],
+      "options": [
+        "A) |x - 78| ≤ 10",
+        "B) |x - 71| ≤ 15",
+        "C) |x - 22| ≤ 10",
+        "D) |x - 78| ≤ 22",
+        "E) |x - 56| ≤ 38"
+      ],
       "answer": 1,
       "trap": "Kalan 3 sorudan en fazla 30 puan gelebileceğini gözden kaçırmak.",
-      "solution": "Alınabilecek en düşük puan 56, en yüksek puan 56 + 30 = 86'dır. Orta nokta 71, yarıçap 15 => |x - 71| ≤ 15."
+      "solution": "Alınabilecek en düşük puan 56, en yüksek puan 56 + 30 = 86'dır. Orta nokta 71, yarıçap 15 => |x - 71| ≤ 15.",
+      "text": "Her sorusu 10 puan değerinde 10 soruluk matematik sınavına giren Ulaş ile sınavı kontrol eden öğretmeni arasında şöyle bir konuşma geçiyor: Öğretmen: İlk 7 soruda toplam 56 puan aldın. Ulaş: Kalan 3 soruda umarım hatam yoktur. Buna göre Ulaş'ın 10 soruluk matematik sınavının sonucunun tüm değerlerini gösteren eşitsizlik aşağıdakilerden hangisidir?"
     },
     {
       "id": "SS-07",
       "topic": "TYT • Mutlak Değer",
       "correctRate": 44,
       "question": "Gri, turuncu ve mavi renkli bölümlerden oluşan yolda mavi renkli kısımdaki bir aracın A bölgesine uzaklığı a (|a - 200| ≤ 50) ve B bölgesine uzaklığı b (|b - 140| ≤ 40) eşitsizliklerini sağlamaktadır. Buna göre A bölgesi ile B bölgesi arasındaki uzaklığı belirten tüm değerleri sağlayan eşitsizlik aşağıdakilerden hangisidir?",
-      "options": ["A) |x - 90| ≤ 340", "B) |x - 340| ≤ 100", "C) |x - 340| ≤ 90", "D) |x - 100| ≤ 340", "E) |x - 330| ≤ 100"],
+      "options": [
+        "A) |x - 90| ≤ 340",
+        "B) |x - 340| ≤ 100",
+        "C) |x - 340| ≤ 90",
+        "D) |x - 100| ≤ 340",
+        "E) |x - 330| ≤ 100"
+      ],
       "answer": 2,
       "trap": "Alt ve üst sınırları toplamak yerine merkez ve yarıçapları yanlış birleştirmek.",
-      "solution": "150 ≤ a ≤ 250 ve 100 ≤ b ≤ 180 => x = a + b için 250 ≤ x ≤ 430. Orta nokta 340, yarıçap 90 => |x - 340| ≤ 90."
+      "solution": "150 ≤ a ≤ 250 ve 100 ≤ b ≤ 180 => x = a + b için 250 ≤ x ≤ 430. Orta nokta 340, yarıçap 90 => |x - 340| ≤ 90.",
+      "text": "Gri, turuncu ve mavi renkli bölümlerden oluşan yolda mavi renkli kısımdaki bir aracın A bölgesine uzaklığı a (|a - 200| ≤ 50) ve B bölgesine uzaklığı b (|b - 140| ≤ 40) eşitsizliklerini sağlamaktadır. Buna göre A bölgesi ile B bölgesi arasındaki uzaklığı belirten tüm değerleri sağlayan eşitsizlik aşağıdakilerden hangisidir?"
     },
     {
       "id": "SS-08",
       "topic": "TYT • İşlem",
       "correctRate": 58,
       "question": "Gerçek sayılar kümesinde ⊙ işlemi her x ve y gerçek sayısı için x ⊙ y = 4 - x·y biçiminde tanımlanıyor. Buna göre (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a sayısı kaçtır?",
-      "options": ["A) -4", "B) -1", "C) 4", "D) 5", "E) 7"],
+      "options": [
+        "A) -4",
+        "B) -1",
+        "C) 4",
+        "D) 5",
+        "E) 7"
+      ],
       "answer": 3,
       "trap": "5 ⊙ (a - 7) ifadesinde eksi işaretini parantez içine dağıtmayı unutmak.",
-      "solution": "2 ⊙ 3 = 4 - 6 = -2. (-2) ⊙ a = 4 + 2a ve 5 ⊙ (a - 7) = 4 - 5a + 35 = 39 - 5a => 7a = 35 => a = 5."
+      "solution": "2 ⊙ 3 = 4 - 6 = -2. (-2) ⊙ a = 4 + 2a ve 5 ⊙ (a - 7) = 4 - 5a + 35 = 39 - 5a => 7a = 35 => a = 5.",
+      "text": "Gerçek sayılar kümesinde ⊙ işlemi her x ve y gerçek sayısı için x ⊙ y = 4 - x·y biçiminde tanımlanıyor. Buna göre (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a sayısı kaçtır?"
     },
     {
       "id": "SS-09",
       "topic": "TYT • EBOB - EKOK",
       "correctRate": 39,
       "question": "a, b ve c sayma sayıları olmak üzere EKOK(a,b) = 210 ve EKOK(a,c) = 120 eşitlikleri veriliyor. Buna göre EKOK(b,c) ifadesinin alabileceği kaç farklı değer vardır?",
-      "options": ["A) 1", "B) 12", "C) 8", "D) 4", "E) 6"],
+      "options": [
+        "A) 1",
+        "B) 12",
+        "C) 8",
+        "D) 4",
+        "E) 6"
+      ],
       "answer": 3,
       "trap": "Ortak a sayısının 2 ve 3 asal çarpanlarının alabileceği üs durumlarını eksik saymak.",
-      "solution": "210 = 2·3·5·7 ve 120 = 2^3·3·5 olduğundan 2'nin üssü için 2 durum, 3'ün üssü için 2 durum vardır: 2 × 2 = 4 farklı değer."
+      "solution": "210 = 2·3·5·7 ve 120 = 2^3·3·5 olduğundan 2'nin üssü için 2 durum, 3'ün üssü için 2 durum vardır: 2 × 2 = 4 farklı değer.",
+      "text": "a, b ve c sayma sayıları olmak üzere EKOK(a,b) = 210 ve EKOK(a,c) = 120 eşitlikleri veriliyor. Buna göre EKOK(b,c) ifadesinin alabileceği kaç farklı değer vardır?"
     },
     {
       "id": "SS-10",
       "topic": "TYT • Basamak Kavramı",
       "correctRate": 48,
       "question": "Çember içindeki A sembolü, üç basamaklı A doğal sayısının her bir rakamını 9'a tamamlayarak elde edilen üç basamaklı yeni doğal sayıyı ifade etmektedir (Örneğin çember içinde 196 = 803). Buna göre çember içinde 436 + çember içinde n = çember içinde 288 eşitliğini sağlayan n sayısı kaçtır?",
-      "options": ["A) 148", "B) 248", "C) 651", "D) 751", "E) 851"],
+      "options": [
+        "A) 148",
+        "B) 248",
+        "C) 651",
+        "D) 751",
+        "E) 851"
+      ],
       "answer": 4,
       "trap": "Bulunan 148 değerini tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
-      "solution": "563 + çember(n) = 711 => çember(n) = 148 => n sayısının rakamları 9'a tamamlanırsa n = 851 bulunur."
+      "solution": "563 + çember(n) = 711 => çember(n) = 148 => n sayısının rakamları 9'a tamamlanırsa n = 851 bulunur.",
+      "text": "Çember içindeki A sembolü, üç basamaklı A doğal sayısının her bir rakamını 9'a tamamlayarak elde edilen üç basamaklı yeni doğal sayıyı ifade etmektedir (Örneğin çember içinde 196 = 803). Buna göre çember içinde 436 + çember içinde n = çember içinde 288 eşitliğini sağlayan n sayısı kaçtır?"
     }
   ]
 }

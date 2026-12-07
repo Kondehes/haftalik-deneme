@@ -869,7 +869,7 @@
 
       document.getElementById("qTopic").textContent = q.topic;
       document.getElementById("qCounter").textContent = `Soru ${currentIndex + 1} / ${QUESTIONS.length}`;
-      document.getElementById("qText").textContent = q.text;
+      document.getElementById("qText").textContent = (q.text || q.question || q.soru || "");
 
       const box = document.getElementById("optionsBox");
       box.innerHTML = "";
