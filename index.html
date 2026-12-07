@@ -1787,5 +1787,98 @@
 })();
 </script>
 <!-- /LEGİNOLLA LİNK & HAVUZ MOTORU -->
+<!-- LEGİNOLLA SORU BAĞLAYICI -->
+<script>
+(function() {
+  async function getPoolSafe() {
+    if (window.__leginollaPoolData && Array.isArray(window.__leginollaPoolData.questions)) {
+      return window.__leginollaPoolData;
+    }
+    try {
+      const r = await fetch("./pool.json?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        window.__leginollaPoolData = d;
+        return d;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function normalizeQuestion(raw, idx) {
+    const opts = Array.isArray(raw.options) && raw.options.length
+      ? raw.options
+      : ["A) 1. şık", "B) 2. şık", "C) 3. şık", "D) 4. şık", "E) 5. şık"];
+    const ansIdx = typeof raw.answer === "number" ? raw.answer : 0;
+    return {
+      id: raw.id || ("EB-" + String(idx + 1).padStart(2, "0")),
+      topic: raw.topic || "TYT Matematik",
+      question: raw.question,
+      text: raw.question,
+      stem: raw.question,
+      options: opts,
+      choices: opts,
+      answer: ansIdx,
+      correct: ansIdx,
+      correctIndex: ansIdx,
+      trap: raw.trap || "",
+      solution: raw.solution || "",
+      explanation: raw.solution || "",
+      correctRate: raw.correctRate || 42,
+      rate: raw.correctRate || 42
+    };
+  }
+
+  async function applyPoolExamByCode(codeUpper) {
+    const pool = await getPoolSafe();
+    if (!pool) return;
+    const exam = (pool.exams && pool.exams[codeUpper]) || null;
+    const qMap = new Map((pool.questions || []).map((q) => [String(q.id), q]));
+
+    let selectedRaw = [];
+    if (exam && Array.isArray(exam.questionIds) && exam.questionIds.length) {
+      selectedRaw = exam.questionIds.map((id) => qMap.get(String(id))).filter(Boolean).slice(0, 10);
+    } else if (codeUpper === "MESSI") {
+      const v64Ids = ["EB-02", "EB-06", "EB-09", "EB-12", "EB-18", "EB-27", "EB-47", "EB-51", "EB-84", "EB-97"];
+      selectedRaw = v64Ids.map((id) => qMap.get(id)).filter(Boolean);
+    }
+
+    if (!selectedRaw.length) return;
+    const normList = selectedRaw.map(normalizeQuestion);
+    window.__leginollaCurrentExamQuestions = normList;
+
+    if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) {
+      QUESTIONS.splice(0, QUESTIONS.length, ...normList);
+    }
+    if (Array.isArray(window.QUESTIONS)) {
+      window.QUESTIONS.splice(0, window.QUESTIONS.length, ...normList);
+    }
+    if (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions)) {
+      currentQuestions.splice(0, currentQuestions.length, ...normList);
+    }
+
+    // Eger sayfa icinde soru cizen bir fonksiyon varsa tetikle
+    ["renderQuestion", "renderQuestions", "showQuestion", "loadQuestion", "renderExam"].forEach((fnName) => {
+      if (typeof window[fnName] === "function") {
+        try { window[fnName](0); } catch (_) { try { window[fnName](); } catch (_) {} }
+      }
+    });
+  }
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
+    const inp = document.getElementById("accessCode");
+    const val = inp ? (inp.value || "").trim().toUpperCase() : "";
+    if (val) {
+      await applyPoolExamByCode(val);
+      setTimeout(() => applyPoolExamByCode(val), 150);
+    }
+  }, true);
+
+  getPoolSafe();
+})();
+</script>
+<!-- /LEGİNOLLA SORU BAĞLAYICI -->
 </body>
 </html>
