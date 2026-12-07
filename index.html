@@ -1518,8 +1518,16 @@
 <!-- LEGİNOLLA RAPOR KARTI -->
 <script>
 (function() {
-  const startMs = Date.now();
-  let finalSec = null;
+  const STORAGE_KEY = "leginolla_last_exam_sec_v1";
+  let examStartMs = null;
+  let lockedSec = null;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && !Number.isNaN(Number(saved)) && Number(saved) > 0) {
+      lockedSec = Number(saved);
+    }
+  } catch (_) {}
 
   const quotes = [
     "Bugün çözdüğün her tuzaklı soru, sınav gününde cebinde hazır duran bir kozdur.",
@@ -1542,6 +1550,24 @@
     const min = Math.floor(total / 60);
     const rem = total % 60;
     return min > 0 ? `${min} dk ${rem} sn` : `${rem} sn`;
+  }
+
+  function startExamClock() {
+    examStartMs = Date.now();
+    lockedSec = null;
+  }
+
+  function finishExamClock() {
+    if (examStartMs) {
+      const diff = Math.max(1, Math.round((Date.now() - examStartMs) / 1000));
+      lockedSec = diff;
+      examStartMs = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, String(lockedSec));
+      } catch (_) {}
+    } else if (!lockedSec) {
+      lockedSec = 1;
+    }
   }
 
   function removeLegacyVideoBoxes() {
@@ -1572,7 +1598,7 @@
       : [];
 
     const count = Math.max(1, cards.length || 10);
-    const elapsed = finalSec || Math.max(1, Math.round((Date.now() - startMs) / 1000));
+    const elapsed = lockedSec || (examStartMs ? Math.max(1, Math.round((Date.now() - examStartMs) / 1000)) : 1);
     const perQuestion = elapsed / count;
 
     let card = document.getElementById("leginollaRaporKarti");
@@ -1599,12 +1625,23 @@
   }
 
   document.addEventListener("click", (ev) => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-    if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-      finalSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+    const target = ev.target;
+    if (!target) return;
+    const btn = target.closest ? target.closest("button") : null;
+    const txt = ((btn ? btn.textContent : target.textContent) || "").trim();
+
+    if (/başla|sınava gir|denemeye başla|yeni deneme|ana ekrana dön/i.test(txt)) {
+      startExamClock();
+    } else if (target.closest("label, input, [data-option], .option, .choice, .şık")) {
+      if (!examStartMs && !lockedSec) startExamClock();
     }
-    setTimeout(renderOnceIfReady, 150);
-    setTimeout(renderOnceIfReady, 500);
+
+    if (btn && /bitir|tamamla|rapor|sonuç|gönder|sınavı bitir/i.test(txt)) {
+      finishExamClock();
+    }
+
+    setTimeout(renderOnceIfReady, 120);
+    setTimeout(renderOnceIfReady, 450);
   });
 
   setInterval(renderOnceIfReady, 1500);
