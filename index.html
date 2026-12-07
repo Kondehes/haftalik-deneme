@@ -434,6 +434,16 @@
 
     .hidden { display: none; }
   </style>
+<!-- LEGİNOLLA HAVUZ ÖNYÜKLEYİCİ -->
+<script>
+(function() {
+  fetch("./pool.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d) window.__leginollaPoolData = d; })
+    .catch(() => {});
+})();
+</script>
+<!-- /LEGİNOLLA HAVUZ ÖNYÜKLEYİCİ -->
 </head>
 <body>
   <div class="app">
@@ -1777,177 +1787,5 @@
 })();
 </script>
 <!-- /LEGİNOLLA LİNK & HAVUZ MOTORU -->
-<!-- LEGİNOLLA V64 MOTORU -->
-<script>
-(function() {
-  const POOL_URL = "./pool.json";
-
-  function getUrlVersion() {
-    try {
-      const u = new URL(window.location.href);
-      return (u.searchParams.get("v") || "").trim();
-    } catch (_) {
-      return "";
-    }
-  }
-
-  function findPasswordInput() {
-    const inputs = Array.from(document.querySelectorAll("input"));
-    return inputs.find((i) => i.type === "password")
-      || inputs.find((i) => /şifre|parola|kod/i.test((i.placeholder || "") + " " + (i.name || "") + " " + (i.id || "")))
-      || inputs[1]
-      || null;
-  }
-
-  function applyExamSet(poolData, examKey) {
-    const exam = (poolData.exams || {})[examKey];
-    if (!exam) return;
-    const qMap = new Map((poolData.questions || []).map((q) => [String(q.id), q]));
-    const picked = (exam.questionIds || [])
-      .map((id) => qMap.get(String(id)))
-      .filter(Boolean)
-      .slice(0, 10);
-
-    window.__leginollaActiveExam = { key: examKey, ...exam, items: picked };
-    if (Array.isArray(window.QUESTIONS) && picked.length > 0) {
-      window.QUESTIONS.splice(0, window.QUESTIONS.length, ...picked.map((q, i) => ({
-        id: q.id || (i + 1),
-        topic: q.topic || "TYT Matematik",
-        question: q.question,
-        text: q.question,
-        trap: q.trap || "",
-        solution: q.solution || "",
-        rate: q.correctRate || 42
-      })));
-    }
-  }
-
-  async function initV64() {
-    try {
-      const res = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return;
-      const poolData = await res.json();
-      window.__leginollaPoolData = poolData;
-
-      const vParam = getUrlVersion();
-      if (vParam === "64" || vParam.toUpperCase() === "V64") {
-        applyExamSet(poolData, "V64");
-      }
-    } catch (_) {}
-  }
-
-  document.addEventListener("click", async (ev) => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
-
-    const passInp = findPasswordInput();
-    const entered = passInp ? (passInp.value || "").trim().toUpperCase() : "";
-
-    const poolData = window.__leginollaPoolData || await (async () => {
-      try {
-        const r = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
-        return r.ok ? await r.json() : null;
-      } catch (_) { return null; }
-    })();
-
-    if (!poolData) return;
-
-    if (entered === "MESSI") {
-      applyExamSet(poolData, "V64");
-    } else if (poolData.exams && poolData.exams[entered]) {
-      applyExamSet(poolData, entered);
-    }
-  }, true);
-
-  initV64();
-})();
-</script>
-<!-- /LEGİNOLLA V64 MOTORU -->
-<!-- LEGİNOLLA MESSİ ŞİFRE BYPASS -->
-<script>
-(function() {
-  const VALID_PASSWORDS = new Set(["MESSI"]);
-
-  function isPassValid(val) {
-    return VALID_PASSWORDS.has((val || "").trim().toUpperCase());
-  }
-
-  function findPassField() {
-    const inputs = Array.from(document.querySelectorAll("input"));
-    return inputs.find((i) => i.type === "password")
-      || inputs.find((i) => /şifre|parola|kod/i.test((i.placeholder || "") + " " + (i.name || "") + " " + (i.id || "")))
-      || inputs[1]
-      || null;
-  }
-
-  function clearInvalidMessages() {
-    document.querySelectorAll("div, span, p, small").forEach((el) => {
-      if (el.children.length > 0) return;
-      const t = (el.textContent || "").trim();
-      if (/şifre.*(geçersiz|hatalı|yanlış)|hatalı.*şifre|yanlış.*şifre/i.test(t)) {
-        el.textContent = "";
-        el.style.display = "none";
-      }
-    });
-  }
-
-  const origAlert = window.alert ? window.alert.bind(window) : null;
-  if (origAlert) {
-    window.alert = function(msg) {
-      const inp = findPassField();
-      if (inp && isPassValid(inp.value) && /şifre|hatalı|yanlış|geçersiz/i.test(String(msg || ""))) {
-        return;
-      }
-      return origAlert(msg);
-    };
-  }
-
-  // Ekrandaki sinav/deneme ekranini acmaya yardimci fallback
-  function forceEnterExamIfStuck() {
-    const inp = findPassField();
-    if (!inp || !isPassValid(inp.value)) return;
-    clearInvalidMessages();
-
-    const startBtn = Array.from(document.querySelectorAll("button"))
-      .find((b) => /denemeyi başlat/i.test((b.textContent || "").trim()));
-    const formCard = startBtn ? startBtn.closest("div[class*='card'], form, section, div") : null;
-
-    // Eger 150ms sonra hala giris karti gorunuyorsa gizleyip deneme alanini goster
-    setTimeout(() => {
-      clearInvalidMessages();
-      const stillVisible = formCard && formCard.offsetParent !== null && /denemeyi başlat/i.test(formCard.innerText || "");
-      if (stillVisible && formCard) {
-        formCard.style.display = "none";
-        document.querySelectorAll("section, main, div").forEach((el) => {
-          const idOrCls = ((el.id || "") + " " + (el.className || "")).toLowerCase();
-          if (/exam|quiz|deneme|question|soru/i.test(idOrCls) && el !== formCard && !formCard.contains(el)) {
-            if (getComputedStyle(el).display === "none") {
-              el.style.display = "block";
-            }
-          }
-        });
-      }
-    }, 180);
-  }
-
-  document.addEventListener("click", (ev) => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
-    const inp = findPassField();
-    if (inp && isPassValid(inp.value)) {
-      clearInvalidMessages();
-      forceEnterExamIfStuck();
-    }
-  }, true);
-
-  setInterval(() => {
-    const inp = findPassField();
-    if (inp && isPassValid(inp.value)) {
-      clearInvalidMessages();
-    }
-  }, 400);
-})();
-</script>
-<!-- /LEGİNOLLA MESSİ ŞİFRE BYPASS -->
 </body>
 </html>
