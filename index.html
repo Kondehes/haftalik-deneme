@@ -834,6 +834,7 @@
       document.getElementById("copyMsg").textContent = "";
 
       saveScore(rawNet);
+      if (typeof loadLiveLeaderboard === "function") { loadLiveLeaderboard(); }
       if (typeof sendResultToSheet === "function") {
         const safeNet = (typeof rawNet === "number" && !Number.isNaN(rawNet)) ? Number(rawNet.toFixed(2)) : 0;
         const safeCorrect = (typeof correct === "number" && !Number.isNaN(correct)) ? correct : 0;
