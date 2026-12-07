@@ -836,13 +836,19 @@
 
       saveScore(rawNet);
       if (typeof sendResultToSheet === "function") {
+        const safeNet = (typeof rawNet === "number" && !Number.isNaN(rawNet)) ? Number(rawNet.toFixed(2)) : 0;
+        const safeCorrect = (typeof correct === "number" && !Number.isNaN(correct)) ? correct : 0;
+        const safeWrong = (typeof wrong === "number" && !Number.isNaN(wrong)) ? wrong : 0;
+        const safeBlank = (typeof blank === "number" && !Number.isNaN(blank)) ? blank : 0;
+        const safeName = (typeof playerName === "string" && playerName.trim()) ? playerName.trim() : ((document.getElementById("playerName")?.value || "").trim() || "Anonim");
+        const safeCode = (typeof accessCodeUsed === "string" && accessCodeUsed.trim()) ? accessCodeUsed.trim() : ((document.getElementById("accessCode")?.value || "").trim() || "");
         sendResultToSheet({
-          name: (typeof playerName !== "undefined" && playerName) ? playerName : (document.getElementById("playerName")?.value || "Anonim"),
-          net: typeof rawNet !== "undefined" ? Number(rawNet.toFixed(2)) : 0,
-          correct: typeof correct !== "undefined" ? correct : 0,
-          wrong: typeof wrong !== "undefined" ? wrong : 0,
-          blank: typeof blank !== "undefined" ? blank : 0,
-          code: (typeof accessCodeUsed !== "undefined" && accessCodeUsed) ? accessCodeUsed : (document.getElementById("accessCode")?.value || "")
+          name: safeName,
+          net: safeNet,
+          correct: safeCorrect,
+          wrong: safeWrong,
+          blank: safeBlank,
+          code: safeCode
         });
       }
       const lbBox = document.getElementById("leaderboardBox");
