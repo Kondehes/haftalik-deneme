@@ -804,6 +804,17 @@
     }
 
     function finishExam() {
+      if (typeof sendResultToSheet === "function") {
+        sendResultToSheet({
+          name: (typeof playerName !== "undefined" ? playerName : (document.getElementById("playerName")?.value || "Anonim")),
+          net: typeof netScore !== "undefined" ? netScore : 0,
+          correct: typeof correctCount !== "undefined" ? correctCount : 0,
+          wrong: typeof wrongCount !== "undefined" ? wrongCount : 0,
+          blank: typeof blankCount !== "undefined" ? blankCount : 0,
+          code: (typeof accessCodeUsed !== "undefined" ? accessCodeUsed : (document.getElementById("accessCode")?.value || ""))
+        });
+      }
+
       clearInterval(timerInterval);
       if (activeCode) {
         markCodeUsed(activeCode);
@@ -889,6 +900,16 @@
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("startScreen").classList.remove("hidden");
     }
+  
+    function sendResultToSheet(payload) {
+      if (!SHEET_WEBHOOK_URL) return;
+      fetch(SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      }).catch(function(err) { console.error("Sheet webhook hatasi:", err); });
+    }
+
   </script>
 </body>
 </html>
