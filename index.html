@@ -560,6 +560,7 @@
 
   <script>
     const ACCESS_CODE = "LEGINOLLA10";
+    const ADMIN_CODE = "SEF2026";
     const TOTAL_SECONDS = 15 * 60;
 
     const QUESTIONS = [
@@ -689,18 +690,20 @@
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
 
-      if (!enteredCode || enteredCode !== ACCESS_CODE) {
+      const isAdmin = enteredCode === ADMIN_CODE;
+
+      if (!enteredCode || (enteredCode !== ACCESS_CODE && !isAdmin)) {
         authMsg.textContent = "Deneme şifresi hatalı veya boş. Güncel şifreyi kontrol et.";
         return;
       }
 
-      if (hasUsedCode(enteredCode)) {
+      if (!isAdmin && hasUsedCode(enteredCode)) {
         authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
         return;
       }
 
       authMsg.textContent = "";
-      activeCode = enteredCode;
+      activeCode = isAdmin ? "" : enteredCode;
       const nick = document.getElementById("nickname").value.trim();
       playerName = nick || "Leginolla Öğrencisi";
       userAnswers = Array(QUESTIONS.length).fill(null);
