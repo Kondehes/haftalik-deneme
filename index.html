@@ -72,6 +72,11 @@
       <div class="input-group">
         <label for="nickname">Rumuzun (Sıralama için)</label>
         <input id="nickname" type="text" maxlength="20" placeholder="Örn: NetAvcisi_07" />
+      <div style="margin-top: 12px;">
+        <label for="accessCode">Haftalık Deneme Şifresi (Tek Kullanımlık Hak)</label>
+        <input id="accessCode" type="password" maxlength="24" placeholder="Örn: LEGINOLLA10" />
+        <p id="authMsg" style="color:#ef4444; font-size:0.85rem; margin-top:6px;"></p>
+      </div>
       </div>
       <button class="btn btn-primary" onclick="startExam()">Denemeye Başla</button>
     </div>
@@ -213,7 +218,40 @@
       }, 1000);
     }
 
+    const ACCESS_CODE = "LEGINOLLA10";
+
+    function hasUsedCode(code) {
+      const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
+      return used.includes(code);
+    }
+
+    function markCodeUsed(code) {
+      const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
+      if (!used.includes(code)) {
+        used.push(code);
+        localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(used));
+      }
+    }
+
+    let activeCode = "";
+
     function startExam() {
+      const codeInput = document.getElementById("accessCode");
+      const authMsg = document.getElementById("authMsg");
+      const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
+
+      if (enteredCode !== ACCESS_CODE) {
+        authMsg.textContent = "Hatalı deneme şifresi! Güncel şifreyi kontrol et.";
+        return;
+      }
+
+      if (hasUsedCode(enteredCode)) {
+        authMsg.textContent = "Bu şifreyle deneme hakkını zaten kullandın (1 kullanıcı / 1 hak).";
+        return;
+      }
+
+      authMsg.textContent = "";
+      activeCode = enteredCode;
       const inputVal = document.getElementById("nickname").value.trim();
       playerName = inputVal || "Leginolla Öğrencisi";
       userAnswers = Array(QUESTIONS.length).fill(null);
@@ -265,6 +303,9 @@
 
     function finishExam() {
       clearInterval(timerInterval);
+      if (activeCode) {
+        markCodeUsed(activeCode);
+      }
       let correct = 0, wrong = 0, blank = 0;
       QUESTIONS.forEach((q, i) => {
         if (userAnswers[i] === null) blank++;
