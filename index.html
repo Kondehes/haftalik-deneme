@@ -3,121 +3,565 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leginolla • Matematik Denemesi</title>
+  <title>LEGİNOLLA • Matematik Deneme Üssü</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --text: #f3f6fb;
-      --muted: #9aa6b8;
-      --accent: #f59e0b;
-      --accent-2: #38bdf8;
+      --bg: #070b12;
+      --surface: #0e1522;
+      --surface-2: #141e30;
+      --surface-3: #1b283f;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.35);
+      --sky: #38bdf8;
       --ok: #22c55e;
       --bad: #ef4444;
-      --border: rgba(255, 255, 255, 0.08);
+      --line: rgba(148, 163, 184, 0.14);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: radial-gradient(circle at top, #172033 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; padding: 16px; }
-    .container { max-width: 720px; margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; }
-    .brand-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.4px; color: var(--accent); }
-    .brand-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-    .timer-box { background: var(--card-2); border: 1px solid var(--border); padding: 8px 12px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; color: var(--accent-2); white-space: nowrap; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
-    .badge { display: inline-block; background: rgba(245, 158, 11, 0.14); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.35); padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 12px; }
-    h1 { font-size: 1.45rem; margin-bottom: 8px; }
-    p { color: var(--muted); line-height: 1.55; font-size: 0.96rem; }
-    .input-group { margin: 16px 0; }
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
-    input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 1rem; outline: none; }
-    input:focus { border-color: var(--accent); }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: #0b0f17; }
-    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .progress-wrap { width: 100%; height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s ease; }
-    .q-text { font-size: 1.08rem; font-weight: 600; line-height: 1.6; color: var(--text); margin-bottom: 16px; }
-    .options { display: flex; flex-direction: column; gap: 10px; }
-    .opt-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 0.98rem; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-    .opt-btn.selected { border-color: var(--accent); background: rgba(245, 158, 11, 0.16); }
-    .opt-letter { width: 28px; height: 28px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
-    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .review-item { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
-    .tag-ok { color: var(--ok); font-weight: 700; }
-    .tag-bad { color: var(--bad); font-weight: 700; }
-    .tag-empty { color: var(--muted); font-weight: 700; }
-    .leader-item { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--card-2); margin-top: 8px; font-size: 0.92rem; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(245, 158, 11, 0.13), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 36px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(14, 21, 34, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #070b12;
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text);
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .timer-pill {
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--sky);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .timer-pill.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .meta-k {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .meta-v {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    .err-text {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #070b12;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+    }
+
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .q-dot.answered {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--sky);
+    }
+
+    .q-dot.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #070b12;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .q-counter {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-body {
+      font-size: 1.05rem;
+      line-height: 1.68;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.45;
+    }
+
+    .opt:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .opt.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .opt.selected .opt-key {
+      background: var(--gold);
+      color: #070b12;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .sol-card {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .ok { color: var(--ok); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .blank { color: var(--muted); font-weight: 700; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
     .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div>
-        <div class="brand-title">LEGİNOLLA</div>
-        <div class="brand-sub">Haftalık Mini Matematik Denemesi</div>
+  <div class="app">
+    <header class="header">
+      <div class="brand-row">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-name">LEGİNOLLA</div>
+          <div class="brand-tag">Matematik Deneme &amp; Tuzak Analiz Üssü</div>
+        </div>
       </div>
-      <div class="timer-box" id="timer">15:00</div>
-    </div>
+      <div class="timer-pill" id="timer">15:00</div>
+    </header>
 
-    <div class="card" id="startScreen">
-      <span class="badge">LEGİNOLLA PRATİK ÜSSÜ</span>
-      <h1>Ters Köşe Sorularla Kendini Test Et</h1>
-      <p>10 seçici matematik sorusu, 15 dakikalık süre ve anında çözüm açıklamaları. 4 yanlış 1 doğruyu götürür.</p>
-      <div class="input-group">
-        <label for="nickname">Rumuzun (Sıralama için)</label>
-        <input id="nickname" type="text" maxlength="20" placeholder="Örn: NetAvcisi_07" />
-      <div style="margin-top: 12px;">
-        <label for="accessCode">Haftalık Deneme Şifresi (Tek Kullanımlık Hak)</label>
-        <input id="accessCode" type="password" maxlength="24" placeholder="Örn: LEGINOLLA10" />
-        <p id="authMsg" style="color:#ef4444; font-size:0.85rem; margin-top:6px;"></p>
-      </div>
-      </div>
-      <button class="btn btn-primary" onclick="startExam()">Denemeye Başla</button>
-    </div>
+    <!-- GİRİŞ KARTI -->
+    <section class="panel" id="startScreen">
+      <span class="pill">HAFTALIK SEÇİCİ DENEME • TEK HAK</span>
+      <h1>Sınav Refleksini ve Dikkatini Ölç</h1>
+      <p class="lead">
+        ÖSYM mantığına yakın seçici kurgular, net sayacı ve her sorunun altında
+        tuzağı yakalatan çözüm notları. Süre dolduğunda veya bitirdiğinde deneme otomatik kapanır.
+      </p>
 
-    <div class="card hidden" id="examScreen">
-      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="badge" id="qTopic">KONU</div>
-      <div class="q-text" id="qText">Soru metni</div>
-      <div class="options" id="optionsBox"></div>
-      <div class="btn-row">
-        <button class="btn btn-secondary" onclick="prevQuestion()">Önceki</button>
-        <button class="btn btn-secondary" onclick="nextQuestion()">Sonraki</button>
+      <div class="meta-strip">
+        <div class="meta-box">
+          <div class="meta-k">Soru Sayısı</div>
+          <div class="meta-v" id="metaQCount">10 Soru</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-k">Süre</div>
+          <div class="meta-v">15 Dakika</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-k">Net Kuralı</div>
+          <div class="meta-v">4 Yanlış = -1D</div>
+        </div>
       </div>
-      <div style="margin-top: 10px;">
-        <button class="btn btn-primary" onclick="finishExam()">Denemeyi Bitir</button>
-      </div>
-    </div>
 
-    <div class="card hidden" id="resultScreen">
-      <span class="badge">DENEME TAMAMLANDI</span>
-      <h1 id="resultTitle">Net Tablon</h1>
-      <p id="resultPlayer"></p>
-      <div class="stats-grid">
-        <div class="stat-box"><div class="stat-val" id="netScore">0.00</div><div class="stat-lbl">Net Sayısı</div></div>
-        <div class="stat-box"><div class="stat-val" id="correctCount">0</div><div class="stat-lbl">Doğru Sayısı</div></div>
-        <div class="stat-box"><div class="stat-val" id="wrongCount">0</div><div class="stat-lbl">Yanlış Sayısı</div></div>
-        <div class="stat-box"><div class="stat-val" id="blankCount">0</div><div class="stat-lbl">Boş Sayısı</div></div>
+      <div class="form-grid">
+        <div>
+          <label for="nickname">Rumuzun (Sıralama Listesi İçin)</label>
+          <input id="nickname" type="text" maxlength="20" placeholder="Örn: Leginolla_01" />
+        </div>
+        <div>
+          <label for="accessCode">Deneme Şifresi (Tek Kullanımlık)</label>
+          <input id="accessCode" type="password" maxlength="24" placeholder="Şifreyi girin" />
+        </div>
       </div>
-      <button class="btn btn-primary" onclick="restartExam()">Tekrar Çöz</button>
-      <div style="margin-top: 22px;">
-        <h3>Cihaz Sıralaması</h3>
+
+      <button class="btn btn-gold" onclick="startExam()">Denemeyi Başlat</button>
+      <div class="err-text" id="authMsg"></div>
+    </section>
+
+    <!-- SINAV KARTI -->
+    <section class="panel hidden" id="examScreen">
+      <div class="q-nav" id="qNav"></div>
+
+      <div class="q-header">
+        <span class="pill" id="qTopic" style="margin-bottom:0;">KONU</span>
+        <span class="q-counter" id="qCounter">Soru 1 / 10</span>
+      </div>
+
+      <div class="q-body" id="qText"></div>
+      <div class="opts" id="optionsBox"></div>
+
+      <button class="btn btn-clear" onclick="clearSelection()">Bu Soruda Seçimi Temizle</button>
+
+      <div class="nav-grid">
+        <button class="btn btn-ghost" onclick="prevQuestion()">← Önceki Soru</button>
+        <button class="btn btn-ghost" onclick="nextQuestion()">Sonraki Soru →</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button class="btn btn-gold" onclick="finishExam()">Denemeyi Bitir ve Neti Gör</button>
+      </div>
+    </section>
+
+    <!-- SONUÇ KARTI -->
+    <section class="panel hidden" id="resultScreen">
+      <span class="pill">ANALİZ RAPORU</span>
+      <h1 id="resultTitle">0.00 Net</h1>
+      <p class="lead" id="resultPlayer"></p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val" id="netScore">0.00</div>
+          <div class="kpi-lbl">Toplam Net</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="correctCount">0</div>
+          <div class="kpi-lbl">Doğru</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="wrongCount">0</div>
+          <div class="kpi-lbl">Yanlış</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val" id="blankCount">0</div>
+          <div class="kpi-lbl">Boş</div>
+        </div>
+      </div>
+
+      <div class="nav-grid">
+        <button class="btn btn-ghost" onclick="copyResultText()">Sonucu Kopyala</button>
+        <button class="btn btn-gold" onclick="backToHome()">Ana Ekrana Dön</button>
+      </div>
+      <div class="err-text" id="copyMsg" style="color:#4ade80;"></div>
+
+      <div style="margin-top:20px;">
+        <h2>Cihaz Sıralaması</h2>
         <div id="leaderboardBox"></div>
       </div>
-      <div style="margin-top: 22px;">
-        <h3>Çözüm ve Tuzak Analizi</h3>
+
+      <div style="margin-top:24px;">
+        <h2>Soru Bazlı Tuzak &amp; Çözüm Analizi</h2>
         <div id="reviewBox"></div>
       </div>
-    </div>
+    </section>
+
+    <footer class="footer">
+      <strong>LEGİNOLLA</strong> • Seçici pratik, net takibi ve ters köşe çözümler.
+    </footer>
   </div>
 
   <script>
+    const ACCESS_CODE = "LEGINOLLA10";
+    const TOTAL_SECONDS = 15 * 60;
+
     const QUESTIONS = [
       {
         topic: "TYT • Sayı - Kesir Problemi",
@@ -191,34 +635,15 @@
       }
     ];
 
-    const TOTAL_SECONDS = 15 * 60;
+    document.getElementById("metaQCount").textContent = `${QUESTIONS.length} Soru`;
+
     let currentIndex = 0;
     let userAnswers = Array(QUESTIONS.length).fill(null);
     let remainingSeconds = TOTAL_SECONDS;
     let timerInterval = null;
-    let playerName = "Misafir";
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      remainingSeconds = TOTAL_SECONDS;
-      document.getElementById("timer").textContent = formatTime(remainingSeconds);
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        document.getElementById("timer").textContent = formatTime(remainingSeconds);
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          finishExam();
-        }
-      }, 1000);
-    }
-
-    const ACCESS_CODE = "LEGINOLLA10";
+    let playerName = "Leginolla Öğrencisi";
+    let activeCode = "";
+    let lastSummaryText = "";
 
     function hasUsedCode(code) {
       const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
@@ -233,48 +658,97 @@
       }
     }
 
-    let activeCode = "";
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      remainingSeconds = TOTAL_SECONDS;
+      const timerEl = document.getElementById("timer");
+      timerEl.classList.remove("danger");
+      timerEl.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        timerEl.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 120) {
+          timerEl.classList.add("danger");
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
 
     function startExam() {
       const codeInput = document.getElementById("accessCode");
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
 
-      if (enteredCode !== ACCESS_CODE) {
-        authMsg.textContent = "Hatalı deneme şifresi! Güncel şifreyi kontrol et.";
+      if (!enteredCode || enteredCode !== ACCESS_CODE) {
+        authMsg.textContent = "Deneme şifresi hatalı veya boş. Güncel şifreyi kontrol et.";
         return;
       }
 
       if (hasUsedCode(enteredCode)) {
-        authMsg.textContent = "Bu şifreyle deneme hakkını zaten kullandın (1 kullanıcı / 1 hak).";
+        authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
         return;
       }
 
       authMsg.textContent = "";
       activeCode = enteredCode;
-      const inputVal = document.getElementById("nickname").value.trim();
-      playerName = inputVal || "Leginolla Öğrencisi";
+      const nick = document.getElementById("nickname").value.trim();
+      playerName = nick || "Leginolla Öğrencisi";
       userAnswers = Array(QUESTIONS.length).fill(null);
       currentIndex = 0;
+
       document.getElementById("startScreen").classList.add("hidden");
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("examScreen").classList.remove("hidden");
+
       startTimer();
       renderQuestion();
     }
 
+    function renderQuestionNav() {
+      const nav = document.getElementById("qNav");
+      nav.innerHTML = "";
+      QUESTIONS.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        if (userAnswers[idx] !== null) btn.classList.add("answered");
+        if (idx === currentIndex) btn.classList.add("active");
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
     function renderQuestion() {
+      renderQuestionNav();
       const q = QUESTIONS[currentIndex];
       const letters = ["A", "B", "C", "D", "E"];
-      document.getElementById("qTopic").textContent = `${q.topic} • Soru ${currentIndex + 1}/${QUESTIONS.length}`;
+
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qCounter").textContent = `Soru ${currentIndex + 1} / ${QUESTIONS.length}`;
       document.getElementById("qText").textContent = q.text;
-      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
       const box = document.getElementById("optionsBox");
       box.innerHTML = "";
+
       q.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
-        btn.className = "opt-btn" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+        btn.type = "button";
+        btn.className = "opt" + (userAnswers[currentIndex] === idx ? " selected" : "");
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${opt}</span>`;
         btn.onclick = () => {
           userAnswers[currentIndex] = idx;
           renderQuestion();
@@ -283,16 +757,27 @@
       });
     }
 
+    function clearSelection() {
+      userAnswers[currentIndex] = null;
+      renderQuestion();
+    }
+
     function prevQuestion() {
-      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
     }
 
     function nextQuestion() {
-      if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderQuestion(); }
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
     }
 
     function saveScore(net) {
-      const key = "leginolla_scores_v1";
+      const key = "leginolla_scores_v2";
       const list = JSON.parse(localStorage.getItem(key) || "[]");
       list.push({ name: playerName, net: Number(net.toFixed(2)), date: new Date().toLocaleDateString("tr-TR") });
       list.sort((a, b) => b.net - a.net);
@@ -306,47 +791,71 @@
       if (activeCode) {
         markCodeUsed(activeCode);
       }
+
       let correct = 0, wrong = 0, blank = 0;
       QUESTIONS.forEach((q, i) => {
         if (userAnswers[i] === null) blank++;
         else if (userAnswers[i] === q.answer) correct++;
         else wrong++;
       });
-      const net = correct - wrong * 0.25;
+
+      const net = Math.max(0, correct - wrong * 0.25);
+      const rawNet = correct - wrong * 0.25;
+
+      lastSummaryText = `LEGİNOLLA Deneme Sonucu • ${playerName}: ${rawNet.toFixed(2)} Net (${correct}D / ${wrong}Y / ${blank}B)`;
+
       document.getElementById("examScreen").classList.add("hidden");
       document.getElementById("resultScreen").classList.remove("hidden");
-      document.getElementById("resultTitle").textContent = `${net.toFixed(2)} Net`;
-      document.getElementById("resultPlayer").textContent = `Katılımcı: ${playerName}`;
-      document.getElementById("netScore").textContent = net.toFixed(2);
+
+      document.getElementById("resultTitle").textContent = `${rawNet.toFixed(2)} Net`;
+      document.getElementById("resultPlayer").textContent = `${playerName} • ${correct} Doğru, ${wrong} Yanlış, ${blank} Boş`;
+      document.getElementById("netScore").textContent = rawNet.toFixed(2);
       document.getElementById("correctCount").textContent = correct;
       document.getElementById("wrongCount").textContent = wrong;
       document.getElementById("blankCount").textContent = blank;
+      document.getElementById("copyMsg").textContent = "";
 
       const topScores = saveScore(net);
       document.getElementById("leaderboardBox").innerHTML = topScores
-        .map((item, idx) => `<div class="leader-item"><span>#${idx + 1} ${item.name}</span><strong>${item.net.toFixed(2)} Net</strong></div>`)
+        .map((item, idx) => `<div class="lb-row"><span><strong>#${idx + 1}</strong> ${item.name} <small style="color:var(--muted);">(${item.date})</small></span><strong style="color:var(--gold);">${item.net.toFixed(2)} Net</strong></div>`)
         .join("");
 
       const letters = ["A", "B", "C", "D", "E"];
       document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
         const chosen = userAnswers[i];
-        let statusHtml = `<span class="tag-empty">Boş</span>`;
+        let statusHtml = `<span class="blank">Boş • Doğru: ${letters[q.answer]}</span>`;
         if (chosen !== null) {
           statusHtml = chosen === q.answer
-            ? `<span class="tag-ok">Doğru (${letters[chosen]})</span>`
-            : `<span class="tag-bad">Yanlış (${letters[chosen]}) • Doğru: ${letters[q.answer]}</span>`;
+            ? `<span class="ok">Doğru (${letters[chosen]})</span>`
+            : `<span class="bad">Yanlış (${letters[chosen]}) • Doğru: ${letters[q.answer]}</span>`;
         }
         return `
-          <div class="review-item">
-            <div style="margin-bottom:6px;"><strong>Soru ${i + 1}:</strong> ${statusHtml}</div>
-            <p style="color:#d6deeb; margin-bottom:6px;">${q.text}</p>
-            <p style="font-size:0.88rem;"><strong>Çözüm:</strong> ${q.solution}</p>
+          <div class="sol-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong>Soru ${i + 1} • ${q.topic}</strong>
+              <span>${statusHtml}</span>
+            </div>
+            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.text}</p>
+            <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm &amp; Tuzak:</strong> ${q.solution}</p>
           </div>
         `;
       }).join("");
     }
 
-    function restartExam() {
+    function copyResultText() {
+      const msg = document.getElementById("copyMsg");
+      if (navigator.clipboard && lastSummaryText) {
+        navigator.clipboard.writeText(lastSummaryText).then(() => {
+          msg.textContent = "Sonuç metni panoya kopyalandı!";
+        }).catch(() => {
+          msg.textContent = lastSummaryText;
+        });
+      } else {
+        msg.textContent = lastSummaryText;
+      }
+    }
+
+    function backToHome() {
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("startScreen").classList.remove("hidden");
     }
