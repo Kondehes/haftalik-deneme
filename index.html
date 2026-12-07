@@ -797,6 +797,7 @@
       const codeInput = document.getElementById("accessCode");
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
+      try {
   if (enteredCode === "RONALDO" || enteredCode === "MESSI") {
     try {
       const usedRaw = localStorage.getItem("leginolla_used_codes_v1");
@@ -845,6 +846,10 @@
 
       startTimer();
       renderQuestion();
+      } catch (err) {
+        console.error('startExam hata:', err);
+        if (authMsg) authMsg.textContent = 'Başlatılırken hata oluştu: ' + err.message;
+      }
     }
 
     function renderQuestionNav() {
