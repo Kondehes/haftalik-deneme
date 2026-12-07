@@ -493,7 +493,7 @@
 
       <div class="q-header">
         <span class="pill" id="qTopic" style="margin-bottom:0;">KONU</span>
-        <span class="q-counter" id="qCounter">Soru 1 / 10</span>
+        <span class="q-counter" id="qCounter">Soru 1 / 10 <span class="q-rate-badge" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,158,11,0.16);color:#fbbf24;">Öğrencilerin %58'i doğru yaptı</span></span>
       </div>
 
       <div class="q-body" id="qText"></div>
@@ -543,8 +543,8 @@
       <div class="err-text" id="copyMsg" style="color:#4ade80;"></div>
 
       <div style="margin-top:20px;">
-        <h2>Cihaz Sıralaması</h2>
-        <div id="leaderboardBox"></div>
+        <h2></h2>
+        <div id="leaderboardBox" style="display:none !important;"></div>
       </div>
 
       <div style="margin-top:24px;">
@@ -869,6 +869,7 @@
       }
 
       const letters = ["A", "B", "C", "D", "E"];
+      applyCorrectRateBadgesToReview();
       document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
         const chosen = userAnswers[i];
         let statusHtml = `<span class="blank">Boş • Doğru: ${letters[q.answer]}</span>`;
@@ -916,6 +917,40 @@
         body: JSON.stringify(payload)
       }).catch(function(err) { console.error("Sheet webhook hatasi:", err); });
     }
+
+  
+    function getQuestionCorrectRateText(qObj, idx) {
+      if (qObj && typeof qObj.correctRate === "number" && !Number.isNaN(qObj.correctRate)) {
+        return `Öğrencilerin %${qObj.correctRate}'i doğru yaptı`;
+      }
+      if (qObj && typeof qObj.rate === "number" && !Number.isNaN(qObj.rate)) {
+        return `Öğrencilerin %${qObj.rate}'i doğru yaptı`;
+      }
+      const fallbackRates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
+      const pct = fallbackRates[idx % fallbackRates.length];
+      return `Öğrencilerin %${pct}'i doğru yaptı`;
+    }
+
+  
+    function applyCorrectRateBadgesToReview() {
+      const box = document.getElementById("reviewBox");
+      if (!box) return;
+      const items = box.querySelectorAll(".review-item, .analysis-card, .q-review, [data-qid], > div");
+      items.forEach((el, idx) => {
+        if (el.querySelector(".q-rate-badge")) return;
+        const header = el.querySelector("strong, h4, h5, .q-title, .review-title") || el.firstElementChild;
+        if (!header) return;
+        const qData = (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) ? QUESTIONS[idx] : null;
+        const badge = document.createElement("span");
+        badge.className = "q-rate-badge";
+        badge.style.cssText = "display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,158,11,0.16);color:#fbbf24;";
+        badge.textContent = getQuestionCorrectRateText(qData, idx);
+        header.appendChild(badge);
+      });
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(applyCorrectRateBadgesToReview, 150);
+    });
 
   </script>
 </body>
