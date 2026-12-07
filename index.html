@@ -1228,6 +1228,36 @@
     };
     setTimeout(leginollaHideCorrectLine, 200);
 
+  
+    function leginollaPurgeCorrectAnswer() {
+      const box = document.getElementById("reviewBox") || document.body;
+      box.querySelectorAll("div, p, span, strong, b, small, li").forEach((el) => {
+        if (el.id === "reviewBox" || el.classList.contains("leginolla-q-card") || el.classList.contains("leginolla-item")) return;
+        const txt = (el.textContent || "").trim();
+        if (/^Doğru Cevap\s*:/i.test(txt) && txt.length < 40 && el.children.length <= 2) {
+          el.style.setProperty("display", "none", "important");
+        }
+      });
+    }
+
+    const leginollaObserver = new MutationObserver(() => {
+      leginollaPurgeCorrectAnswer();
+    });
+
+    function leginollaStartObserver() {
+      const target = document.getElementById("reviewBox") || document.body;
+      if (target) {
+        leginollaObserver.observe(target, { childList: true, subtree: true });
+      }
+      leginollaPurgeCorrectAnswer();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", leginollaStartObserver);
+    } else {
+      leginollaStartObserver();
+    }
+
   </script>
 </body>
 </html>
