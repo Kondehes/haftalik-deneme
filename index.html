@@ -1880,5 +1880,101 @@
 })();
 </script>
 <!-- /LEGİNOLLA SORU BAĞLAYICI -->
+<!-- LEGİNOLLA MANUEL 10 SORU -->
+<script>
+window.MANUAL_10_QUESTIONS = [
+  {
+    "id": "M-01",
+    "topic": "1. Bölüm • Sayılar",
+    "correctRate": 48,
+    "question": "Boyları a cm ve b cm olan iki vazo, basamak yüksekliği c cm olan merdiven basamaklarına konulduğunda boy hizalarının zemine uzaklıkları eşit oluyor. a + b, (a - b)·c ve a + b + c ifadelerinden hangileri kesinlikle çift sayıdır?",
+    "trap": "Basamak farkını (k·c) denkleme koyarken c'nin tek/çift durumunu atlamak.",
+    "solution": "Hizalama eşitliği k·c farkı doğurur; parite analiziyle a + b ve (a - b)·c kesinlikle çift gelir."
+  },
+  {
+    "id": "M-02",
+    "topic": "1. Bölüm • Basamak Kavramı",
+    "correctRate": 46,
+    "question": "Esra'nın yanında AB TL daha olsaydı 2 kg pirzola, BA TL daha olsaydı 4 kg kıyma, AA TL daha olsaydı 1 kg pirzola ve 3 kg kıyma alabilmektedir. Yanında BB TL daha olsaydı kesin olarak ne alabilirdi?",
+    "trap": "Eşitsizlik yönlerini karıştırıp tek bir değer seçmek.",
+    "solution": "Koşullar taraf tarafa birleştirildiğinde BB TL ile kesin olarak 1 kg pirzola ve 1 kg kıyma alınabilir."
+  },
+  {
+    "id": "M-03",
+    "topic": "1. Bölüm • Bölme - Bölünebilme",
+    "correctRate": 38,
+    "question": "20!'nin (18! - 4) ile bölümünden kalan m, 16!'nın (14! - 19) ile bölümünden kalan n olduğuna göre n'nin m'ye bölümünden elde edilen bölüm kaçtır?",
+    "trap": "Faktöriyel açılımında kalanın bölen sınırını aşabileceğini gözden kaçırmak.",
+    "solution": "Bölünen ifadeler bölen cinsinden yazılıp kalanlar sadeleştirildiğinde bölüm 3 bulunur."
+  },
+  {
+    "id": "M-04",
+    "topic": "1. Bölüm • EBOB - EKOK",
+    "correctRate": 37,
+    "question": "m, n, k pozitif tam sayılar, m! + n! = a, m! - n! = b ve m - n = 2 iken EKOK(a,b) + EBOB(a,b) = k·10! eşitliğini sağlayan m + n + k toplamı en az kaçtır?",
+    "trap": "Ardışık faktöriyellerin ortak çarpanını almadan doğrudan EKOK/EBOB yazmak.",
+    "solution": "Ortak faktöriyel çarpanı ayrıştırılıp EBOB ve EKOK toplandığında en küçük değer 108 olur."
+  },
+  {
+    "id": "M-05",
+    "topic": "1. Bölüm • Rasyonel Sayılar",
+    "correctRate": 42,
+    "question": "Ödev tablosunda Berke kendi sorularının 2/3'ünü ve toplam çözülenlerin 2/5'ini bitirmiş, Cemil'in tamamlamadığı 60 soru kalmıştır. Dört arkadaşa ödev verilen toplam soru sayısı kaçtır?",
+    "trap": "Kişisel tamamlanma oranıyla genel pay oranını aynı paydada sanmak.",
+    "solution": "Oran denkliği kurulduğunda toplam ödev soru sayısı 1440 olarak bulunur."
+  },
+  {
+    "id": "M-06",
+    "topic": "2. Bölüm • 1. Dereceden Denklemler",
+    "correctRate": 46,
+    "question": "1 saatlik sınırsız içecek seçeneği (400 TL) yerine tekli alımda en fazla 2 aynı içecek ve 10 dakikada bir alım sınırıyla 90 TL daha az ödeyen Ali için ayranın tekli satış fiyatı en çok kaç TL'dir?",
+    "trap": "Fiyat artışının doğrusal/eşit miktarlı olduğunu göz ardı etmek.",
+    "solution": "Eşit artışlı fiyat dizisi ve 310 TL toplam harcama koşulu altında ayran fiyatı en çok 78 TL bulunur."
+  },
+  {
+    "id": "M-07",
+    "topic": "2. Bölüm • Basit Eşitsizlikler",
+    "correctRate": 41,
+    "question": "√(10-x) < 2 ve √(x-m) < n eşitsizliklerinden birini sağlayıp diğerini sağlamayan tam 3'er x tam sayısı varsa m·n çarpımı kaçtır?",
+    "trap": "Karekök içindeki ifadelerin tanımsız/negatif olamayacağını unutmak.",
+    "solution": "Aralık kesişimi ve simetrik 3'er tam sayı koşulu incelendiğinde m·n = 8 elde edilir."
+  },
+  {
+    "id": "M-08",
+    "topic": "2. Bölüm • Mutlak Değer",
+    "correctRate": 43,
+    "question": "A, B, C, D, E güzergâhında |A-D|_max = 140 ve |A-D|_min = 110 verildiğine göre |B-E|_max - |B-E|_min değeri kaçtır?",
+    "trap": "En kısa ve en uzun yol farkını uç noktalardan doğrudan çıkarmak.",
+    "solution": "Güzergâh parçaları toplamı ve farkı karşılaştırıldığında sonuç 60 bulunur."
+  },
+  {
+    "id": "M-09",
+    "topic": "3. Bölüm • Üslü Sayılar",
+    "correctRate": 44,
+    "question": "A ve B güneş panellerinin saatlik üretim/dolum hızları ve toplam 500 saatlik güneşlenme bilgisine göre B paneli 1 saatte kaç kW elektrik üretir?",
+    "trap": "Batarya kapasitesi oranıyla saatlik üretim hızı oranını karıştırmak.",
+    "solution": "Toplam dolum süresi ve kapasite oranı denkleştirildiğinde B paneli 1 saatte 1,2 kW üretir."
+  },
+  {
+    "id": "M-10",
+    "topic": "3. Bölüm • Köklü Sayılar",
+    "correctRate": 45,
+    "question": "√10, 2√2, √15, 2√3, 3√2, 2√6 sayılarından seçilen ikisiyle oluşturulan kesirlerden kaç tanesi (1, 3/2) açık aralığındadır?",
+    "trap": "Sıralı ikili ile seçilen iki sayı kombinasyonunu karıştırmak.",
+    "solution": "Tüm oranlar karşılaştırıldığında (1, 3/2) aralığına düşen 12 durum bulunur."
+  }
+];
+(function() {
+  function syncManualQuestions() {
+    if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) {
+      QUESTIONS.splice(0, QUESTIONS.length, ...window.MANUAL_10_QUESTIONS);
+    }
+    window.QUESTIONS = window.MANUAL_10_QUESTIONS;
+  }
+  document.addEventListener("DOMContentLoaded", syncManualQuestions);
+  setTimeout(syncManualQuestions, 100);
+})();
+</script>
+<!-- /LEGİNOLLA MANUEL 10 SORU -->
 </body>
 </html>
