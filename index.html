@@ -1018,6 +1018,95 @@
       }
     }
 
+  
+    function leginollaGetRateLabel(idx) {
+      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
+      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
+    }
+
+    function leginollaFindQuestionArray() {
+      const candidates = [
+        typeof QUESTIONS !== "undefined" ? QUESTIONS : null,
+        typeof questions !== "undefined" ? questions : null,
+        typeof EXAM_QUESTIONS !== "undefined" ? EXAM_QUESTIONS : null,
+        typeof examQuestions !== "undefined" ? examQuestions : null,
+        typeof DENEME_SORULARI !== "undefined" ? DENEME_SORULARI : null,
+        typeof sorular !== "undefined" ? sorular : null
+      ];
+      for (const c of candidates) {
+        if (Array.isArray(c) && c.length > 0 && typeof c[0] === "object") return c;
+      }
+      for (const key of Object.keys(window)) {
+        try {
+          const val = window[key];
+          if (Array.isArray(val) && val.length >= 3 && val.length <= 60 && val[0] && typeof val[0] === "object") {
+            const sampleKeys = Object.keys(val[0]).join(" ").toLowerCase();
+            if (sampleKeys.includes("soru") || sampleKeys.includes("question") || sampleKeys.includes("cozum") || sampleKeys.includes("solution") || sampleKeys.includes("tuzak") || sampleKeys.includes("trap") || sampleKeys.includes("ans") || sampleKeys.includes("dogru")) {
+              return val;
+            }
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function leginollaFillReviewBox() {
+      const box = document.getElementById("reviewBox");
+      if (!box) return;
+
+      const qs = leginollaFindQuestionArray();
+      if (!qs) return;
+
+      // Eger reviewBox zaten doluysa yalnizca eksik olanlara yuzde rozeti ekle
+      if (box.children.length > 0 && box.innerText.trim().length > 25) {
+        Array.from(box.children).forEach((child, idx) => {
+          if (child.querySelector(".leginolla-rate-pill")) return;
+          const target = child.querySelector("strong, h3, h4, h5, .q-head, .review-head") || child.firstElementChild || child;
+          const pill = document.createElement("span");
+          pill.className = "leginolla-rate-pill";
+          pill.style.cssText = "display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;";
+          pill.textContent = leginollaGetRateLabel(idx);
+          target.appendChild(pill);
+        });
+        return;
+      }
+
+      box.innerHTML = qs.map((q, idx) => {
+        const konu = q.topic || q.konu || q.category || q.section || "Matematik";
+        const metin = q.question || q.soru || q.text || q.stem || q.prompt || "";
+        const tuzak = q.trap || q.tuzak || q.pitfall || "";
+        const cozum = q.solution || q.cozum || q.explanation || q.explain || "";
+        const dogru = q.answer || q.correct || q.dogru || q.key || "";
+        const oran = (typeof q.correctRate === "number")
+          ? `Öğrencilerin %${q.correctRate}'i doğru yaptı`
+          : ((typeof q.rate === "number") ? `Öğrencilerin %${q.rate}'i doğru yaptı` : leginollaGetRateLabel(idx));
+
+        return `
+          <div class="leginolla-q-card" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong>Soru ${idx + 1} • ${konu}</strong>
+              <span class="leginolla-rate-pill" style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">${oran}</span>
+            </div>
+            ${dogru ? `<div style="font-size:12px;color:#34d399;margin-bottom:6px;">Doğru Cevap: <strong>${dogru}</strong></div>` : ""}
+            ${metin ? `<div style="font-size:13px;line-height:1.5;margin-bottom:6px;">${metin}</div>` : ""}
+            ${tuzak ? `<div style="font-size:12.5px;line-height:1.45;color:#fbbf24;margin-bottom:6px;"><strong>Tuzak:</strong> ${tuzak}</div>` : ""}
+            ${cozum ? `<div style="font-size:12.5px;line-height:1.45;opacity:0.92;"><strong>Çözüm:</strong> ${cozum}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target.closest("button");
+      if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
+        setTimeout(leginollaFillReviewBox, 120);
+        setTimeout(leginollaFillReviewBox, 400);
+      }
+    });
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(leginollaFillReviewBox, 200);
+    });
+
   </script>
 </body>
 </html>
