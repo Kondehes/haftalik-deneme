@@ -561,6 +561,11 @@
   <script>
     const ACCESS_CODE = "LEGINOLLA10";
     const ADMIN_CODE = "SEF2026";
+    const PUBLISH_LEADERBOARD = false;
+    const PUBLISHED_STANDINGS = [
+      // Ertesi gun aciklayacagin siralama:
+      // { name: "OrnekOgrenci", net: 8.75, date: "08.12.2026" }
+    ];
     const TOTAL_SECONDS = 15 * 60;
 
     const QUESTIONS = [
@@ -826,10 +831,23 @@
       document.getElementById("blankCount").textContent = blank;
       document.getElementById("copyMsg").textContent = "";
 
-      const topScores = saveScore(net);
-      document.getElementById("leaderboardBox").innerHTML = topScores
-        .map((item, idx) => `<div class="lb-row"><span><strong>#${idx + 1}</strong> ${item.name} <small style="color:var(--muted);">(${item.date})</small></span><strong style="color:var(--gold);">${item.net.toFixed(2)} Net</strong></div>`)
-        .join("");
+      saveScore(rawNet);
+      const lbBox = document.getElementById("leaderboardBox");
+      if (PUBLISH_LEADERBOARD && PUBLISHED_STANDINGS.length > 0) {
+        const sorted = [...PUBLISHED_STANDINGS].sort((a, b) => b.net - a.net);
+        lbBox.innerHTML = sorted
+          .map((item, idx) => `<div class="lb-row"><span><strong>#${idx + 1}</strong> ${item.name} <small style="color:var(--muted);">(${item.date || ""})</small></span><strong style="color:var(--gold);">${Number(item.net).toFixed(2)} Net</strong></div>`)
+          .join("");
+      } else {
+        lbBox.innerHTML = `
+          <div class="lb-row" style="flex-direction:column; align-items:flex-start; gap:6px;">
+            <strong style="color:var(--gold);">Genel Sıralama Yarın Açıklanıyor!</strong>
+            <span style="color:var(--muted); font-size:0.86rem;">
+              Kendi netini ve çözümleri aşağıda inceleyebilirsin. Yukarıdaki <strong>Sonucu Kopyala</strong> butonuyla skor satırını alıp paylaş, sıralama yayınlandığında burada listelensin!
+            </span>
+          </div>
+        `;
+      }
 
       const letters = ["A", "B", "C", "D", "E"];
       document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
