@@ -1626,5 +1626,29 @@
 })();
 </script>
 <!-- /LEGİNOLLA SÜRE PANELİ V4 -->
+<!-- LEGİNOLLA VİDEO KUTUSU TEMİZLEYİCİ -->
+<script>
+(function() {
+  function nukeVideoPanel() {
+    ["leginollaSpeedVideoBox", "leginollaSpeedCard", "leginollaPanelV2", "leginollaPanelV3"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    document.querySelectorAll("div").forEach((el) => {
+      if (el.id === "leginollaPanelV4") return;
+      const txt = (el.textContent || "").trim();
+      if (txt.includes("Video Önceliği:") && txt.length < 500) {
+        el.remove();
+      }
+    });
+  }
+
+  nukeVideoPanel();
+  setInterval(nukeVideoPanel, 400);
+  const obs = new MutationObserver(nukeVideoPanel);
+  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- /LEGİNOLLA VİDEO KUTUSU TEMİZLEYİCİ -->
 </body>
 </html>
