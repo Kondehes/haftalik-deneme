@@ -1777,5 +1777,91 @@
 })();
 </script>
 <!-- /LEGİNOLLA LİNK & HAVUZ MOTORU -->
+<!-- LEGİNOLLA V64 MOTORU -->
+<script>
+(function() {
+  const POOL_URL = "./pool.json";
+
+  function getUrlVersion() {
+    try {
+      const u = new URL(window.location.href);
+      return (u.searchParams.get("v") || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function findPasswordInput() {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    return inputs.find((i) => i.type === "password")
+      || inputs.find((i) => /şifre|parola|kod/i.test((i.placeholder || "") + " " + (i.name || "") + " " + (i.id || "")))
+      || inputs[1]
+      || null;
+  }
+
+  function applyExamSet(poolData, examKey) {
+    const exam = (poolData.exams || {})[examKey];
+    if (!exam) return;
+    const qMap = new Map((poolData.questions || []).map((q) => [String(q.id), q]));
+    const picked = (exam.questionIds || [])
+      .map((id) => qMap.get(String(id)))
+      .filter(Boolean)
+      .slice(0, 10);
+
+    window.__leginollaActiveExam = { key: examKey, ...exam, items: picked };
+    if (Array.isArray(window.QUESTIONS) && picked.length > 0) {
+      window.QUESTIONS.splice(0, window.QUESTIONS.length, ...picked.map((q, i) => ({
+        id: q.id || (i + 1),
+        topic: q.topic || "TYT Matematik",
+        question: q.question,
+        text: q.question,
+        trap: q.trap || "",
+        solution: q.solution || "",
+        rate: q.correctRate || 42
+      })));
+    }
+  }
+
+  async function initV64() {
+    try {
+      const res = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const poolData = await res.json();
+      window.__leginollaPoolData = poolData;
+
+      const vParam = getUrlVersion();
+      if (vParam === "64" || vParam.toUpperCase() === "V64") {
+        applyExamSet(poolData, "V64");
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", async (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
+
+    const passInp = findPasswordInput();
+    const entered = passInp ? (passInp.value || "").trim().toUpperCase() : "";
+
+    const poolData = window.__leginollaPoolData || await (async () => {
+      try {
+        const r = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
+        return r.ok ? await r.json() : null;
+      } catch (_) { return null; }
+    })();
+
+    if (!poolData) return;
+
+    if (entered === "MESSI") {
+      applyExamSet(poolData, "V64");
+    } else if (poolData.exams && poolData.exams[entered]) {
+      applyExamSet(poolData, entered);
+    }
+  }, true);
+
+  initV64();
+})();
+</script>
+<!-- /LEGİNOLLA V64 MOTORU -->
 </body>
 </html>

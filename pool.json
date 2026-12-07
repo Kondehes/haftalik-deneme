@@ -31,6 +31,42 @@
         "Q11",
         "Q12"
       ]
+    },
+    "V64": {
+      "version": "64",
+      "password": "MESSI",
+      "title": "Leginolla V64 Deneme",
+      "count": 10,
+      "questionIds": [
+        "EB-27",
+        "EB-47",
+        "EB-51",
+        "EB-84",
+        "EB-97",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
+    },
+    "64": {
+      "version": "64",
+      "password": "MESSI",
+      "title": "Leginolla V64 Deneme",
+      "count": 10,
+      "questionIds": [
+        "EB-27",
+        "EB-47",
+        "EB-51",
+        "EB-84",
+        "EB-97",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
     }
   },
   "questions": [
