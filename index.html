@@ -1862,6 +1862,7 @@
       const bundle = pickTenQuestions(poolData, passcode);
       window.__leginollaPoolBundle = bundle;
       window.QUESTIONS = bundle.items;
+    if (typeof pool !== "undefined" && Array.isArray(pool)) { pool.splice(0, pool.length, ...bundle.items); }
       try { sessionStorage.setItem(LAST_LINK_KEY, currentHref); } catch (_) {}
       renderPoolQuestionsToDom(bundle);
       return bundle;
