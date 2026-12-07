@@ -1,971 +1,107 @@
 {
-  "exams": {
-    "HAFTA1": {
-      "title": "Haftalık Karma Deneme #1",
-      "count": 10,
-      "questionIds": [
-        "Q1",
-        "Q2",
-        "Q3",
-        "Q4",
-        "Q5",
-        "Q6",
-        "Q7",
-        "Q8",
-        "Q9",
-        "Q10"
-      ]
-    },
-    "ZOR10": {
-      "title": "Eyüp B. Ters Köşe 10'lu",
-      "count": 10,
-      "questionIds": [
-        "Q2",
-        "Q4",
-        "Q5",
-        "Q6",
-        "Q7",
-        "Q8",
-        "Q9",
-        "Q10",
-        "Q11",
-        "Q12"
-      ]
-    },
-    "V64": {
-      "version": "64",
-      "password": "MESSI",
-      "title": "Leginolla V64 Deneme",
-      "count": 10,
-      "questionIds": [
-        "EB-27",
-        "EB-47",
-        "EB-51",
-        "EB-84",
-        "EB-97",
-        "Q1",
-        "Q2",
-        "Q3",
-        "Q4",
-        "Q5"
-      ]
-    },
-    "64": {
-      "version": "64",
-      "password": "MESSI",
-      "title": "Leginolla V64 Deneme",
-      "count": 10,
-      "questionIds": [
-        "EB-27",
-        "EB-47",
-        "EB-51",
-        "EB-84",
-        "EB-97",
-        "Q1",
-        "Q2",
-        "Q3",
-        "Q4",
-        "Q5"
-      ]
-    }
-  },
+  "title": "Leginolla TYT Matematik Soru Havuzu",
+  "version": "V65",
+  "total": 10,
   "questions": [
     {
-      "id": "Q1",
-      "topic": "TYT • Sayılar",
-      "correctRate": 64,
-      "question": "Boyları a cm ve b cm olan iki vazo, basamak yüksekliği c cm olan merdiven basamaklarına konulduğunda boy hizalarının zemine uzaklıkları eşit oluyor. a + b ve (a - b)·c ifadelerinden hangileri kesinlikle çift sayıdır?",
-      "trap": "Basamak farkını (k·c) denkleme koyarken c'nin tek/çift durumunu atlamak.",
-      "solution": "Hizalama eşitliği k·c farkı doğurur; parite analiziyle a + b ve (a - b)·c kesinlikle çift gelir."
-    },
-    {
-      "id": "Q2",
-      "topic": "TYT • Sayılar",
-      "correctRate": 41,
-      "question": "Ayşe, Berna, Canan, Derya ve Eylül'ün bir günde çözdüğü soru sayılarına ilişkin çarpım paritesi bilgisine göre toplamı tek sayı olan ikili hangisidir?",
-      "trap": "Çarpımın çift olması için tüm çarpanların çift olması gerektiğini sanmak.",
-      "solution": "Tek + Çift = Tek kuralı ve çarpım koşulları birlikte incelendiğinde Ayşe - Eylül ikilisi elde edilir."
-    },
-    {
-      "id": "Q3",
-      "topic": "TYT • Sayılar",
-      "correctRate": 52,
-      "question": "138 kurabiye 7'lik (a), 4'lük (b) ve 2'lik (c) kutulara yerleştiriliyor. 7a + 4b + 2c = 138 ve a < b < c olmak üzere a + b + c en az kaçtır?",
-      "trap": "En büyük kutuya (7'lik) fazla yüklenip a < b < c sıralamasını bozmak.",
-      "solution": "Sıralama ve tam sayı koşulları altında a, b, c değerleri dengelenerek toplam en az 33 bulunur."
-    },
-    {
-      "id": "Q4",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 43,
-      "question": "ab cm genişliğindeki sepete her iki uçtan b cm içeri ve a cm genişliğinde tabaklar eşit mesafelerle dizildiğinde yerleştirilecek tabak sayısı en fazla kaçtır?",
-      "trap": "Kenar boşluklarını (2b) ve aralık sayısını (n - 1) eksik saymak.",
-      "solution": "Basamak çözümlemesi ve aralık formülü birlikte kurulduğunda tabak sayısı en fazla 9 bulunur."
-    },
-    {
-      "id": "Q5",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 39,
-      "question": "Tam sayı uzunluklu kırmızı ip, ab ve ba basamak ilişkili masada 140 cm ve 86 cm hizalarında durduğuna göre ipin uzunluğu en az kaç cm'dir?",
-      "trap": "ab ile ba arasındaki 9·|a - b| farkını doğrudan eklememek.",
-      "solution": "İki ölçüm arasındaki fark ve basamak koşulları incelendiğinde ip uzunluğu en az 213 cm çıkar."
-    },
-    {
-      "id": "Q6",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 46,
-      "question": "Esra'nın yanında AB TL varsa 2 kg pirzola, BA TL varsa 4 kg kıyma, AA TL varsa 1 kg pirzola + 3 kg kıyma alabilmektedir. BB TL varsa kesin ne alır?",
-      "trap": "Eşitsizlik yönlerini karıştırıp tek bir değer seçmek.",
-      "solution": "Koşullar taraf tarafa birleştirildiğinde BB TL ile kesin olarak 1 kg pirzola ve 1 kg kıyma alınabilir."
-    },
-    {
-      "id": "Q7",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 38,
-      "question": "20!'nin (18! - 4) ile bölümünden kalan m, 16!'nın (14! - 19) ile bölümünden kalan n olduğuna göre n'nin m'ye bölümünden bölüm kaçtır?",
-      "trap": "Faktöriyel açılımında kalanın bölen sınırını aşabileceğini gözden kaçırmak.",
-      "solution": "Bölünen ifadeler bölen cinsinden yazılıp kalanlar sadeleştirildiğinde bölüm 3 bulunur."
-    },
-    {
-      "id": "Q8",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 44,
-      "question": "Sıfırdan ve birbirinden farklı M, N rakamlarıyla ikişer kez yazılarak oluşturulan 4 basamaklı sayılardan biri 6 ile bölünüp 11 ile bölümünden 3 kalanını veriyorsa M·N en az kaçtır?",
-      "trap": "6'ya bölünme için yalnızca çift son rakama bakıp rakam toplamını atlamak.",
-      "solution": "2, 3 ve 11 bölünebilme koşulları birlikte sağlanıp en küçük çarpım 8 elde edilir."
-    },
-    {
-      "id": "Q9",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 37,
-      "question": "m - n = 2, a = m! + n!, b = m! - n! ve EKOK(a,b) + EBOB(a,b) = k·10! olduğuna göre m + n + k toplamı en az kaçtır?",
-      "trap": "Ardışık faktöriyellerin ortak çarpanını almadan doğrudan EKOK/EBOB yazmak.",
-      "solution": "Ortak faktöriyel çarpanı ayrıştırılıp EBOB ve EKOK toplandığında en küçük değer 108 olur."
-    },
-    {
-      "id": "Q10",
-      "topic": "TYT • Periyodik Problemler",
-      "correctRate": 49,
-      "question": "4 gün paylaşım + 3 gün ara düzeninde ilerleyen seride 1. paylaşım pazartesi (2000), 12. paylaşım perşembe (1800) ise 191. paylaşım hangi gün ve kaç beğeni alır?",
-      "trap": "Paylaşım sırası ile takvim gününün periyodunu karıştırmak.",
-      "solution": "3'lü beğeni döngüsü ve gün mod hesabı birlikte uygulandığında Çarşamba - 2100 beğeni bulunur."
-    },
-    {
-      "id": "Q11",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 42,
-      "question": "Ödev tablosunda Berke kendi sorularının 2/3'ünü ve toplam çözülenlerin 2/5'ini bitirmiş, Cemil'in kalan 60 sorusu varsa 4 arkadaşa verilen toplam soru kaçtır?",
-      "trap": "Kişisel tamamlanma oranıyla genel pay oranını aynı paydada sanmak.",
-      "solution": "Oran denkliği kurulduğunda toplam ödev soru sayısı 1440 olarak bulunur."
-    },
-    {
-      "id": "Q12",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 45,
-      "question": "√10, 2√2, √15, 2√3, 3√2, 2√6 sayılarından seçilen ikisiyle oluşturulan kesirlerden kaç tanesi (1, 3/2) açık aralığındadır?",
-      "trap": "Sıralı ikili ile seçilen iki sayı kombinasyonunu karıştırmak.",
-      "solution": "Tüm oranlar karşılaştırıldığında (1, 3/2) aralığına düşen 12 durum bulunur."
-    },
-    {
-      "id": "EB-21",
-      "topic": "TYT • Temel Kavramlar",
-      "correctRate": 47,
-      "question": "a, b ve c sıfırdan farklı rakamlar olmak üzere 4a + 8b + 5c = 84 eşitliğini sağlayan a + b + c toplamı kaç farklı değer alabilir?",
-      "trap": "b ve c seçildikten sonra a'nın 0 veya rakam dışı kalmasını kontrol etmemek.",
-      "solution": "8b + 5c koşulları altında rakam sınırları incelenerek farklı toplam değerleri bulunur."
-    },
-    {
-      "id": "EB-22",
-      "topic": "TYT • Temel Kavramlar",
-      "correctRate": 43,
-      "question": "x + y irrasyonel, x - z ve y/z rasyonel sayı ise x, y ve z sayılarından hangileri kesinlikle irrasyoneldir?",
-      "trap": "y/z rasyonelken y'yi doğrudan irrasyonel sanmak.",
-      "solution": "x - z rasyonel olduğundan x ile z aynı rasyonelliktedir; x + y irrasyonel olduğundan x ve z irrasyoneldir."
-    },
-    {
-      "id": "EB-23",
-      "topic": "TYT • Temel Kavramlar",
-      "correctRate": 49,
-      "question": "2'den 10'a kadar tam sayılarla her satırda beyaz hücreler toplamı yeşil hücreye, satırlar soldan sağa ve yeşil hücreler yukarıdan aşağı artan olacak şekilde doldurulan tabloda x + y + z kaçtır?",
-      "trap": "Sıralama koşullarıyla büyük sayıları üst satırlara koymak.",
-      "solution": "Artan satır ve sütun sınırları yerleştirildiğinde x + y + z = 22 elde edilir."
-    },
-    {
-      "id": "EB-24",
-      "topic": "TYT • Temel Kavramlar",
-      "correctRate": 46,
-      "question": "Ardışık herhangi üç kutudaki sayıların toplamı 17 ve ilk kutudaki sayı 5 olan kutu diziliminde mavi boyalı kutuların toplamı kaçtır?",
-      "trap": "Üçlü periyodun (a, b, c) tekrarını kaydırmak.",
-      "solution": "Her üçüncü kutu aynı değeri alır; ilk kutu 5'ten başlayarak periyot tamamlanır."
-    },
-    {
-      "id": "EB-25",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 51,
-      "question": "(2x + y)·(x + 4y) tek pozitif tam sayı olduğuna göre x^y, xy - x ve x - y ifadelerinden hangileri tektir?",
-      "trap": "x + 4y ifadesinde 4y'yi atlayıp y'yi çift sanmak.",
-      "solution": "Çarpım tek olduğundan 2x + y tek (y tek) ve x + 4y tek (x tek) gelir."
-    },
-    {
-      "id": "EB-26",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 44,
-      "question": "(a·b + 2025)/2026 = c tam sayı eşitliğini sağlayan a, b, c tam sayıları için hangisi daima doğrudur?",
-      "trap": "2026'nın çift olmasını çarpımın paritesine bağlamadan geçmek.",
-      "solution": "a·b + 2025 = 2026·c çift olduğundan a·b tektir; dolayısıyla a ve b tektir."
-    },
-    {
-      "id": "EB-27",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 42,
-      "question": "a^2 + 4b^2 + 5c^2 çift ve a·b + a·c tek doğal sayı ise a·c^2, a + b ve c^b ifadelerinden hangileri tektir?",
-      "trap": "a·(b + c) tek olmasından a'nın ve b+c'nin tek olduğunu çıkarıp b ile c'nin tek/çift ayrımını karıştırmak.",
-      "solution": "a tek ve b + c tek olduğundan biri tek diğeri çifttir; parite tablosuyla tüm maddeler test edilir."
-    },
-    {
-      "id": "EB-28",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 45,
-      "question": "x + y·z ve y + x·z ifadelerinden biri tek diğeri çift pozitif tam sayı ise x + y + z, x - y ve y + z ifadelerinden hangileri her zaman tektir?",
-      "trap": "Farklarını alarak (x - y)(1 - z) üzerinden çarpan paritesini görmemek.",
-      "solution": "İki ifadenin farkı (x - y)(1 - z) tek olduğundan x - y tektir ve z çifttir."
-    },
-    {
-      "id": "EB-29",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 48,
-      "question": "Eşit sandviçli iki kutudan A sınıfına verilince 9 sandviç artıyor, B sınıfına verilince 7 öğrenci sandviç alamıyorsa kutudaki sandviç sayısı ve sınıf farkı hakkında ne söylenir?",
-      "trap": "Artan ve eksik sayılarının toplam/fark paritesini karıştırmak.",
-      "solution": "Kutudaki sayı S, sınıf mevcutları A ve B ise S - A = 9 ve B - S = 7 ilişkisinden pariteler bulunur."
-    },
-    {
-      "id": "EB-30",
-      "topic": "TYT • Tek-Çift Sayılar",
-      "correctRate": 46,
-      "question": "Akıllı saatte Saat -> Adım -> Nabız -> Bildirim -> Saat döngüsünde A basışta Nabız, B basışta Adım, C basışta Saat ekranına geçiliyorsa hangisi kesinlikle çift sayıdır?",
-      "trap": "4 modluk döngüde mod 2 ile mod 4'ü karıştırmak.",
-      "solution": "Döngü adımları 4'ün katları üzerinden kurularak (C - A)·B gibi ifadelerin paritesi netleşir."
-    },
-    {
-      "id": "EB-31",
-      "topic": "TYT • Pozitif-Negatif Sayılar",
-      "correctRate": 45,
-      "question": "x < y < z, x·y - x·z > 0 ve x + y > 0 eşitsizliklerini sağlayan x, y, z gerçel sayılarının işaretleri sırasıyla nedir?",
-      "trap": "x·(y - z) > 0 ve y - z < 0 iken x'in negatif olduğunu gözden kaçırmak.",
-      "solution": "y - z < 0 olduğundan x < 0'dır; x + y > 0 için y > -x > 0 ve z > y > 0 olur."
-    },
-    {
-      "id": "EB-32",
-      "topic": "TYT • Pozitif-Negatif Sayılar",
-      "correctRate": 41,
-      "question": "a < b < 0 < c olmak üzere A = (b - c)/(a + b), B = a/c + c/a ve C = (a·b)/(a - b) ifadelerinin işaretleri sırasıyla nedir?",
-      "trap": "a/c + c/a toplamının negatif olduğunu işaretlerden görememek.",
-      "solution": "b - c < 0 ve a + b < 0 olduğundan A > 0; a ve c zıt işaretli olduğundan B < 0; a - b < 0 ve a·b > 0 olduğundan C < 0'dır."
-    },
-    {
-      "id": "EB-33",
-      "topic": "TYT • Pozitif-Negatif Sayılar",
-      "correctRate": 43,
-      "question": "a^2·b > a·b > a^2·b^2 eşitsizliğine göre a < 1, 1 > b ve 1 > a·b ifadelerinden hangileri doğrudur?",
-      "trap": "b'nin negatif olabileceğini unutup a^2·b > a·b eşitsizliğini yanlış bölmek.",
-      "solution": "a·b < 0 ve a^2 < 1 koşulları incelenerek eşitsizlikler doğrulanır."
-    },
-    {
-      "id": "EB-34",
-      "topic": "TYT • Pozitif-Negatif Sayılar",
-      "correctRate": 40,
-      "question": "x^2 + y·z < x·y·z < 0 < y - x eşitsizliğine göre x, y ve z'nin işaretleri sırasıyla nedir?",
-      "trap": "x^2 >= 0 olmasına rağmen y·z'nin işaretini yanlış tahmin etmek.",
-      "solution": "x·y·z < 0 ve x^2 + y·z < x·y·z koşullarından y·z < 0 ve işaretler belirlenir."
-    },
-    {
-      "id": "EB-35",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 47,
-      "question": "a < b < c < d ardışık tam sayıları için [(a - d)(c - b)]/(bc - bd + a) + (b - d)^2/(a - c) ifadesinin değeri kaçtır?",
-      "trap": "Ardışık tam sayılarda farkları sabit değerlerle yazmadan uzun çarpan açılımına girmek.",
-      "solution": "b - a = 1, c - b = 1, d - c = 1 yazılarak kesirler sadeleştirilir ve sonuç 1 bulunur."
-    },
-    {
-      "id": "EB-36",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 44,
-      "question": "a < b < c ardışık tam sayıları için (1 + 1/a)(1 + 1/b)(1 - 1/c) = 8/9 olduğuna göre a·c + b kaçtır?",
-      "trap": "Kesirleri payda eşitleyerek yazarken işaret hatası yapmak.",
-      "solution": "(a+1)/a · (b+1)/b · (c-1)/c = 8/9 eşitliğinden ardışık tam sayılar çözülür."
-    },
-    {
-      "id": "EB-37",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 42,
-      "question": "a < b < c ardışık tek sayıları için (1 + 2/a)(1 + 2/b)(1 + 2/c) = 9/7 eşitliğine göre a + b + c toplamı kaçtır?",
-      "trap": "Ardışık tek sayılarda farkın 2 olduğunu unutup 1 eklemek.",
-      "solution": "Ardışık tek sayılar yerine yazılıp sadeleştirme yapıldığında toplam 69 bulunur."
-    },
-    {
-      "id": "EB-38",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 48,
-      "question": "T = 1 + 3 + 5 + ... + n tek sayılar toplamında her terim 2 artırıldığında T değeri 48 artıyorsa T'nin rakamları toplamı kaçtır?",
-      "trap": "Her terimin 2 artmasının terim sayısına göre toplamı 2·k artıracağını unutmak.",
-      "solution": "2·k = 48 -> k = 24 terim bulunur; ilk 24 tek sayının toplamı 24^2 = 576'dır."
-    },
-    {
-      "id": "EB-39",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 43,
-      "question": "n katlı piramit gökdelende her katta oda sayısı 1 artıp numaralar ardışık tek sayılardan oluşuyorsa 443 numaralı oda kaçıncı kattadır?",
-      "trap": "443'ün kaçıncı tek sayı olduğunu bulduktan sonra k·(k+1)/2 üçgensel sınırını atlamak.",
-      "solution": "443, 222. tek sayıdır; ardışık kat kapasiteleriyle bulunduğu kat belirlenir."
-    },
-    {
-      "id": "EB-40",
-      "topic": "TYT • Ardışık Sayılar",
-      "correctRate": 46,
-      "question": "İlk 4 basamağı 1; 2,3; 4,5,6; 7,8,9,10 şeklinde giden sayı piramidinin 10. basamağındaki sayıların toplamı kaçtır?",
-      "trap": "10. basamaktaki ilk sayıyı bulurken önceki 9 satırın toplam eleman sayısını (45) eksik almak.",
-      "solution": "10. basamakta 46'dan 55'e kadar 10 ardışık sayı vardır; ortanca ile çarpılıp toplam bulunur."
-    },
-    {
-      "id": "EB-41",
-      "topic": "TYT • Faktöriyel",
-      "correctRate": 45,
-      "question": "(a - 3)! + (7 - a)! ifadesi gerçel sayı olduğuna göre a'nın alabileceği değerlerin toplamı kaçtır?",
-      "trap": "Faktöriyel içinin negatif olamayacağını (a >= 3 ve 7 >= a) sınırlandırmamak.",
-      "solution": "3 <= a <= 7 tam sayıları (3, 4, 5, 6, 7) toplanarak sonuç 25 bulunur."
-    },
-    {
-      "id": "EB-42",
-      "topic": "TYT • Faktöriyel",
-      "correctRate": 41,
-      "question": "m ve n tam sayı olmak üzere (m + 3)! = (n - 4)! eşitliğini sağlayan m - n farkının farklı değerlerinin toplamı kaçtır?",
-      "trap": "0! = 1 ve 1! = 1 eşitliklerinin birden fazla (m + 3, n - 4) ikilisi üretebileceğini unutmak.",
-      "solution": "(0,0), (0,1), (1,0), (1,1) durumlarından m ve n değerleri bulunup farklar toplanır."
-    },
-    {
-      "id": "EB-43",
-      "topic": "TYT • Faktöriyel",
-      "correctRate": 44,
-      "question": "a! = 56·b! eşitliğini sağlayan pozitif tam sayılar için b'nin alabileceği değerler toplamı kaçtır?",
-      "trap": "56 = 8·7 ardışık çarpımını görüp b = 6'yı tek değer sanmak.",
-      "solution": "a = 8, b = 6 temel çözümünün yanında faktöriyel eşitlik koşulları kontrol edilir."
-    },
-    {
-      "id": "EB-44",
-      "topic": "TYT • Faktöriyel",
-      "correctRate": 43,
-      "question": "27! = a·2^b eşitliğinde a çift doğal sayı ise b'nin alabileceği doğal sayı değerlerinin toplamı kaçtır?",
-      "trap": "27! içindeki toplam 2 çarpanı sayısını (23) bulup 1'den 22'ye kadar toplamayı unutmak.",
-      "solution": "27! içinde 23 tane 2 çarpanı vardır; a çift olması için b en fazla 22 olur ve 1..22 toplamı 253 gelir."
-    },
-    {
-      "id": "EB-45",
-      "topic": "TYT • Faktöriyel",
-      "correctRate": 49,
-      "question": "98! + 99! toplamının sondan kaç basamağı sıfırdır?",
-      "trap": "Toplamda sondaki sıfır sayısının küçük faktöriyeldeki 5 çarpanı sayısına eşit olduğunu unutmak.",
-      "solution": "98! + 99! = 100·98!; 98! içindeki 5 çarpanı sayısı (19 + 3 = 22) ile 100'den gelen 2 sıfır eklenir."
-    },
-    {
-      "id": "EB-46",
-      "topic": "TYT • Asal Sayılar",
-      "correctRate": 42,
-      "question": "x, y, z farklı asal sayılar ve z·(x + y) = 30 - z eşitliğine göre x + y + z toplamı en çok kaçtır?",
-      "trap": "30 - z ifadesinin z'ye bölünmesi gerektiğini denklem düzenlemeden görmek.",
-      "solution": "z·(x + y + 1) = 30 eşitliğinden z'nin 30'un asal bölenleri (2, 3, 5) olduğu bulunur."
-    },
-    {
-      "id": "EB-47",
-      "topic": "TYT • Asal Sayılar",
-      "correctRate": 39,
-      "question": "a ve b asal sayılar, a·b + a + b = 167 ve b > a olduğuna göre b - a farkının alabileceği değerler toplamı kaçtır?",
-      "trap": "İki yana 1 ekleyip (a + 1)(b + 1) = 168 çarpanlarına ayırma tekniğini kaçırmak.",
-      "solution": "(a + 1)(b + 1) = 168 asal/çift çarpan ikililerinden a ve b asal değerleri seçilir."
-    },
-    {
-      "id": "EB-48",
-      "topic": "TYT • Asal Sayılar",
-      "correctRate": 41,
-      "question": "6a^2 - a·b = a·c - 12 eşitliğini sağlayan a, b, c asal sayıları için a + b + c toplamı en az kaçtır?",
-      "trap": "a'nın asal sayı olmasının sol/sağ tarafta bölünebilirlik kısıtı oluşturduğunu atlamak.",
-      "solution": "a·(6a - b - c) = -12 eşitliğinden a'nın 2 veya 3 olabileceği durumlar incelenir."
-    },
-    {
-      "id": "EB-49",
-      "topic": "TYT • Asal Sayılar",
-      "correctRate": 45,
-      "question": "İki basamaklı bir asal sayının rakamlarının tersi de asalsa buna lasa sayısı denir; kaç tane lasa sayısı vardır?",
-      "trap": "Tek basamaklıları veya çift rakam içerenleri saymaya dahil etmek.",
-      "solution": "11, 13, 17, 31, 37, 71, 73, 79, 97 asallarından tersi de asal olanlar sayılır."
-    },
-    {
-      "id": "EB-50",
-      "topic": "TYT • Asal Sayılar",
-      "correctRate": 40,
-      "question": "a, b, c farklı asal sayılar; a·(b - c) = 40 ve c·(b - a) = 18 olduğuna göre a·b·c çarpımı kaçtır?",
-      "trap": "40 ve 18'in çarpanlarından asal olan a ve c'yi seçerken b'yi ortak tutmamak.",
-      "solution": "a = 2, c = 3 ve b = 23 değerleri iki eşitliği de sağlar; çarpım bulunur."
-    },
-    {
-      "id": "EB-51",
-      "topic": "TYT • Sayılar",
-      "correctRate": 43,
-      "question": "1·1! + 2·2! + 3·3! + ... + 49·49! = A! - 1 eşitliğine göre A! sayısının sondan kaçıncı basamağı sıfırdan farklıdır?",
-      "trap": "n·n! = (n + 1)! - n! teleskopik özdeşliğini fark etmeden toplamaya çalışmak.",
-      "solution": "Sol taraf 50! - 1 olduğundan A! = 50!; 50! sondaki sıfır sayısı 10 + 2 = 12'dir, dolayısıyla 13. basamak sıfırdan farklıdır."
-    },
-    {
-      "id": "EB-52",
-      "topic": "TYT • Sayılar",
-      "correctRate": 41,
-      "question": "a, b, c ardışık pozitif tam sayılar ve a! + b! + c! = 64·n! eşitliğine göre a + b + c toplamı kaçtır?",
-      "trap": "a! + (a+1)! + (a+2)! ifadesini a! parantezine alıp 1 + (a+1) + (a+1)(a+2) = (a+2)^2 özdeşliğini kaçırmak.",
-      "solution": "a! · (a + 2)^2 = 64·n! özdeşliğinden a ve b, c değerleri belirlenir."
-    },
-    {
-      "id": "EB-53",
-      "topic": "TYT • Sayılar",
-      "correctRate": 44,
-      "question": "a, b, c farklı tam sayılar için a(a + b) = c(c + b) = 17 eşitliği veriliyor; a·b·c çarpımı kaç olabilir?",
-      "trap": "17'nin asal olmasını kullanıp a ve c'nin 1 veya -1 olabileceğini gözden kaçırmak.",
-      "solution": "a - c ≠ 0 iken fark alınarak b = -(a + c) bulunur ve 17'nin bölenlerinden değerler elde edilir."
-    },
-    {
-      "id": "EB-54",
-      "topic": "TYT • Sayılar",
-      "correctRate": 46,
-      "question": "2^a + 5^b = 29 ve 2^b + 5^c = 629 eşitliklerini sağlayan pozitif tam sayılar için a + b + c kaçtır?",
-      "trap": "Üstel denklemlerde 5'in kuvvetlerini (5, 25, 125, 625) hızlı test etmemek.",
-      "solution": "5^b < 29 -> b = 1 veya 2; b = 2 için 5^2 = 25 ve 2^a = 4 -> a = 2; ardından 5^c = 625 -> c = 4 bulunur."
-    },
-    {
-      "id": "EB-55",
-      "topic": "TYT • Sayılar",
-      "correctRate": 42,
-      "question": "a ve b tam sayılar, a = x - 6, b = x + 5 ve a·b < 0 olduğuna göre sonlu sayıdaki x tam sayılarının toplamı kaçtır?",
-      "trap": "Çarpımın negatif olması için -5 < x < 6 aralığını yazarken uç noktaları dahil etmek.",
-      "solution": "-4, -3, ..., 5 tam sayılarının toplamı kolayca hesaplanır."
-    },
-    {
-      "id": "EB-56",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 45,
-      "question": "xyx ve yxy üç basamaklı sayılarının toplamı iki basamaklı xz sayısının 37 katına eşitse x + y + z en fazla kaçtır?",
-      "trap": "xyx + yxy = 111(x + y) eşitliğini 37·3·(x + y) şeklinde sadeleştirmemek.",
-      "solution": "3(x + y) = 10x + z -> z = 3y - 7x koşulundan rakam sınırlarıyla en büyük toplam bulunur."
-    },
-    {
-      "id": "EB-57",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 43,
-      "question": "AB - CD çarpımında A'yı 2 artırıp C'yi 2 azaltmak çarpımı 360 artırıyorsa bu koşulu sağlayan AB + CD toplamı en çok kaçtır?",
-      "trap": "A'nın onlar basamağında olduğunu (20·CD) ve C'nin onlar basamağında olduğunu (-20·AB) unutmak.",
-      "solution": "20·CD - 20·AB = 360 -> CD - AB = 18 eşitliğinden en büyük toplam elde edilir."
-    },
-    {
-      "id": "EB-58",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 40,
-      "question": "(ab)^2 = (ba)^2 + 495·(a - b) eşitliğini sağlayan kaç farklı (a, b) sıralı ikilisi vardır?",
-      "trap": "(ab)^2 - (ba)^2 farkını (ab - ba)(ab + ba) = 99(a - b)·11(a + b) şeklinde çarpanlarına ayırmamak.",
-      "solution": "9(a + b) = 45 -> a + b = 5 koşulunu sağlayan rakam ikilileri sayılır."
-    },
-    {
-      "id": "EB-59",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 44,
-      "question": "Rakamları farklı üç basamaklı bir sayıya rakamları toplamı eklendiğinde dört basamaklı oluyorsa buna cehar sayı denir; kaç farklı cehar sayı vardır?",
-      "trap": "999'a yaklaştıkça rakamları farklılık koşulunu atlamak.",
-      "solution": "Sayı + rakam toplamı >= 1000 sınırını zorlayan 900'lü rakamları farklı sayılar kontrol edilir."
-    },
-    {
-      "id": "EB-60",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 42,
-      "question": "n doğal sayı için (10^(n+2) - 73)/9 = A sayısının rakamları toplamı 54 ise n kaçtır?",
-      "trap": "10^(n+2) - 1'in 9'a bölümünün n+2 tane 9 verdiğini, -72/9 = -8 eklenince basamakların değiştiğini atlamak.",
-      "solution": "A sayısının basamak yapısı yazılıp rakamlar toplamı 54'e eşitlenerek n bulunur."
-    },
-    {
-      "id": "EB-61",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 43,
-      "question": "Üç basamaklı abb ve bab sayılarından biri 11 ile diğeri 12 ile tam bölünüyor ve abc sayısı 8 ile tam bölünüyorsa c kaçtır?",
-      "trap": "12 ile bölünme için hem 3 hem 4 bölünebilmesini birlikte sağlamamak.",
-      "solution": "11 ile bölünme koşulundan rakam ilişkisi kurulup 12 ve 8 bölünebilmesiyle c belirlenir."
-    },
-    {
-      "id": "EB-62",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 41,
-      "question": "Dört basamaklı abcd, üç basamaklı abc ve iki basamaklı ad sayıları 45 ile tam bölünüyorsa (a + b) - (c + d) kaçtır?",
-      "trap": "45 ile bölünme için 5 ve 9 kurallarını üç sayıda da ayrı ayrı uygulamamak.",
-      "solution": "5'e bölünmeden d = 0 veya 5; ad için 9'a bölünmeden a + d = 9 -> d = 5, a = 4 bulunur."
-    },
-    {
-      "id": "EB-63",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 45,
-      "question": "Rakamları sıfırdan farklı üç basamaklı bir sayının rakamlarının yerleri değiştirilerek yazılan 6 sayının toplamı için hangisi kesinlikle doğrudur?",
-      "trap": "6 sayının toplamının 222·(a + b + c) olduğunu bulup 9'a bölünmeyi kesin sanmak.",
-      "solution": "222·(a + b + c) daima 6'ya tam bölünür; a + b + c 3'ün katı olmayabilir."
-    },
-    {
-      "id": "EB-64",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 42,
-      "question": "Eliz 113'ten başlayıp ileri 5'er atlayarak xxy sayısına, oradan geri 9'ar atlayarak yxx sayısına toplam 77 atlamada ulaşıyorsa x·y kaçtır?",
-      "trap": "İleri ve geri atlama sayılarının toplamının 77 olduğunu tek bilinmeyende kurmamak.",
-      "solution": "113 + 5k = 100x + 10x + y ve 110x + y - 9(77 - k) = 100y + 10x + x denklem sistemi çözülür."
-    },
-    {
-      "id": "EB-65",
-      "topic": "TYT • Bölme-Bölünebilme",
-      "correctRate": 46,
-      "question": "1'den 9'a kadar rakamların her biri değeri kadar yan yana yazılmasıyla oluşan 45 basamaklı sayının 11 ile bölümünden kalan kaçtır?",
-      "trap": "45 basamakta + / - işaretlerinin her rakam bloğunda nasıl değiştiğini saymadan atlamak.",
-      "solution": "Alternatif basamak toplamı farkı mod 11 ile hesaplanarak kalan bulunur."
-    },
-    {
-      "id": "EB-66",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 40,
-      "question": "a, b, c, d rakamlar; EKOK(a,b)=20, EKOK(b,c)=35, EKOK(c,d)=56 ise EKOK(a,d) kaçtır?",
-      "trap": "Ortak komşu çarpanları (örneğin c'nin 7 çarpanı) ayırmadan doğrudan çarpım almak.",
-      "solution": "EBOB ve EKOK çarpanlarından a, b, c, d rakamları ayrıştırılıp EKOK(a,d) hesaplanır."
-    },
-    {
-      "id": "EB-67",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 42,
-      "question": "m ve n aralarında asal sayılar; EBOB(m,n) = 22 - m ve EKOK(m,n) = n^2 - 100 ise m + n toplamı kaçtır?",
-      "trap": "Aralarında asal iki sayının EBOB'unun 1 olduğunu unutup 22 - m'yi farklı sanmak.",
-      "solution": "22 - m = 1 -> m = 21; aralarında asallık ve n^2 - 100 katı koşulundan n bulunur."
-    },
-    {
-      "id": "EB-68",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 39,
-      "question": "EKOK(5, x) = EBOB(60, x) eşitliğini sağlayan kaç farklı x pozitif tam sayısı vardır?",
-      "trap": "x'in 5'in katı olması gerektiğini ve 60'ın bölenleri içinde 5 katlarını seçmeyi unutmak.",
-      "solution": "x, 60'ın böleni olup 5·k şeklinde yazılır; her k için eşitlik kontrol edilir."
-    },
-    {
-      "id": "EB-69",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 44,
-      "question": "a, b, c, d pozitif tam sayılar (d < c < b < a); EBOB(a,b)=3, EBOB(b,c)=15, EBOB(c,d)=6, EBOB(a,d)=24 ise a+b+c+d en az kaçtır?",
-      "trap": "Ortak bölen çarpanlarını en küçük seçerken sıralama (d < c < b < a) kısıtını bozmak.",
-      "solution": "Verilen EBOB'ların EKOK/çarpan yapısından en küçük uygun tam sayılar kurulur."
-    },
-    {
-      "id": "EB-70",
-      "topic": "TYT • EBOB-EKOK",
-      "correctRate": 45,
-      "question": "A ve B aralarında asal pozitif tam sayılar ve EKOK(A,B)/EBOB(A,B) = 900 ise A + B toplamı en az kaçtır?",
-      "trap": "Aralarında asal sayılarda EBOB(A,B) = 1 olduğunu ve A·B = 900 olduğunu görmemek.",
-      "solution": "A·B = 900 = 4·225 (aralarında asal) için en küçük toplam 4 + 225 değil, 20 ve 45 asal değil; 9 ve 100 -> 109 bulunur."
-    },
-    {
-      "id": "EB-71",
-      "topic": "TYT • Periyodik Problemler",
-      "correctRate": 44,
-      "question": "579 sayısına tek adımlarda birler-onlar, çift adımlarda onlar-yüzler basamağı değiştirilerek devam edildiğinde 81. ve 106. adımlardaki ilgili rakamların toplamı kaçtır?",
-      "trap": "Döngünün kaç adımda başa döndüğünü (6 adım) bulmadan doğrudan tek/çift bakmak.",
-      "solution": "Adım dizisi 6 periyotta tekrar eder; 81 ve 106 mod 6 ile hedef rakamlar okunur."
-    },
-    {
-      "id": "EB-72",
-      "topic": "TYT • Periyodik Problemler",
-      "correctRate": 42,
-      "question": "Üç günde bir elma, beş günde bir kiraz diken ve ikisinin çakıştığı gün bir de ihlamur diken Sinan Pazar günü başlayıp 112. ağacı diktiğinde ağaç sayıları ne olur?",
-      "trap": "İlk gün (0. gün) üç ağacın birden dikildiğini (3 ağaç) saymaya katmamak.",
-      "solution": "Gün gün kümülatif ağaç sayısı 112'ye ulaştığı gün bulunup türlere göre sayılır."
-    },
-    {
-      "id": "EB-73",
-      "topic": "TYT • Periyodik Problemler",
-      "correctRate": 41,
-      "question": "Turuncu, mavi, yeşil, kırmızı kabinlerin sırayla dizildiği teleferikte 75. kişi mavi kabinle çıkıyorsa 12., 100. ve 240. kişiler hangi kabinledir?",
-      "trap": "75. kişinin mavi olmasıyla periyodun başlangıç kaymasını (mod 4) eşitlememek.",
-      "solution": "75 mod 4 = 3 maviye karşılık gelir; buradan mod 4 kalıpları kurulur."
-    },
-    {
-      "id": "EB-74",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 45,
-      "question": "1/x - 3/y - 5/z = 20 eşitliğine göre (6z + 5)/z + (4y + 3)/y - (2x + 1)/x işleminin sonucu kaçtır?",
-      "trap": "Kesirleri ayırıp 6 + 5/z + 4 + 3/y - 2 - 1/x yazarken işaretleri karıştırmak.",
-      "solution": "Sabitler 6 + 4 - 2 = 8; kalan kesirli kısım -20 olduğundan 8 - 20 = -12 bulunur."
-    },
-    {
-      "id": "EB-75",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 43,
-      "question": "85/64 = x/4 + y/16 + z/64 eşitliğini sağlayan sıfırdan farklı rakamlar için x + y + z en çok kaçtır?",
-      "trap": "Payda 64'te birleştirirken 16x + 4y + z = 85 denklemini sistematik çözmemek.",
-      "solution": "16x + 4y + z = 85 denkleminde x en fazla 5 olabilir; rakam koşulları test edilir."
-    },
-    {
-      "id": "EB-76",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 40,
-      "question": "a = 0,46 (devirli) ve b = 0,261 (devirli) olduğuna göre a + b toplamının virgülden sonraki kaç basamağı devreder?",
-      "trap": "Devreden basamak sayısını doğrudan EKOK(2, 3) = 6 sanmak.",
-      "solution": "Devreden ondalıkların toplamında devir uzunluğu ve başlangıç kaymaları birlikte incelenir."
-    },
-    {
-      "id": "EB-77",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 42,
-      "question": "0 ile 1 arası 4, 1 ile 3 arası 5, 3 ile 6 arası 6 eş parçaya ayrılan sayı doğrusunda a, b, c noktaları için a·b·c çarpımı kaçtır?",
-      "trap": "Aralık uzunluğunu (örneğin 1 ile 3 arası 2 birim) 5'e bölmek yerine 1'e bölmek.",
-      "solution": "Her aralığın uzunluğu bölme sayısına bölünerek birim adım bulunur ve çarpılır."
-    },
-    {
-      "id": "EB-78",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 44,
-      "question": "33,6 birimlik üç çubuğa dizilen sarı ve mavi özdeş disklerde verilen yükseklik farklarına göre x kaç birimdir?",
-      "trap": "Çubuğun toplam boyu ile boş kalan ip uzunluğu arasındaki ilişkiyi ters kurmak.",
-      "solution": "Sarı ve mavi disk kalınlıkları iki denklemle bulunup üçüncü durumdaki x hesaplanır."
-    },
-    {
-      "id": "EB-79",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 41,
-      "question": "15 eş parçalık peynir kalıbından koparılan parçalar sonrası kalan kısmın ilk ağırlığa oranı hangisi olabilir?",
-      "trap": "Görseldeki parça sayısını sayarken koparılmış boşlukları da dolu saymak.",
-      "solution": "Kalan parça adedi 15'e oranlanıp sadeleştirilmiş kesirler şıklarla eşleştirilir."
-    },
-    {
-      "id": "EB-80",
-      "topic": "TYT • Rasyonel Sayılar",
-      "correctRate": 43,
-      "question": "1/(1·2) + 1/(2·3) + 1/(3·4) + ... + 1/(29·30) toplamının sonucu kaçtır?",
-      "trap": "1/(n(n+1)) = 1/n - 1/(n+1) ayrıştırmasını yapmadan payda eşitlemeye çalışmak.",
-      "solution": "Ara terimler birbirini götürür; sonuç 1 - 1/30 = 29/30 bulunur."
-    },
-    {
-      "id": "EB-81",
-      "topic": "TYT • 1. Dereceden Denklemler",
-      "correctRate": 45,
-      "question": "15 + 16 / [2 + 12 / (3 + 9/(x - 2))] = 18 eşitliğini sağlayan x kaçtır?",
-      "trap": "İç içe kesirlerde en dıştan başlamak yerine adım adım sadeleştirmemek.",
-      "solution": "Kesir katmanları geriye doğru çözülerek x = 17 bulunur."
-    },
-    {
-      "id": "EB-82",
-      "topic": "TYT • 1. Dereceden Denklemler",
-      "correctRate": 42,
-      "question": "2a + b = 10, a - 2c = 0 ve b + c = 7 denklem sistemine göre a·b·c çarpımı kaçtır?",
-      "trap": "Üç bilinmeyenli sistemde tek bir değişken üzerinden yerine koymamak.",
-      "solution": "a = 2c ve b = 7 - c yazılarak c = 3, a = 6, b = 4 bulunur."
-    },
-    {
-      "id": "EB-83",
-      "topic": "TYT • 1. Dereceden Denklemler",
-      "correctRate": 41,
-      "question": "4, 2 ve 1 litrelik yağ şişeleriyle yapılan iki tartımda toplam kütleler 6720 g ve 3040 g ise 4 litrelik şişeye 1 L yağ konduğunda tartı kaç g gösterir?",
-      "trap": "Şişe ağırlığı ile yağ ağırlığını ayrı ayrı tanımlamamak.",
-      "solution": "Şişe ve yağ birim ağırlıkları sistemden çözülüp istenen ağırlık hesaplanır."
-    },
-    {
-      "id": "EB-84",
-      "topic": "TYT • Basit Eşitsizlikler",
-      "correctRate": 44,
-      "question": "x^2 < x ve x·y >= y eşitsizliklerine göre 0 < x < 1, x - y > 0 ve x + y < 0 ifadelerinden hangileri her zaman doğrudur?",
-      "trap": "x·y >= y ifadesinden y'yi sadeleştirirken y'nin işaretini (negatifse eşitsizlik yön değiştirir) atlamak.",
-      "solution": "0 < x < 1 için x - 1 < 0; y(x - 1) >= 0 olduğundan y <= 0 olur; buradan x - y > 0 kesin doğrudur."
-    },
-    {
-      "id": "EB-85",
-      "topic": "TYT • Basit Eşitsizlikler",
-      "correctRate": 40,
-      "question": "a, b, c, d sıfırdan farklı gerçel sayılar; c < 0 < 1/a + 1/c < 1/b + 1/c < 1/b + 1/d ve a·d < 0 ise sıralama nedir?",
-      "trap": "Negatif kesirlerde ters çevirirken eşitsizlik yönünü ters almayı unutmak.",
-      "solution": "Eşitsizlik adımlarından işaretler ve mutlak büyüklükler çıkarılarak sıralama kurulur."
-    },
-    {
-      "id": "EB-86",
-      "topic": "TYT • Basit Eşitsizlikler",
-      "correctRate": 43,
-      "question": "-3 < x < 8 olmak üzere x^2 - 6x + 11 ifadesinin alabileceği en küçük tam sayı değeri kaçtır?",
-      "trap": "Tam kareye tamamlamadan uç değerleri (-3 ve 8) yerine koymak.",
-      "solution": "(x - 3)^2 + 2 ifadesi x = 3 için en küçük 2 değerini alır; 3 bu aralıktadır."
-    },
-    {
-      "id": "EB-87",
-      "topic": "TYT • Basit Eşitsizlikler",
-      "correctRate": 42,
-      "question": "x < x·y < x^2·y^2 < y eşitsizliğine göre x·y > 1, x < 1 ve y < 1 ifadelerinden hangileri kesinlikle doğrudur?",
-      "trap": "x·y ve x^2·y^2 sıralamasından |x·y| > 1 sonucunu çıkarmamak.",
-      "solution": "Pozitif bir sayının karesi kendisinden büyükse mutlak değeri 1'den büyüktür; işaret ve aralık analizi yapılır."
-    },
-    {
-      "id": "EB-88",
-      "topic": "TYT • Mutlak Değer",
-      "correctRate": 44,
-      "question": "|x - 17| + |x + 37| = a eşitliğini sağlayan 55 farklı x tam sayısı varsa a kaçtır?",
-      "trap": "İki kritik nokta arasındaki tam sayı adedini yanlış saymak.",
-      "solution": "-37 ile 17 arasındaki mesafe 54 birimdir; 55 tam sayı için a = 54 bulunur."
-    },
-    {
-      "id": "EB-89",
-      "topic": "TYT • Mutlak Değer",
-      "correctRate": 41,
-      "question": "||3x - 6| - 2| = x - 2 denklemini sağlayan x değerlerinin toplamı kaçtır?",
-      "trap": "Sağ taraftaki x - 2 ifadesinin negatif olamayacağı (x >= 2) koşulunu kontrol etmemek.",
-      "solution": "x >= 2 koşulu altında mutlak değer içleri açılarak kökler bulunur ve toplanır."
-    },
-    {
-      "id": "EB-90",
-      "topic": "TYT • Mutlak Değer",
-      "correctRate": 39,
-      "question": "A = |x + 3| + |2x + 4| + |x - 8| ifadesinin en küçük değeri kaçtır?",
-      "trap": "Kritik noktaları (-3, -2, 8) sıralamadan tek noktada denemek.",
-      "solution": "Kökler sıralanıp x = -2 noktasında değer hesaplandığında en küçük değer bulunur."
-    },
-    {
-      "id": "EB-91",
-      "topic": "TYT • Üslü Sayılar",
-      "correctRate": 45,
-      "question": "2^a = 3^b = 5^c = m ve 1/a + 1/b + 1/c = 1/4 olduğuna göre m^2 sayısı kaç basamaklıdır?",
-      "trap": "1/a + 1/b + 1/c toplamını çarpıma dönüştürmeyi atlamak.",
-      "solution": "m^(1/a + 1/b + 1/c) = 30 -> m^(1/4) = 30 -> m = 30^4; m^2 = 30^8'in basamak sayısı bulunur."
-    },
-    {
-      "id": "EB-92",
-      "topic": "TYT • Üslü Sayılar",
-      "correctRate": 43,
-      "question": "A = 0,000...8 (9 basamak) ve B = 25000...0 (20 basamak) çarpımının sondan kaç basamağı sıfırdır?",
-      "trap": "Ondalık sayının 10'un negatif kuvvetini toplam sıfır sayısından düşmemek.",
-      "solution": "A = 8·10^-8 ve B = 25·10^19 çarpımından 200·10^11 -> sondan 13 sıfır elde edilir."
-    },
-    {
-      "id": "EB-93",
-      "topic": "TYT • Üslü Sayılar",
-      "correctRate": 42,
-      "question": "x = 10^48 - 48 sayısının rakamları toplamı kaçtır?",
-      "trap": "10^48 - 1'de 48 tane 9 olduğunu düşünüp -47 çıkarmayı basamak basamak saymamak.",
-      "solution": "Son iki basamak ve önceki 9'lu blok ayrıştırılarak rakamlar toplamı bulunur."
-    },
-    {
-      "id": "EB-94",
-      "topic": "TYT • Üslü Sayılar",
-      "correctRate": 41,
-      "question": "(x - 2)^(x - 3) = 1 denklemini sağlayan x gerçel sayılarının çarpımı kaçtır?",
-      "trap": "Üssün 0 olması durumunun yanında tabanın 1 veya -1 olması (çift üs kontrolüyle) durumlarını unutmak.",
-      "solution": "x - 3 = 0, x - 2 = 1 ve x - 2 = -1 (üs çift mi kontrolüyle) kökleri bulunur."
-    },
-    {
-      "id": "EB-95",
-      "topic": "TYT • Üslü Sayılar",
-      "correctRate": 44,
-      "question": "4^9 + 4^9 metrekarelik alanı 8^5 dakikada sulayan sistem, 4^7·25 metrekarelik alanı kaç dakikada sular?",
-      "trap": "4^9 + 4^9 ifadesini 4^18 sanmak.",
-      "solution": "2·4^9 = 2^19 alan 2^15 dakikada sulanır; oran kurularak süre bulunur."
-    },
-    {
-      "id": "EB-96",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 43,
-      "question": "(√3 + 1)/(√7 - 1) = a ise b = (√7 + 1)/(√3 - 1) ifadesinin a türünden eşiti nedir?",
-      "trap": "Eşlenikle çarpmadan önce oranların çarpımını (a·b) incelememek.",
-      "solution": "a ve b ifadeleri eşleniklerle sadeleştirilip a cinsinden yazılır."
-    },
-    {
-      "id": "EB-97",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 40,
-      "question": "³√(9 + 4√5) + ³√(9 - 4√5) toplamı kaçtır?",
-      "trap": "İç içe küpköklerde (2 + √5)^3 = 2 + 15√5 + 30 + 5√5 = 32 + 20√5 değil, tam küp açılımını yanlış yapmak.",
-      "solution": "Küpköklerin küpü alınıp toplam denklemi çözülerek sonuç bulunur."
-    },
-    {
-      "id": "EB-98",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 42,
-      "question": "x + √x = 19 olduğuna göre x + 19/√x ifadesinin değeri kaçtır?",
-      "trap": "19 yerine √x·(1 + √x) yazıp sadeleştirmeyi görmemek.",
-      "solution": "19 = √x(√x + 1) yazılarak kesir sadeleştirilir ve değer bulunur."
-    },
-    {
-      "id": "EB-99",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 39,
-      "question": "Kenar uzunluğu m√n birim olan karenin alanı 1200 birimkare ise m + n aşağıdakilerden hangisi olamaz?",
-      "trap": "m^2·n = 1200 eşitliğinde tam kare çarpanları (1, 4, 16, 25, 100, 400) eksik taramak.",
-      "solution": "1200'ün tam kare bölenleri üzerinden (m, n) çiftleri bulunup m + n değerleri elenir."
-    },
-    {
-      "id": "EB-100",
-      "topic": "TYT • Köklü Sayılar",
-      "correctRate": 41,
-      "question": "(4 + √17 + √13) / (1 + √17 - √13) işleminin sonucu kaçtır?",
-      "trap": "Pay ve paydadaki √17 + √13 / √17 - √13 yapısını eşlenikle çarpmadan açmaya çalışmak.",
-      "solution": "Eşlenik çarpımı ve ortak terim sadeleştirmesiyle sonuç sade biçimde bulunur."
-    },
-    {
       "id": "SS-01",
-      "topic": "Sayı Problemleri",
+      "topic": "TYT • Sayı Problemleri",
       "correctRate": 52,
-      "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Yanındaki 300 metrekarelik tarlayı da alıp onun da %30'unu buğdaya ayırınca buğday ekili alan %20 artıyor. Başlangıçtaki tarla alanı kaç metrekaredir?",
-      "options": [
-        "A) 2500",
-        "B) 2000",
-        "C) 1500",
-        "D) 1000",
-        "E) 800"
-      ],
+      "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Daha sonra Mert, tarlasının hemen yanındaki 300 metrekarelik tarlayı da satın alarak ekim yapacağı alanı büyütmüştür. Yeni aldığı tarlanın da yine %30'unu buğdaya ayıran Mert, buğday ekili alanın eski duruma göre %20 arttığını fark ettiğine göre Mert'in tarlasının alanı başlangıçta kaç metrekaredir?",
+      "options": ["A) 2500", "B) 2000", "C) 1500", "D) 1000", "E) 800"],
       "answer": 2,
       "trap": "Yeni eklenen 300 m²'nin %30'unu (90 m²) buğday artışına eklemeyi unutmak.",
-      "solution": "0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
+      "solution": "Başlangıç alanı A ise buğday 0,3A olur. 300 m²'nin %30'u = 90 m² eklenince 0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
     },
     {
       "id": "SS-02",
-      "topic": "Sayı Problemleri",
+      "topic": "TYT • Sayı Problemleri",
       "correctRate": 55,
-      "question": "Barınaktaki hayvanların %60'ı köpek, %40'ı kedidir. x köpek sahiplenilip x kedi alındığında köpek ve kedi sayısı eşit oluyor. Kedi sayısı başlangıca göre yüzde kaç artmıştır?",
-      "options": [
-        "A) 20",
-        "B) 25",
-        "C) 30",
-        "D) 35",
-        "E) 40"
-      ],
+      "question": "Bir hayvan barınağındaki hayvanların %60'ı köpek, %40'ı kedidir. Bir süre sonra bazı köpekler sahiplendirilip yerlerine sahiplendirilen köpek sayısı kadar kedi alınmıştır. Bu değişiklik sonunda barınaktaki köpek ve kedi sayısı eşit hale gelmiştir. Buna göre kedi sayısı başlangıca göre yüzde kaç artmıştır?",
+      "options": ["A) 20", "B) 25", "C) 30", "D) 35", "E) 40"],
       "answer": 1,
-      "trap": "Artış yüzdesini toplam hayvan sayısına göre oranlamak.",
-      "solution": "60k - x = 40k + x => x = 10k; 10k / 40k = %25 artış."
+      "trap": "Artış yüzdesini başlangıçtaki kedi sayısına (40k) değil toplam hayvan sayısına (100k) oranlamak.",
+      "solution": "60k - x = 40k + x => x = 10k. Kedi sayısı 40k'dan 50k'ya çıktığı için artış oranı 10k / 40k = %25'tir."
     },
     {
       "id": "SS-03",
-      "topic": "Sayı Problemleri",
+      "topic": "TYT • Sayı Problemleri",
       "correctRate": 36,
-      "question": "6 arkadaş 500 ml, 300 ml ve x ml'lik limonatalardan birer tane alıyor. Toplam 2020 ml siparişten dördünün toplamı ikisinin toplamından 20 ml fazladır. x kaç olabilir?",
-      "options": [
-        "A) 200",
-        "B) 180",
-        "C) 280",
-        "D) 240",
-        "E) 250"
-      ],
+      "question": "Bir parkta oturan 6 arkadaş hacim ölçüleri 500 ml olan büyük boy, 300 ml olan orta boy ve x ml olan küçük boy limonatalardan her bir kişi istediği boyda bir limonata sipariş etmiştir. Toplamda 2020 ml limonata siparişi veren bu 6 arkadaştan dördünün verdiği siparişin toplam hacmi ikisinin verdiği siparişin toplam hacminden 20 ml fazladır. Buna göre x kaç olabilir?",
+      "options": ["A) 200", "B) 180", "C) 280", "D) 240", "E) 250"],
       "answer": 3,
       "trap": "İki kişinin toplamını 1000 ml bulup kalan dört kişinin toplamını 1020 ml'ye eşitlemeyi atlamak.",
-      "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000, S4 = 1020; x = 240 sağlar."
+      "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000 (500+500) ve S4 = 1020. Kalan 4 kişiden biri 300 ml, üçü x ml seçerse 300 + 3x = 1020 => x = 240."
     },
     {
       "id": "SS-04",
-      "topic": "Çarpanlara Ayırma",
+      "topic": "TYT • Çarpanlara Ayırma",
       "correctRate": 49,
-      "question": "x ve y gerçek sayılar olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
-      "options": [
-        "A) 1",
-        "B) 2",
-        "C) 3",
-        "D) 4",
-        "E) 5"
-      ],
+      "question": "x ve y birer gerçek sayı olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
+      "options": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 5"],
       "answer": 2,
-      "trap": "x + y = 1 ve xy = -1 bulduktan sonra (x+y)² açılımında -2xy işaretini karıştırmak.",
-      "solution": "(x-y)(x+y-1)=0 => x+y=1; x²+y² = 1² - 2(-1) = 3."
+      "trap": "x + y = 1 ve x·y = -1 bulduktan sonra (x + y)² açılımında -2xy işaretini karıştırmak.",
+      "solution": "(x - y)(x + y - 1) = 0; x = y gerçek sayılarda x·y = -1 ile çelişir. x + y = 1 ise x² + y² = (x + y)² - 2xy = 1 - 2(-1) = 3."
     },
     {
       "id": "SS-05",
-      "topic": "Üslü Sayılar",
+      "topic": "TYT • Üslü Sayılar",
       "correctRate": 54,
-      "question": "320 tavuk çiftliğinin her birinde 200 kümes ve her kümeste 20.000 tavuk vardır. Toplam tavuk sayısı kaçtır?",
-      "options": [
-        "A) 20^6",
-        "B) 20^7",
-        "C) 2·20^7",
-        "D) 5·20^7",
-        "E) 20^8"
-      ],
+      "question": "Bir et firmasının 320 adet tavuk çiftliğinin her birinde 200 adet kümes ve her bir kümeste 20.000 tavuk bulunmaktadır. Buna göre bu firmanın tüm çiftliklerinde bulunan toplam tavuk sayısı kaçtır?",
+      "options": ["A) 20^6", "B) 20^7", "C) 2·20^7", "D) 5·20^7", "E) 20^8"],
       "answer": 1,
       "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-      "solution": "128 × 10^7 = (2·10)^7 = 20^7."
+      "solution": "320 × 200 × 20.000 = (2^5 · 10) × (2 · 10^2) × (2 · 10^4) = 2^7 · 10^7 = 20^7."
     },
     {
       "id": "SS-06",
-      "topic": "Mutlak Değer",
+      "topic": "TYT • Mutlak Değer",
       "correctRate": 47,
-      "question": "10 soruluk (her biri 10 puan) sınavda ilk 7 sorudan 56 puan alan Ulaş'ın sınav sonucunun tüm değerlerini veren eşitsizlik hangisidir?",
-      "options": [
-        "A) |x - 78| ≤ 10",
-        "B) |x - 71| ≤ 15",
-        "C) |x - 22| ≤ 10",
-        "D) |x - 78| ≤ 22",
-        "E) |x - 56| ≤ 38"
-      ],
+      "question": "Her sorusu 10 puan değerinde 10 soruluk matematik sınavına giren Ulaş ile sınavı kontrol eden öğretmeni arasında şöyle bir konuşma geçiyor: Öğretmen: İlk 7 soruda toplam 56 puan aldın. Ulaş: Kalan 3 soruda umarım hatam yoktur. Buna göre Ulaş'ın 10 soruluk matematik sınavının sonucunun tüm değerlerini gösteren eşitsizlik aşağıdakilerden hangisidir?",
+      "options": ["A) |x - 78| ≤ 10", "B) |x - 71| ≤ 15", "C) |x - 22| ≤ 10", "D) |x - 78| ≤ 22", "E) |x - 56| ≤ 38"],
       "answer": 1,
       "trap": "Kalan 3 sorudan en fazla 30 puan gelebileceğini gözden kaçırmak.",
-      "solution": "Aralık [56, 86]; merkez (56+86)/2 = 71, yarıçap (86-56)/2 = 15 => |x - 71| ≤ 15."
+      "solution": "Alınabilecek en düşük puan 56, en yüksek puan 56 + 30 = 86'dır. Orta nokta 71, yarıçap 15 => |x - 71| ≤ 15."
     },
     {
       "id": "SS-07",
-      "topic": "Mutlak Değer",
+      "topic": "TYT • Mutlak Değer",
       "correctRate": 44,
-      "question": "Mavi bölgedeki araç için |a - 200| ≤ 50 ve |b - 140| ≤ 40 ise A ile B arası uzaklığı (x = a + b) veren eşitsizlik hangisidir?",
-      "options": [
-        "A) |x - 90| ≤ 340",
-        "B) |x - 340| ≤ 100",
-        "C) |x - 340| ≤ 90",
-        "D) |x - 100| ≤ 340",
-        "E) |x - 330| ≤ 100"
-      ],
+      "question": "Gri, turuncu ve mavi renkli bölümlerden oluşan yolda mavi renkli kısımdaki bir aracın A bölgesine uzaklığı a (|a - 200| ≤ 50) ve B bölgesine uzaklığı b (|b - 140| ≤ 40) eşitsizliklerini sağlamaktadır. Buna göre A bölgesi ile B bölgesi arasındaki uzaklığı belirten tüm değerleri sağlayan eşitsizlik aşağıdakilerden hangisidir?",
+      "options": ["A) |x - 90| ≤ 340", "B) |x - 340| ≤ 100", "C) |x - 340| ≤ 90", "D) |x - 100| ≤ 340", "E) |x - 330| ≤ 100"],
       "answer": 2,
-      "trap": "Aralıkların alt ve üst sınırlarını toplamak yerine merkez ve yarıçapları yanlış birleştirmek.",
-      "solution": "x ∈ [250, 430]; merkez 340, yarıçap 90 => |x - 340| ≤ 90."
+      "trap": "Alt ve üst sınırları toplamak yerine merkez ve yarıçapları yanlış birleştirmek.",
+      "solution": "150 ≤ a ≤ 250 ve 100 ≤ b ≤ 180 => x = a + b için 250 ≤ x ≤ 430. Orta nokta 340, yarıçap 90 => |x - 340| ≤ 90."
     },
     {
       "id": "SS-08",
-      "topic": "İşlem",
+      "topic": "TYT • İşlem",
       "correctRate": 58,
-      "question": "x ⊙ y = 4 - x·y olmak üzere (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a kaçtır?",
-      "options": [
-        "A) -4",
-        "B) -1",
-        "C) 4",
-        "D) 5",
-        "E) 7"
-      ],
+      "question": "Gerçek sayılar kümesinde ⊙ işlemi her x ve y gerçek sayısı için x ⊙ y = 4 - x·y biçiminde tanımlanıyor. Buna göre (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a sayısı kaçtır?",
+      "options": ["A) -4", "B) -1", "C) 4", "D) 5", "E) 7"],
       "answer": 3,
       "trap": "5 ⊙ (a - 7) ifadesinde eksi işaretini parantez içine dağıtmayı unutmak.",
-      "solution": "4 + 2a = 4 - 5a + 35 => 7a = 35 => a = 5."
+      "solution": "2 ⊙ 3 = 4 - 6 = -2. (-2) ⊙ a = 4 + 2a ve 5 ⊙ (a - 7) = 4 - 5a + 35 = 39 - 5a => 7a = 35 => a = 5."
     },
     {
       "id": "SS-09",
-      "topic": "EBOB - EKOK",
+      "topic": "TYT • EBOB - EKOK",
       "correctRate": 39,
-      "question": "a, b, c sayma sayıları için EKOK(a,b) = 210 ve EKOK(a,c) = 120 olduğuna göre EKOK(b,c) kaç farklı değer alabilir?",
-      "options": [
-        "A) 1",
-        "B) 12",
-        "C) 8",
-        "D) 4",
-        "E) 6"
-      ],
+      "question": "a, b ve c sayma sayıları olmak üzere EKOK(a,b) = 210 ve EKOK(a,c) = 120 eşitlikleri veriliyor. Buna göre EKOK(b,c) ifadesinin alabileceği kaç farklı değer vardır?",
+      "options": ["A) 1", "B) 12", "C) 8", "D) 4", "E) 6"],
       "answer": 3,
-      "trap": "Ortak a sayısının asal çarpan üslerinin alabileceği durumları eksik saymak.",
-      "solution": "Asal üs analizinden EKOK(b,c) için 4 farklı değer elde edilir."
+      "trap": "Ortak a sayısının 2 ve 3 asal çarpanlarının alabileceği üs durumlarını eksik saymak.",
+      "solution": "210 = 2·3·5·7 ve 120 = 2^3·3·5 olduğundan 2'nin üssü için 2 durum, 3'ün üssü için 2 durum vardır: 2 × 2 = 4 farklı değer."
     },
     {
       "id": "SS-10",
-      "topic": "Basamak Kavramı",
+      "topic": "TYT • Basamak Kavramı",
       "correctRate": 48,
-      "question": "Çember içindeki sayı her rakamını 9'a tamamlayan 3 basamaklı sayıyı ifade etmektedir (196 -> 803). (436) + (n) = (288) ise n kaçtır?",
-      "options": [
-        "A) 148",
-        "B) 248",
-        "C) 651",
-        "D) 751",
-        "E) 851"
-      ],
+      "question": "Çember içindeki A sembolü, üç basamaklı A doğal sayısının her bir rakamını 9'a tamamlayarak elde edilen üç basamaklı yeni doğal sayıyı ifade etmektedir (Örneğin çember içinde 196 = 803). Buna göre çember içinde 436 + çember içinde n = çember içinde 288 eşitliğini sağlayan n sayısı kaçtır?",
+      "options": ["A) 148", "B) 248", "C) 651", "D) 751", "E) 851"],
       "answer": 4,
-      "trap": "Bulunan değeri tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
-      "solution": "563 + çember(n) = 711 => çember(n) = 148 => n = 851."
+      "trap": "Bulunan 148 değerini tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
+      "solution": "563 + çember(n) = 711 => çember(n) = 148 => n sayısının rakamları 9'a tamamlanırsa n = 851 bulunur."
     }
-  ],
-  "total": 102
+  ]
 }
