@@ -2138,17 +2138,6 @@ window.MANUAL_10_QUESTIONS = [
     "trap": "Bulunan değeri tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
     "solution": "563 + çember(n) = 711 => çember(n) = 148 => n = 851."
   }
-];
-(function() {
-  function syncManualQuestions() {
-    if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) {
-      QUESTIONS.splice(0, QUESTIONS.length, ...window.MANUAL_10_QUESTIONS);
-    }
-    window.QUESTIONS = window.MANUAL_10_QUESTIONS;
-  }
-  document.addEventListener("DOMContentLoaded", syncManualQuestions);
-  setTimeout(syncManualQuestions, 100);
-})();
 </script>
 <!-- /LEGİNOLLA MANUEL 10 SORU -->
 
