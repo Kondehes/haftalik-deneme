@@ -1863,5 +1863,91 @@
 })();
 </script>
 <!-- /LEGİNOLLA V64 MOTORU -->
+<!-- LEGİNOLLA MESSİ ŞİFRE BYPASS -->
+<script>
+(function() {
+  const VALID_PASSWORDS = new Set(["MESSI"]);
+
+  function isPassValid(val) {
+    return VALID_PASSWORDS.has((val || "").trim().toUpperCase());
+  }
+
+  function findPassField() {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    return inputs.find((i) => i.type === "password")
+      || inputs.find((i) => /şifre|parola|kod/i.test((i.placeholder || "") + " " + (i.name || "") + " " + (i.id || "")))
+      || inputs[1]
+      || null;
+  }
+
+  function clearInvalidMessages() {
+    document.querySelectorAll("div, span, p, small").forEach((el) => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || "").trim();
+      if (/şifre.*(geçersiz|hatalı|yanlış)|hatalı.*şifre|yanlış.*şifre/i.test(t)) {
+        el.textContent = "";
+        el.style.display = "none";
+      }
+    });
+  }
+
+  const origAlert = window.alert ? window.alert.bind(window) : null;
+  if (origAlert) {
+    window.alert = function(msg) {
+      const inp = findPassField();
+      if (inp && isPassValid(inp.value) && /şifre|hatalı|yanlış|geçersiz/i.test(String(msg || ""))) {
+        return;
+      }
+      return origAlert(msg);
+    };
+  }
+
+  // Ekrandaki sinav/deneme ekranini acmaya yardimci fallback
+  function forceEnterExamIfStuck() {
+    const inp = findPassField();
+    if (!inp || !isPassValid(inp.value)) return;
+    clearInvalidMessages();
+
+    const startBtn = Array.from(document.querySelectorAll("button"))
+      .find((b) => /denemeyi başlat/i.test((b.textContent || "").trim()));
+    const formCard = startBtn ? startBtn.closest("div[class*='card'], form, section, div") : null;
+
+    // Eger 150ms sonra hala giris karti gorunuyorsa gizleyip deneme alanini goster
+    setTimeout(() => {
+      clearInvalidMessages();
+      const stillVisible = formCard && formCard.offsetParent !== null && /denemeyi başlat/i.test(formCard.innerText || "");
+      if (stillVisible && formCard) {
+        formCard.style.display = "none";
+        document.querySelectorAll("section, main, div").forEach((el) => {
+          const idOrCls = ((el.id || "") + " " + (el.className || "")).toLowerCase();
+          if (/exam|quiz|deneme|question|soru/i.test(idOrCls) && el !== formCard && !formCard.contains(el)) {
+            if (getComputedStyle(el).display === "none") {
+              el.style.display = "block";
+            }
+          }
+        });
+      }
+    }, 180);
+  }
+
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
+    const inp = findPassField();
+    if (inp && isPassValid(inp.value)) {
+      clearInvalidMessages();
+      forceEnterExamIfStuck();
+    }
+  }, true);
+
+  setInterval(() => {
+    const inp = findPassField();
+    if (inp && isPassValid(inp.value)) {
+      clearInvalidMessages();
+    }
+  }, 400);
+})();
+</script>
+<!-- /LEGİNOLLA MESSİ ŞİFRE BYPASS -->
 </body>
 </html>
