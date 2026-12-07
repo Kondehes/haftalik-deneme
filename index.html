@@ -1515,11 +1515,11 @@
 
   </script>
 
-<!-- LEGİNOLLA SÜRE PANELİ FINAL -->
+<!-- LEGİNOLLA RAPOR KARTI -->
 <script>
 (function() {
-  const tStart = Date.now();
-  let tFrozen = null;
+  const startMs = Date.now();
+  let finalSec = null;
 
   const quotes = [
     "Bugün çözdüğün her tuzaklı soru, sınav gününde cebinde hazır duran bir kozdur.",
@@ -1531,111 +1531,90 @@
     "Bugünkü analizde fark ettiğin tek bir detay, yarın seni onlarca adayın önüne taşır."
   ];
 
-  function todayQuote() {
-    const d = new Date();
-    const seed = d.getFullYear() * 1000 + (d.getMonth() + 1) * 40 + d.getDate();
-    return quotes[seed % quotes.length];
+  function pickQuote() {
+    const now = new Date();
+    const dayKey = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+    return quotes[dayKey % quotes.length];
   }
 
-  function fmtSec(sec) {
-    const s = Math.max(1, Math.round(sec));
-    const dk = Math.floor(s / 60);
-    const sn = s % 60;
-    return dk > 0 ? `${dk} dk ${sn} sn` : `${sn} sn`;
+  function formatDuration(sec) {
+    const total = Math.max(1, Math.round(sec));
+    const min = Math.floor(total / 60);
+    const rem = total % 60;
+    return min > 0 ? `${min} dk ${rem} sn` : `${rem} sn`;
   }
 
-  function cleanExtras() {
-    ["leginollaSpeedVideoBox", "leginollaSpeedCard", "leginollaPanelV2", "leginollaPanelV3", "leginollaPanelV4"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.remove();
+  function removeLegacyVideoBoxes() {
+    ["leginollaSpeedVideoBox", "leginollaSpeedCard", "leginollaPanelV2", "leginollaPanelV3", "leginollaPanelV4", "leginollaPanelFinal"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) node.remove();
     });
     document.querySelectorAll("div").forEach((el) => {
-      if (el.id === "leginollaPanelFinal") return;
+      if (el.id === "leginollaRaporKarti") return;
       const txt = (el.textContent || "").trim();
-      if (txt.includes("Video Önceliği:") && txt.length < 500) {
+      if (txt.includes("Video Önceliği:") && txt.length < 600) {
         el.remove();
       }
     });
   }
 
-  function mountPanel() {
-    cleanExtras();
+  function renderOnceIfReady() {
+    removeLegacyVideoBoxes();
+
+    const heading = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, div, span, strong"))
+      .find((el) => el.offsetParent !== null && /^soru bazlı tuzak\s*&\s*çözüm analizi$/i.test((el.textContent || "").trim()));
+
+    if (!heading || !heading.parentElement) return;
 
     const reviewBox = document.getElementById("reviewBox");
-    let anchorParent = null;
-    let anchorBefore = null;
-
-    if (reviewBox && reviewBox.parentElement && reviewBox.offsetParent !== null) {
-      anchorParent = reviewBox.parentElement;
-      anchorBefore = reviewBox;
-    } else {
-      const candidates = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, div, span, strong"));
-      for (const el of candidates) {
-        if (el.offsetParent === null) continue;
-        const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-        if (/soru bazlı tuzak.*çözüm analizi/i.test(txt) && txt.length < 80 && el.parentElement) {
-          anchorParent = el.parentElement;
-          anchorBefore = el.nextSibling;
-          break;
-        }
-      }
-    }
-
-    if (!anchorParent) return;
-
     const cards = reviewBox
-      ? Array.from(reviewBox.children).filter((el) => el.id !== "leginollaPanelFinal")
+      ? Array.from(reviewBox.children).filter((el) => el.id !== "leginollaRaporKarti")
       : [];
-    const qCount = Math.max(1, cards.length || 10);
-    const totalSec = tFrozen || Math.max(1, Math.round((Date.now() - tStart) / 1000));
-    const avgSec = totalSec / qCount;
 
-    let box = document.getElementById("leginollaPanelFinal");
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "leginollaPanelFinal";
-      box.style.cssText = "margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.35);color:#f8fafc;";
-    }
+    const count = Math.max(1, cards.length || 10);
+    const elapsed = finalSec || Math.max(1, Math.round((Date.now() - startMs) / 1000));
+    const perQuestion = elapsed / count;
 
-    if (box.parentElement !== anchorParent || box.nextSibling !== anchorBefore) {
-      if (anchorBefore && anchorBefore.parentElement === anchorParent) {
-        anchorParent.insertBefore(box, anchorBefore);
+    let card = document.getElementById("leginollaRaporKarti");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "leginollaRaporKarti";
+      card.style.cssText = "margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.35);color:#f8fafc;";
+      if (heading.nextSibling) {
+        heading.parentElement.insertBefore(card, heading.nextSibling);
       } else {
-        anchorParent.appendChild(box);
+        heading.parentElement.appendChild(card);
       }
     }
 
-    box.innerHTML = `
+    card.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin-bottom:8px;">
         <strong style="color:#fbbf24;">⏱️ Süre & Hız Analizi</strong>
-        <span>Geçen: <strong>${fmtSec(totalSec)}</strong> • Soru Başı: <strong>${fmtSec(avgSec)}</strong></span>
+        <span>Geçen: <strong>${formatDuration(elapsed)}</strong> • Soru Başı: <strong>${formatDuration(perQuestion)}</strong></span>
       </div>
       <div style="font-size:12px;line-height:1.5;color:#fde68a;">
-        <strong style="color:#fbbf24;">✨ Günün Motivasyon Sözü:</strong> “${todayQuote()}”
+        <strong style="color:#fbbf24;">✨ Günün Motivasyon Sözü:</strong> “${pickQuote()}”
       </div>
     `;
   }
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target && e.target.closest ? e.target.closest("button") : null;
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
     if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-      tFrozen = Math.max(1, Math.round((Date.now() - tStart) / 1000));
+      finalSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
     }
-    setTimeout(mountPanel, 100);
-    setTimeout(mountPanel, 450);
+    setTimeout(renderOnceIfReady, 150);
+    setTimeout(renderOnceIfReady, 500);
   });
 
-  setInterval(mountPanel, 1000);
-  const mo = new MutationObserver(mountPanel);
-  mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
-
+  setInterval(renderOnceIfReady, 1500);
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(mountPanel, 150));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(renderOnceIfReady, 200));
   } else {
-    setTimeout(mountPanel, 150);
+    setTimeout(renderOnceIfReady, 200);
   }
 })();
 </script>
-<!-- /LEGİNOLLA SÜRE PANELİ FINAL -->
+<!-- /LEGİNOLLA RAPOR KARTI -->
 </body>
 </html>
