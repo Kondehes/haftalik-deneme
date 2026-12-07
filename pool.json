@@ -1,0 +1,112 @@
+{
+  "exams": {
+    "HAFTA1": {
+      "title": "Haftalık Karma Deneme #1",
+      "count": 10,
+      "questionIds": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10"]
+    },
+    "ZOR10": {
+      "title": "Eyüp B. Ters Köşe 10'lu",
+      "count": 10,
+      "questionIds": ["Q2", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12"]
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "TYT • Sayılar",
+      "correctRate": 64,
+      "question": "Boyları a cm ve b cm olan iki vazo, basamak yüksekliği c cm olan merdiven basamaklarına konulduğunda boy hizalarının zemine uzaklıkları eşit oluyor. a + b ve (a - b)·c ifadelerinden hangileri kesinlikle çift sayıdır?",
+      "trap": "Basamak farkını (k·c) denkleme koyarken c'nin tek/çift durumunu atlamak.",
+      "solution": "Hizalama eşitliği k·c farkı doğurur; parite analiziyle a + b ve (a - b)·c kesinlikle çift gelir."
+    },
+    {
+      "id": "Q2",
+      "topic": "TYT • Sayılar",
+      "correctRate": 41,
+      "question": "Ayşe, Berna, Canan, Derya ve Eylül'ün bir günde çözdüğü soru sayılarına ilişkin çarpım paritesi bilgisine göre toplamı tek sayı olan ikili hangisidir?",
+      "trap": "Çarpımın çift olması için tüm çarpanların çift olması gerektiğini sanmak.",
+      "solution": "Tek + Çift = Tek kuralı ve çarpım koşulları birlikte incelendiğinde Ayşe - Eylül ikilisi elde edilir."
+    },
+    {
+      "id": "Q3",
+      "topic": "TYT • Sayılar",
+      "correctRate": 52,
+      "question": "138 kurabiye 7'lik (a), 4'lük (b) ve 2'lik (c) kutulara yerleştiriliyor. 7a + 4b + 2c = 138 ve a < b < c olmak üzere a + b + c en az kaçtır?",
+      "trap": "En büyük kutuya (7'lik) fazla yüklenip a < b < c sıralamasını bozmak.",
+      "solution": "Sıralama ve tam sayı koşulları altında a, b, c değerleri dengelenerek toplam en az 33 bulunur."
+    },
+    {
+      "id": "Q4",
+      "topic": "TYT • Basamak Kavramı",
+      "correctRate": 43,
+      "question": "ab cm genişliğindeki sepete her iki uçtan b cm içeri ve a cm genişliğinde tabaklar eşit mesafelerle dizildiğinde yerleştirilecek tabak sayısı en fazla kaçtır?",
+      "trap": "Kenar boşluklarını (2b) ve aralık sayısını (n - 1) eksik saymak.",
+      "solution": "Basamak çözümlemesi ve aralık formülü birlikte kurulduğunda tabak sayısı en fazla 9 bulunur."
+    },
+    {
+      "id": "Q5",
+      "topic": "TYT • Basamak Kavramı",
+      "correctRate": 39,
+      "question": "Tam sayı uzunluklu kırmızı ip, ab ve ba basamak ilişkili masada 140 cm ve 86 cm hizalarında durduğuna göre ipin uzunluğu en az kaç cm'dir?",
+      "trap": "ab ile ba arasındaki 9·|a - b| farkını doğrudan eklememek.",
+      "solution": "İki ölçüm arasındaki fark ve basamak koşulları incelendiğinde ip uzunluğu en az 213 cm çıkar."
+    },
+    {
+      "id": "Q6",
+      "topic": "TYT • Basamak Kavramı",
+      "correctRate": 46,
+      "question": "Esra'nın yanında AB TL varsa 2 kg pirzola, BA TL varsa 4 kg kıyma, AA TL varsa 1 kg pirzola + 3 kg kıyma alabilmektedir. BB TL varsa kesin ne alır?",
+      "trap": "Eşitsizlik yönlerini karıştırıp tek bir değer seçmek.",
+      "solution": "Koşullar taraf tarafa birleştirildiğinde BB TL ile kesin olarak 1 kg pirzola ve 1 kg kıyma alınabilir."
+    },
+    {
+      "id": "Q7",
+      "topic": "TYT • Bölme-Bölünebilme",
+      "correctRate": 38,
+      "question": "20!'nin (18! - 4) ile bölümünden kalan m, 16!'nın (14! - 19) ile bölümünden kalan n olduğuna göre n'nin m'ye bölümünden bölüm kaçtır?",
+      "trap": "Faktöriyel açılımında kalanın bölen sınırını aşabileceğini gözden kaçırmak.",
+      "solution": "Bölünen ifadeler bölen cinsinden yazılıp kalanlar sadeleştirildiğinde bölüm 3 bulunur."
+    },
+    {
+      "id": "Q8",
+      "topic": "TYT • Bölme-Bölünebilme",
+      "correctRate": 44,
+      "question": "Sıfırdan ve birbirinden farklı M, N rakamlarıyla ikişer kez yazılarak oluşturulan 4 basamaklı sayılardan biri 6 ile bölünüp 11 ile bölümünden 3 kalanını veriyorsa M·N en az kaçtır?",
+      "trap": "6'ya bölünme için yalnızca çift son rakama bakıp rakam toplamını atlamak.",
+      "solution": "2, 3 ve 11 bölünebilme koşulları birlikte sağlanıp en küçük çarpım 8 elde edilir."
+    },
+    {
+      "id": "Q9",
+      "topic": "TYT • EBOB-EKOK",
+      "correctRate": 37,
+      "question": "m - n = 2, a = m! + n!, b = m! - n! ve EKOK(a,b) + EBOB(a,b) = k·10! olduğuna göre m + n + k toplamı en az kaçtır?",
+      "trap": "Ardışık faktöriyellerin ortak çarpanını almadan doğrudan EKOK/EBOB yazmak.",
+      "solution": "Ortak faktöriyel çarpanı ayrıştırılıp EBOB ve EKOK toplandığında en küçük değer 108 olur."
+    },
+    {
+      "id": "Q10",
+      "topic": "TYT • Periyodik Problemler",
+      "correctRate": 49,
+      "question": "4 gün paylaşım + 3 gün ara düzeninde ilerleyen seride 1. paylaşım pazartesi (2000), 12. paylaşım perşembe (1800) ise 191. paylaşım hangi gün ve kaç beğeni alır?",
+      "trap": "Paylaşım sırası ile takvim gününün periyodunu karıştırmak.",
+      "solution": "3'lü beğeni döngüsü ve gün mod hesabı birlikte uygulandığında Çarşamba - 2100 beğeni bulunur."
+    },
+    {
+      "id": "Q11",
+      "topic": "TYT • Rasyonel Sayılar",
+      "correctRate": 42,
+      "question": "Ödev tablosunda Berke kendi sorularının 2/3'ünü ve toplam çözülenlerin 2/5'ini bitirmiş, Cemil'in kalan 60 sorusu varsa 4 arkadaşa verilen toplam soru kaçtır?",
+      "trap": "Kişisel tamamlanma oranıyla genel pay oranını aynı paydada sanmak.",
+      "solution": "Oran denkliği kurulduğunda toplam ödev soru sayısı 1440 olarak bulunur."
+    },
+    {
+      "id": "Q12",
+      "topic": "TYT • Köklü Sayılar",
+      "correctRate": 45,
+      "question": "√10, 2√2, √15, 2√3, 3√2, 2√6 sayılarından seçilen ikisiyle oluşturulan kesirlerden kaç tanesi (1, 3/2) açık aralığındadır?",
+      "trap": "Sıralı ikili ile seçilen iki sayı kombinasyonunu karıştırmak.",
+      "solution": "Tüm oranlar karşılaştırıldığında (1, 3/2) aralığına düşen 12 durum bulunur."
+    }
+  ]
+}

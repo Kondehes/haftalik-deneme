@@ -1653,5 +1653,129 @@
 })();
 </script>
 <!-- /LEGİNOLLA RAPOR KARTI -->
+<!-- LEGİNOLLA LİNK & HAVUZ MOTORU -->
+<script>
+(function() {
+  const POOL_URL = "./pool.json";
+  const SEEN_KEY = "leginolla_seen_q_ids_v1";
+  const LAST_LINK_KEY = "leginolla_active_link_key_v1";
+
+  function extractLinkPasscode() {
+    const url = new URL(window.location.href);
+    const qCode = url.searchParams.get("sifre") || url.searchParams.get("kod") || url.searchParams.get("deneme") || url.searchParams.get("quiz") || "";
+    const hashRaw = (window.location.hash || "").replace(/^#/, "").trim();
+    const hashParams = new URLSearchParams(hashRaw.includes("=") ? hashRaw : "");
+    const hCode = hashParams.get("sifre") || hashParams.get("kod") || hashParams.get("deneme") || (!hashRaw.includes("=") ? hashRaw : "");
+    return (qCode || hCode || "").trim().toUpperCase();
+  }
+
+  function getSeenIds() {
+    try {
+      const raw = localStorage.getItem(SEEN_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function markSeenIds(ids) {
+    try {
+      const merged = Array.from(new Set([...getSeenIds(), ...ids])).slice(-200);
+      localStorage.setItem(SEEN_KEY, JSON.stringify(merged));
+    } catch (_) {}
+  }
+
+  function pickTenQuestions(poolData, passcode) {
+    const allQs = Array.isArray(poolData.questions) ? poolData.questions : [];
+    if (!allQs.length) return { title: "Karma Deneme", code: passcode || "HAVUZ10", items: [] };
+
+    const exams = poolData.exams || {};
+    if (passcode && exams[passcode] && Array.isArray(exams[passcode].questionIds)) {
+      const mapById = new Map(allQs.map((q) => [String(q.id), q]));
+      const chosen = exams[passcode].questionIds
+        .map((id) => mapById.get(String(id)))
+        .filter(Boolean)
+        .slice(0, 10);
+      if (chosen.length > 0) {
+        return {
+          title: exams[passcode].title || `Deneme (${passcode})`,
+          code: passcode,
+          items: chosen
+        };
+      }
+    }
+
+    const seen = new Set(getSeenIds());
+    const unseen = allQs.filter((q) => !seen.has(String(q.id)));
+    const source = unseen.length >= 10 ? unseen : [...unseen, ...allQs.filter((q) => seen.has(String(q.id)))];
+
+    // Link degistiginde veya yeni deneme istendiginde 10 soru cek
+    const shuffled = [...source].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, Math.min(10, shuffled.length));
+    markSeenIds(picked.map((q) => q.id));
+
+    return {
+      title: passcode ? `Özel Link Denemesi (${passcode})` : "Havuzdan 10'lu Karma Deneme",
+      code: passcode || "KARMA10",
+      items: picked
+    };
+  }
+
+  function renderPoolQuestionsToDom(bundle) {
+    const box = document.getElementById("reviewBox");
+    if (!box || !bundle.items.length) return;
+
+    box.innerHTML = bundle.items.map((q, idx) => `
+      <div class="leginolla-q-card leginolla-item" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong>Soru ${idx + 1} • ${q.topic || "TYT Matematik"}</strong>
+          <span class="leginolla-rate-badge" style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">Öğrencilerin %${q.correctRate || 45}'i doğru yaptı</span>
+        </div>
+        <div style="font-size:13px;line-height:1.5;margin-bottom:6px;">${q.question}</div>
+        ${q.trap ? `<div style="font-size:12.5px;line-height:1.45;color:#fbbf24;margin-bottom:6px;"><strong>Tuzak:</strong> ${q.trap}</div>` : ""}
+        ${q.solution ? `<div style="font-size:12.5px;line-height:1.45;opacity:0.92;"><strong>Çözüm:</strong> ${q.solution}</div>` : ""}
+      </div>
+    `).join("");
+  }
+
+  async function syncByCurrentLink(forceNew) {
+    const currentHref = window.location.href;
+    const passcode = extractLinkPasscode();
+    let prevHref = "";
+    try { prevHref = sessionStorage.getItem(LAST_LINK_KEY) || ""; } catch (_) {}
+
+    const linkChanged = currentHref !== prevHref;
+    if (!forceNew && !linkChanged && window.__leginollaPoolBundle) {
+      return window.__leginollaPoolBundle;
+    }
+
+    try {
+      const res = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      const poolData = await res.json();
+      const bundle = pickTenQuestions(poolData, passcode);
+      window.__leginollaPoolBundle = bundle;
+      window.QUESTIONS = bundle.items;
+      try { sessionStorage.setItem(LAST_LINK_KEY, currentHref); } catch (_) {}
+      renderPoolQuestionsToDom(bundle);
+      return bundle;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  window.addEventListener("hashchange", () => { syncByCurrentLink(true); });
+  window.addEventListener("popstate", () => { syncByCurrentLink(true); });
+  document.addEventListener("DOMContentLoaded", () => { syncByCurrentLink(false); });
+  setInterval(() => {
+    const currentHref = window.location.href;
+    let prevHref = "";
+    try { prevHref = sessionStorage.getItem(LAST_LINK_KEY) || ""; } catch (_) {}
+    if (currentHref !== prevHref) syncByCurrentLink(true);
+  }, 1000);
+})();
+</script>
+<!-- /LEGİNOLLA LİNK & HAVUZ MOTORU -->
 </body>
 </html>
