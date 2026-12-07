@@ -1821,7 +1821,8 @@
     }
 
     const seen = new Set(getSeenIds());
-    const unseen = allQs.filter((q) => !seen.has(String(q.id)));
+    const hasNewSs = allQs.some((q) => String(q.id || "").startsWith("SS-"));
+  const unseen = hasNewSs ? allQs : allQs.filter((q) => !seen.has(String(q.id)));
     const source = unseen.length >= 10 ? unseen : [...unseen, ...allQs.filter((q) => seen.has(String(q.id)))];
 
     // Link degistiginde veya yeni deneme istendiginde 10 soru cek
