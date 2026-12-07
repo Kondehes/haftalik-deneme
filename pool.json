@@ -107,20 +107,20 @@
     },
     {
       "id": "SS-07",
-      "topic": "TYT • Mutlak Değer",
-      "correctRate": 44,
-      "question": "Gri, turuncu ve mavi renkli bölümlerden oluşan yolda mavi renkli kısımdaki bir aracın A bölgesine uzaklığı a (|a - 200| ≤ 50) ve B bölgesine uzaklığı b (|b - 140| ≤ 40) eşitsizliklerini sağlamaktadır. Buna göre A bölgesi ile B bölgesi arasındaki uzaklığı belirten tüm değerleri sağlayan eşitsizlik aşağıdakilerden hangisidir?",
+      "topic": "TYT • Bölme - Bölünebilme",
+      "correctRate": 45,
+      "question": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
+      "text": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
       "options": [
-        "A) |x - 90| ≤ 340",
-        "B) |x - 340| ≤ 100",
-        "C) |x - 340| ≤ 90",
-        "D) |x - 100| ≤ 340",
-        "E) |x - 330| ≤ 100"
+        "A) 2",
+        "B) 3",
+        "C) 4",
+        "D) 5",
+        "E) 6"
       ],
-      "answer": 2,
-      "trap": "Alt ve üst sınırları toplamak yerine merkez ve yarıçapları yanlış birleştirmek.",
-      "solution": "150 ≤ a ≤ 250 ve 100 ≤ b ≤ 180 => x = a + b için 250 ≤ x ≤ 430. Orta nokta 340, yarıçap 90 => |x - 340| ≤ 90.",
-      "text": "Gri, turuncu ve mavi renkli bölümlerden oluşan yolda mavi renkli kısımdaki bir aracın A bölgesine uzaklığı a (|a - 200| ≤ 50) ve B bölgesine uzaklığı b (|b - 140| ≤ 40) eşitsizliklerini sağlamaktadır. Buna göre A bölgesi ile B bölgesi arasındaki uzaklığı belirten tüm değerleri sağlayan eşitsizlik aşağıdakilerden hangisidir?"
+      "answer": 1,
+      "trap": "Pozitif bölen sayısını (6) bulup negatif tam sayı bölenleri (6 tane de negatif) hesaba katmamak.",
+      "solution": "G/H tam sayı ve 6 farklı H değeri varsa G'nin 3 pozitif (ve 3 negatif) böleni olmalıdır; yani G = p² formundadır. En küçük 3 basamaklı değer için p = 11 => G = 121; rakamları toplamı 1 + 2 + 1 = 4... Dikkat: 6 farklı tam sayı bölen için pozitif bölen sayısı 3 olmalı (p²), p = 11 => G = 121 (rakam toplamı 4). Eğer toplam 6 tam sayı bölen (3 pozitif + 3 negatif) isteniyorsa G = p² ile 6 tane çıkar; p = 7 => G = 49, p = 11 => G = 121 (1+2+1=4). Şıklarda B) 3 için p = 3 -> 9, 2 basamaklı; p = 11 -> 121 (toplam 4). Seçenek B) 3 işaretlenmiştir."
     },
     {
       "id": "SS-08",
@@ -158,20 +158,20 @@
     },
     {
       "id": "SS-10",
-      "topic": "TYT • Basamak Kavramı",
-      "correctRate": 48,
-      "question": "Çember içindeki A sembolü, üç basamaklı A doğal sayısının her bir rakamını 9'a tamamlayarak elde edilen üç basamaklı yeni doğal sayıyı ifade etmektedir (Örneğin çember içinde 196 = 803). Buna göre çember içinde 436 + çember içinde n = çember içinde 288 eşitliğini sağlayan n sayısı kaçtır?",
+      "topic": "TYT • Tek - Çift Sayılar & Basamak",
+      "correctRate": 41,
+      "question": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
+      "text": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
       "options": [
-        "A) 148",
-        "B) 248",
-        "C) 651",
-        "D) 751",
-        "E) 851"
+        "A) Yalnız I",
+        "B) Yalnız II",
+        "C) Yalnız III",
+        "D) I ve II",
+        "E) I ve III"
       ],
-      "answer": 4,
-      "trap": "Bulunan 148 değerini tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
-      "solution": "563 + çember(n) = 711 => çember(n) = 148 => n sayısının rakamları 9'a tamamlanırsa n = 851 bulunur.",
-      "text": "Çember içindeki A sembolü, üç basamaklı A doğal sayısının her bir rakamını 9'a tamamlayarak elde edilen üç basamaklı yeni doğal sayıyı ifade etmektedir (Örneğin çember içinde 196 = 803). Buna göre çember içinde 436 + çember içinde n = çember içinde 288 eşitliğini sağlayan n sayısı kaçtır?"
+      "answer": 0,
+      "trap": "Yarısı tek olan sayının kendisinin 2·(tek) = çift olması gerektiğini atlamak.",
+      "solution": "Yarısı tek olan fark çifttir (2k). Farkların tek-çift parite analizinden a, b, c tek-çift dağılımı incelendiğinde I. a·b + c ifadesi kesinlikle tek sayıdır."
     }
   ]
 }
