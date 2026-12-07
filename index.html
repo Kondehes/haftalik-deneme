@@ -1384,6 +1384,43 @@
       setTimeout(leginollaEnhanceReportSpeedAndVideo, 250);
     });
 
+  
+    window.__leginollaStartTime = window.__leginollaStartTime || Date.now();
+    window.__leginollaElapsedSec = window.__leginollaElapsedSec || null;
+
+    document.addEventListener("click", (ev) => {
+      const target = ev.target;
+      if (!target) return;
+      const txt = (target.textContent || "").toLowerCase();
+      // Kullanici soruda ilk kez isaretleme veya denemeye giris yaptiginda baslat
+      if (!window.__leginollaStartedByAction && (target.closest("label, input, [data-option], .option, .choice") || /başla|sınava|deneme|çöz/i.test(txt))) {
+        window.__leginollaStartTime = Date.now();
+        window.__leginollaStartedByAction = true;
+      }
+      // Bitir / rapor butonuna basildiginda o anki gecen sureyi sabitle
+      const btn = target.closest("button");
+      if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
+        const sec = Math.max(1, Math.round((Date.now() - window.__leginollaStartTime) / 1000));
+        window.__leginollaElapsedSec = sec;
+      }
+    });
+
+    const _origGetElapsed = window.leginollaGetElapsedSeconds;
+    window.leginollaGetElapsedSeconds = function(questionCount) {
+      if (typeof window.__leginollaElapsedSec === "number" && window.__leginollaElapsedSec > 0) {
+        return window.__leginollaElapsedSec;
+      }
+      const liveSec = Math.max(1, Math.round((Date.now() - window.__leginollaStartTime) / 1000));
+      window.__leginollaElapsedSec = liveSec;
+      return liveSec;
+    };
+
+    setInterval(() => {
+      if (document.getElementById("leginollaSpeedVideoBox") && typeof window.leginollaEnhanceReportSpeedAndVideo === "function") {
+        window.leginollaEnhanceReportSpeedAndVideo();
+      }
+    }, 1000);
+
   </script>
 </body>
 </html>
