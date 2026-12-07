@@ -690,20 +690,28 @@
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
 
-      const isAdmin = enteredCode === ADMIN_CODE;
-
-      if (!enteredCode || (enteredCode !== ACCESS_CODE && !isAdmin)) {
-        authMsg.textContent = "Deneme şifresi hatalı veya boş. Güncel şifreyi kontrol et.";
+      if (!enteredCode) {
+        authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
         return;
       }
 
-      if (!isAdmin && hasUsedCode(enteredCode)) {
-        authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
-        return;
+      if (enteredCode === ADMIN_CODE) {
+        localStorage.removeItem("leginolla_used_codes_v1");
+        authMsg.textContent = "";
+        activeCode = "";
+      } else {
+        if (enteredCode !== ACCESS_CODE) {
+          authMsg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
+          return;
+        }
+        if (hasUsedCode(enteredCode)) {
+          authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
+          return;
+        }
+        authMsg.textContent = "";
+        activeCode = enteredCode;
       }
 
-      authMsg.textContent = "";
-      activeCode = isAdmin ? "" : enteredCode;
       const nick = document.getElementById("nickname").value.trim();
       playerName = nick || "Leginolla Öğrencisi";
       userAnswers = Array(QUESTIONS.length).fill(null);
