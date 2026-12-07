@@ -704,6 +704,20 @@
       const codeInput = document.getElementById("accessCode");
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
+  if (enteredCode === "RONALDO" || enteredCode === "MESSI") {
+    try {
+      const usedRaw = localStorage.getItem("leginolla_used_codes_v1");
+      if (usedRaw) {
+        const parsed = JSON.parse(usedRaw);
+        if (Array.isArray(parsed)) {
+          localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(parsed.filter(x => x !== enteredCode)));
+        } else if (typeof parsed === "object" && parsed !== null) {
+          delete parsed[enteredCode];
+          localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(parsed));
+        }
+      }
+    } catch (e) {}
+  }
 
       if (!enteredCode) {
         authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
@@ -715,7 +729,7 @@
         authMsg.textContent = "";
         activeCode = "";
       } else {
-        if (enteredCode !== ACCESS_CODE) {
+        if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && enteredCode !== ACCESS_CODE) {
           authMsg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
           return;
         }
