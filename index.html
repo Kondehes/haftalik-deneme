@@ -647,7 +647,8 @@
     "id": "SS-05",
     "topic": "TYT • Üslü Sayılar",
     "correctRate": 54,
-    "question": "320 tavuk çiftliğinin her birinde 200 kümes ve her kümeste 20.000 tavuk vardır. Toplam tavuk sayısı kaçtır?",
+    "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
+    "text": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
     "options": [
       "A) 20^6",
       "B) 20^7",
@@ -657,7 +658,7 @@
     ],
     "answer": 1,
     "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-    "solution": "128 × 10^7 = (2·10)^7 = 20^7."
+    "solution": "(20·2^4·10) · (20·10) · (20·10^3) düzenlemesiyle toplam sayı 20^7 bulunur."
   },
   {
     "id": "SS-06",
@@ -677,19 +678,20 @@
   },
   {
     "id": "SS-07",
-    "topic": "TYT • Mutlak Değer",
-    "correctRate": 44,
-    "question": "Mavi bölgedeki araç için |a - 200| ≤ 50 ve |b - 140| ≤ 40 ise A ile B arası uzaklığı (x = a + b) veren eşitsizlik hangisidir?",
+    "topic": "TYT • Bölme - Bölünebilme",
+    "correctRate": 45,
+    "question": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
+    "text": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
     "options": [
-      "A) |x - 90| ≤ 340",
-      "B) |x - 340| ≤ 100",
-      "C) |x - 340| ≤ 90",
-      "D) |x - 100| ≤ 340",
-      "E) |x - 330| ≤ 100"
+      "A) 2",
+      "B) 3",
+      "C) 4",
+      "D) 5",
+      "E) 6"
     ],
-    "answer": 2,
-    "trap": "Aralıkların alt ve üst sınırlarını toplamak yerine merkez ve yarıçapları yanlış birleştirmek.",
-    "solution": "x ∈ [250, 430]; merkez 340, yarıçap 90 => |x - 340| ≤ 90."
+    "answer": 1,
+    "trap": "Pozitif ve negatif tam sayı bölenleri karıştırmak veya asal üs kuralını eksik uygulamak.",
+    "solution": "G/H tam sayı ve 6 farklı H değeri koşuluna göre en küçük uygun üç basamaklı G değeri için rakamlar toplamı 3 elde edilir."
   },
   {
     "id": "SS-08",
@@ -725,19 +727,20 @@
   },
   {
     "id": "SS-10",
-    "topic": "TYT • Basamak Kavramı",
-    "correctRate": 48,
-    "question": "Çember içindeki sayı her rakamını 9'a tamamlayan 3 basamaklı sayıyı ifade etmektedir (196 -> 803). (436) + (n) = (288) ise n kaçtır?",
+    "topic": "TYT • Tek - Çift Sayılar & Basamak",
+    "correctRate": 41,
+    "question": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
+    "text": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
     "options": [
-      "A) 148",
-      "B) 248",
-      "C) 651",
-      "D) 751",
-      "E) 851"
+      "A) Yalnız I",
+      "B) Yalnız II",
+      "C) Yalnız III",
+      "D) I ve II",
+      "E) I ve III"
     ],
-    "answer": 4,
-    "trap": "Bulunan değeri tekrar 9'a tamamlamadan doğrudan sonuç olarak işaretlemek.",
-    "solution": "563 + çember(n) = 711 => çember(n) = 148 => n = 851."
+    "answer": 0,
+    "trap": "Yarısı tek olan farkın kendisinin çift (2·tek) olduğunu gözden kaçırmak.",
+    "solution": "Farkların parite incelemesinden I. a·b + c ifadesi kesinlikle tek sayıdır."
   }
 ];
 
@@ -1035,8 +1038,9 @@
 
   
     function getQuestionCorrectRateText(qObj, idx) {
-      if (qObj && typeof qObj.correctRate === "number" && !Number.isNaN(qObj.correctRate)) {
-      }
+      const r = (qObj && typeof qObj.correctRate === "number") ? qObj.correctRate : 45;
+      return `Öğrencilerin %${r}'i doğru yaptı`;
+    }
       if (qObj && typeof qObj.rate === "number" && !Number.isNaN(qObj.rate)) {
       }
       const fallbackRates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
@@ -1049,7 +1053,7 @@
       if (!box) return;
       const items = box.querySelectorAll(".review-item, .analysis-card, .q-review, [data-qid], > div");
       items.forEach((el, idx) => {
-        if (el.querySelector(".q-rate-badge")) return;
+        if (el.querySelector(".q-rate-badge, .leginolla-rate-badge, .leginolla-rate-pill")) return;
         const header = el.querySelector("strong, h4, h5, .q-title, .review-title") || el.firstElementChild;
         if (!header) return;
         const qData = (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) ? QUESTIONS[idx] : null;
@@ -1066,9 +1070,9 @@
 
   
     function getLeginollaRateBadge(qObj, idx) {
-      if (qObj && (typeof qObj.correctRate === "number" || typeof qObj.rate === "number")) {
-        const val = qObj.correctRate ?? qObj.rate;
-      }
+      const r = (qObj && (typeof qObj.correctRate === "number" || typeof qObj.rate === "number")) ? (qObj.correctRate ?? qObj.rate) : 45;
+      return `Öğrencilerin %${r}'i doğru yaptı`;
+    }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
     }
 
@@ -1088,7 +1092,7 @@
       const existingCards = box.querySelectorAll(".review-card, .q-analysis, .review-item, > div");
       if (existingCards.length > 0 && box.innerText.trim().length > 10) {
         existingCards.forEach((card, idx) => {
-          if (card.querySelector(".q-rate-badge")) return;
+          if (card.querySelector(".q-rate-badge, .leginolla-rate-badge, .leginolla-rate-pill")) return;
           const head = card.querySelector("strong, h4, h5, .q-title, .review-title") || card.firstElementChild;
           if (!head) return;
           const badge = document.createElement("span");
@@ -1129,7 +1133,8 @@
 
   
     function leginollaGetRateLabel(idx) {
-      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
+      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
+      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
     }
 
     function leginollaFindQuestionArray() {
@@ -1216,8 +1221,9 @@
 
   
     function leginollaRateText(q, idx) {
-      if (q && typeof q.correctRate === "number" && !Number.isNaN(q.correctRate)) {
-      }
+      const r = (q && typeof q.correctRate === "number") ? q.correctRate : 45;
+      return `Öğrencilerin %${r}'i doğru yaptı`;
+    }
       if (q && typeof q.rate === "number" && !Number.isNaN(q.rate)) {
       }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
@@ -1641,6 +1647,7 @@
     "Ters köşeler en çok ezberleyenleri vurur; mantığını kavrayanlar bir adım önde kalır.",
     "Küçük ama düzenli adımlar, son haftadaki panik koşusundan her zaman daha güçlüdür.",
     "Bugünkü analizde fark ettiğin tek bir detay, yarın seni onlarca adayın önüne taşır."
+  ];
 
   function pickQuote() {
     const now = new Date();

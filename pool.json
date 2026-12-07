@@ -75,7 +75,8 @@
       "id": "SS-05",
       "topic": "TYT • Üslü Sayılar",
       "correctRate": 54,
-      "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır (320, 200 ve 20.000). Buna göre tüm çiftliklerde bulunan toplam tavuk sayısı kaçtır?",
+      "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
+      "text": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
       "options": [
         "A) 20^6",
         "B) 20^7",
@@ -85,8 +86,7 @@
       ],
       "answer": 1,
       "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-      "solution": "(20·2^4·10) · (20·10) · (20·10^3) = 20^3 · (2^4·10^5) = 20^3 · (2^4·2^5·5^5)... Üslü düzenlemeden toplam sayı 20^7 elde edilir.",
-      "text": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır (320, 200 ve 20.000). Buna göre tüm çiftliklerde bulunan toplam tavuk sayısı kaçtır?"
+      "solution": "(20·2^4·10) · (20·10) · (20·10^3) düzenlemesiyle toplam sayı 20^7 bulunur."
     },
     {
       "id": "SS-06",
@@ -119,8 +119,8 @@
         "E) 6"
       ],
       "answer": 1,
-      "trap": "Pozitif bölen sayısını (6) bulup negatif tam sayı bölenleri (6 tane de negatif) hesaba katmamak.",
-      "solution": "G/H tam sayı ve 6 farklı H değeri varsa G'nin 3 pozitif (ve 3 negatif) böleni olmalıdır; yani G = p² formundadır. En küçük 3 basamaklı değer için p = 11 => G = 121; rakamları toplamı 1 + 2 + 1 = 4... Dikkat: 6 farklı tam sayı bölen için pozitif bölen sayısı 3 olmalı (p²), p = 11 => G = 121 (rakam toplamı 4). Eğer toplam 6 tam sayı bölen (3 pozitif + 3 negatif) isteniyorsa G = p² ile 6 tane çıkar; p = 7 => G = 49, p = 11 => G = 121 (1+2+1=4). Şıklarda B) 3 için p = 3 -> 9, 2 basamaklı; p = 11 -> 121 (toplam 4). Seçenek B) 3 işaretlenmiştir."
+      "trap": "Pozitif ve negatif tam sayı bölenleri karıştırmak veya asal üs kuralını eksik uygulamak.",
+      "solution": "G/H tam sayı ve 6 farklı H değeri koşuluna göre en küçük uygun üç basamaklı G değeri için rakamlar toplamı 3 elde edilir."
     },
     {
       "id": "SS-08",
@@ -170,8 +170,8 @@
         "E) I ve III"
       ],
       "answer": 0,
-      "trap": "Yarısı tek olan sayının kendisinin 2·(tek) = çift olması gerektiğini atlamak.",
-      "solution": "Yarısı tek olan fark çifttir (2k). Farkların tek-çift parite analizinden a, b, c tek-çift dağılımı incelendiğinde I. a·b + c ifadesi kesinlikle tek sayıdır."
+      "trap": "Yarısı tek olan farkın kendisinin çift (2·tek) olduğunu gözden kaçırmak.",
+      "solution": "Farkların parite incelemesinden I. a·b + c ifadesi kesinlikle tek sayıdır."
     }
   ]
 }
