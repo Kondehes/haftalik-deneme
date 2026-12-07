@@ -1584,11 +1584,28 @@
 })();
 </script>
 
-<!-- LEGİNOLLA SÜRE PANELİ V2 -->
+
+<!-- LEGİNOLLA SÜRE PANELİ V3 -->
 <script>
 (function() {
   const startStamp = Date.now();
   let frozenSec = null;
+
+  const dailyQuotes = [
+    "Bugün çözdüğün her tuzaklı soru, sınav gününde cebinde hazır duran bir kozdur.",
+    "Netler bir günde sıçramaz; her hatayı bir ipucuna çevirdiğin gün ivme başlar.",
+    "Hız, acele etmek değil; kurguyu ilk okumada doğru yere oturtmaktır.",
+    "Boş bıraktığın her soru bir kayıp değil, hangi çizgide durduğunu gösteren net bir haritadır.",
+    "Ters köşeler en çok ezberleyenleri vurur; mantığını kavrayanlar bir adım önde kalır.",
+    "Küçük ama düzenli adımlar, son haftadaki panik koşusundan her zaman daha güçlüdür.",
+    "Bugünkü analizde fark ettiğin tek bir detay, yarın seni onlarca adayın önüne taşır."
+  ];
+
+  function getDailyQuote() {
+    const now = new Date();
+    const daySeed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 40 + now.getDate();
+    return dailyQuotes[daySeed % dailyQuotes.length];
+  }
 
   function fmt(sec) {
     const s = Math.max(1, Math.round(sec));
@@ -1615,26 +1632,17 @@
     const container = heading.parentElement;
     const reviewBox = document.getElementById("reviewBox");
     const cards = reviewBox
-      ? Array.from(reviewBox.children).filter(el => el.id !== "leginollaPanelV2")
+      ? Array.from(reviewBox.children).filter(el => el.id !== "leginollaPanelV3")
       : [];
 
     const qCount = Math.max(1, cards.length || 10);
     const totalSec = frozenSec || Math.max(1, Math.round((Date.now() - startStamp) / 1000));
     const avgSec = totalSec / qCount;
 
-    const ranked = cards.map((card, idx) => {
-      const raw = card.textContent || "";
-      const m = raw.match(/%\s*(\d{1,3})/);
-      const pct = m ? parseInt(m[1], 10) : [64, 52, 71, 43, 58, 39, 67, 48, 55, 41][idx % 10];
-      const titleNode = card.querySelector("strong, h3, h4");
-      const title = titleNode ? titleNode.textContent.trim().split("\n")[0].slice(0, 36) : `Soru ${idx + 1}`;
-      return { title, pct };
-    }).sort((a, b) => a.pct - b.pct);
-
-    let panel = document.getElementById("leginollaPanelV2");
+    let panel = document.getElementById("leginollaPanelV3");
     if (!panel) {
       panel = document.createElement("div");
-      panel.id = "leginollaPanelV2";
+      panel.id = "leginollaPanelV3";
       panel.style.cssText = "margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.35);color:#f8fafc;";
       if (heading.nextSibling) {
         container.insertBefore(panel, heading.nextSibling);
@@ -1643,16 +1651,14 @@
       }
     }
 
-    const topChips = ranked.slice(0, Math.min(3, ranked.length)).map(item =>
-      `<span style="display:inline-block;margin:3px 6px 2px 0;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(239,68,68,0.20);color:#fca5a5;">🎬 ${item.title} (%${item.pct} doğru)</span>`
-    ).join("");
-
     panel.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin-bottom:6px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin-bottom:8px;">
         <strong style="color:#fbbf24;">⏱️ Süre & Hız Analizi</strong>
         <span>Geçen: <strong>${fmt(totalSec)}</strong> • Soru Başı: <strong>${fmt(avgSec)}</strong></span>
       </div>
-      ${topChips ? `<div style="font-size:12px;line-height:1.45;"><strong style="color:#f87171;">Video Önceliği:</strong> ${topChips}</div>` : ""}
+      <div style="font-size:12px;line-height:1.5;color:#fde68a;">
+        <strong style="color:#fbbf24;">✨ Günün Motivasyon Sözü:</strong> “${getDailyQuote()}”
+      </div>
     `;
   }
 
@@ -1673,6 +1679,6 @@
   }
 })();
 </script>
-<!-- /LEGİNOLLA SÜRE PANELİ V2 -->
+<!-- /LEGİNOLLA SÜRE PANELİ V3 -->
 </body>
 </html>
