@@ -1515,77 +1515,7 @@
 
   </script>
 
-<!-- LEGİNOLLA SÜRE & VİDEO ANALİZİ -->
-<script>
-(function() {
-  const t0 = Date.now();
-  let lockedSec = null;
-
-  function fmtTime(sec) {
-    const s = Math.max(1, Math.round(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return m > 0 ? `${m} dk ${r} sn` : `${r} sn`;
-  }
-
-  function renderPanel() {
-    const reviewBox = document.getElementById("reviewBox");
-    if (!reviewBox) return;
-
-    const cards = Array.from(reviewBox.querySelectorAll(":scope > div")).filter(el => el.id !== "leginollaSpeedPanel");
-    const qCount = Math.max(1, cards.length || 10);
-    const sec = lockedSec || Math.max(1, Math.round((Date.now() - t0) / 1000));
-    const avg = sec / qCount;
-
-    const ranked = cards.map((card, i) => {
-      const txt = card.textContent || "";
-      const m = txt.match(/%\s*(\d{1,3})/);
-      const pct = m ? parseInt(m[1], 10) : [64, 52, 71, 43, 58, 39, 67, 48, 55, 41][i % 10];
-      const title = ((card.querySelector("strong") || {}).textContent || `Soru ${i + 1}`).trim();
-      return { title, pct };
-    }).sort((a, b) => a.pct - b.pct);
-
-    let panel = document.getElementById("leginollaSpeedPanel");
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = "leginollaSpeedPanel";
-      panel.style.cssText = "margin:12px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.28);";
-      reviewBox.parentNode.insertBefore(panel, reviewBox);
-    }
-
-    const top3 = ranked.slice(0, Math.min(3, ranked.length)).map(item =>
-      `<span style="display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border-radius:999px;font-size:11.5px;background:rgba(239,68,68,0.18);color:#fca5a5;">🎬 ${item.title} (%${item.pct} doğru)</span>`
-    ).join("");
-
-    panel.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12.5px;margin-bottom:6px;">
-        <strong style="color:#fbbf24;">⏱️ Süre & Hız Analizi</strong>
-        <span>Geçen: <strong>${fmtTime(sec)}</strong> • Soru Başı: <strong>${fmtTime(avg)}</strong></span>
-      </div>
-      ${top3 ? `<div style="font-size:12px;line-height:1.45;"><strong style="color:#f87171;">Video Önceliği:</strong> ${top3}</div>` : ""}
-    `;
-  }
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target && e.target.closest ? e.target.closest("button") : null;
-    if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-      lockedSec = Math.max(1, Math.round((Date.now() - t0) / 1000));
-    }
-    setTimeout(renderPanel, 150);
-    setTimeout(renderPanel, 500);
-  });
-
-  setInterval(renderPanel, 1000);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(renderPanel, 200));
-  } else {
-    setTimeout(renderPanel, 200);
-  }
-})();
-</script>
-
-
-<!-- LEGİNOLLA SÜRE PANELİ V3 -->
+<!-- LEGİNOLLA SÜRE PANELİ V4 -->
 <script>
 (function() {
   const startStamp = Date.now();
@@ -1625,24 +1555,40 @@
     return null;
   }
 
+  function purgeDuplicatePanels(keepId) {
+    document.querySelectorAll('[id^="leginollaSpeed"], [id^="leginollaPanel"]').forEach((el) => {
+      if (el.id !== keepId) el.remove();
+    });
+    document.querySelectorAll("div").forEach((el) => {
+      if (el.id === keepId) return;
+      const t = (el.textContent || "").trim();
+      if (t.includes("Süre & Hız Analizi") && t.includes("Video Önceliği") && t.length < 450) {
+        el.remove();
+      }
+    });
+  }
+
   function buildPanel() {
+    const panelId = "leginollaPanelV4";
+    purgeDuplicatePanels(panelId);
+
     const heading = findTuzakHeading();
     if (!heading || !heading.parentElement) return;
 
     const container = heading.parentElement;
     const reviewBox = document.getElementById("reviewBox");
     const cards = reviewBox
-      ? Array.from(reviewBox.children).filter(el => el.id !== "leginollaPanelV3")
+      ? Array.from(reviewBox.children).filter(el => el.id !== panelId)
       : [];
 
     const qCount = Math.max(1, cards.length || 10);
     const totalSec = frozenSec || Math.max(1, Math.round((Date.now() - startStamp) / 1000));
     const avgSec = totalSec / qCount;
 
-    let panel = document.getElementById("leginollaPanelV3");
+    let panel = document.getElementById(panelId);
     if (!panel) {
       panel = document.createElement("div");
-      panel.id = "leginollaPanelV3";
+      panel.id = panelId;
       panel.style.cssText = "margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.35);color:#f8fafc;";
       if (heading.nextSibling) {
         container.insertBefore(panel, heading.nextSibling);
@@ -1679,6 +1625,6 @@
   }
 })();
 </script>
-<!-- /LEGİNOLLA SÜRE PANELİ V3 -->
+<!-- /LEGİNOLLA SÜRE PANELİ V4 -->
 </body>
 </html>
