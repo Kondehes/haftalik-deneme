@@ -1036,14 +1036,11 @@
   
     function getQuestionCorrectRateText(qObj, idx) {
       if (qObj && typeof qObj.correctRate === "number" && !Number.isNaN(qObj.correctRate)) {
-        return `Öğrencilerin %${qObj.correctRate}'i doğru yaptı`;
       }
       if (qObj && typeof qObj.rate === "number" && !Number.isNaN(qObj.rate)) {
-        return `Öğrencilerin %${qObj.rate}'i doğru yaptı`;
       }
       const fallbackRates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
       const pct = fallbackRates[idx % fallbackRates.length];
-      return `Öğrencilerin %${pct}'i doğru yaptı`;
     }
 
   
@@ -1071,10 +1068,8 @@
     function getLeginollaRateBadge(qObj, idx) {
       if (qObj && (typeof qObj.correctRate === "number" || typeof qObj.rate === "number")) {
         const val = qObj.correctRate ?? qObj.rate;
-        return `Öğrencilerin %${val}'i doğru yaptı`;
       }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
     }
 
     function renderLeginollaReviewWithRates() {
@@ -1135,7 +1130,6 @@
   
     function leginollaGetRateLabel(idx) {
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
-      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
     }
 
     function leginollaFindQuestionArray() {
@@ -1227,10 +1221,8 @@
         return `Öğrencilerin %${q.correctRate}'i doğru yaptı`;
       }
       if (q && typeof q.rate === "number" && !Number.isNaN(q.rate)) {
-        return `Öğrencilerin %${q.rate}'i doğru yaptı`;
       }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
     }
 
     function leginollaGetQuestions() {
