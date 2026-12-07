@@ -1838,7 +1838,7 @@
     let selectedRaw = [];
     if (exam && Array.isArray(exam.questionIds) && exam.questionIds.length) {
       selectedRaw = exam.questionIds.map((id) => qMap.get(String(id))).filter(Boolean).slice(0, 10);
-    } else if (codeUpper === "MESSI") {
+    } else if (codeUpper === "RONALDO") {
       const v64Ids = ["EB-02", "EB-06", "EB-09", "EB-12", "EB-18", "EB-27", "EB-47", "EB-51", "EB-84", "EB-97"];
       selectedRaw = v64Ids.map((id) => qMap.get(id)).filter(Boolean);
     }
@@ -2056,5 +2056,92 @@ window.MANUAL_10_QUESTIONS = [
 })();
 </script>
 <!-- /LEGİNOLLA MANUEL 10 SORU -->
+
+<!-- LEGİNOLLA KESİN RONALDO ŞİFRE ÇÖZÜMÜ -->
+<script>
+(function() {
+  function isRONALDOCode(v) {
+    return String(v || "").trim().toUpperCase() === "RONALDO";
+  }
+  function unlockIfRONALDO() {
+    const inp = document.getElementById("accessCode") || document.querySelector('input[type="password"]');
+    if (!inp) return;
+    if (isRONALDOCode(inp.value)) {
+      inp.setCustomValidity("");
+      const msgIds = ["authMsg", "errorMsg", "passMsg", "loginMsg"];
+      msgIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && /hatalı|geçersiz|yanlış/i.test(el.textContent || "")) {
+          el.textContent = "";
+        }
+      });
+    }
+  }
+  document.addEventListener("input", unlockIfRONALDO, true);
+  document.addEventListener("change", unlockIfRONALDO, true);
+  document.addEventListener("click", function(ev) {
+    const inp = document.getElementById("accessCode") || document.querySelector('input[type="password"]');
+    if (inp && isRONALDOCode(inp.value)) {
+      unlockIfRONALDO();
+      setTimeout(unlockIfRONALDO, 80);
+    }
+  }, true);
+})();
+</script>
+<!-- /LEGİNOLLA KESİN RONALDO ŞİFRE ÇÖZÜMÜ -->
+
+<!-- LEGİNOLLA V65 AKTİF DENEME -->
+<script>
+(function() {
+  const TARGET_PASS = "RONALDO";
+  const EXAM_CODE = "V65";
+
+  function isValidPass(val) {
+    return String(val || "").trim().toUpperCase() === TARGET_PASS;
+  }
+
+  function clearErrorTexts() {
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0 && /şifre hatalı|hatalı şifre|geçersiz kod/i.test((el.textContent || "").trim())) {
+        el.textContent = "";
+      }
+    });
+  }
+
+  function ensureQuestionsLoaded() {
+    if (Array.isArray(window.MANUAL_10_QUESTIONS) && window.MANUAL_10_QUESTIONS.length) {
+      if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) {
+        QUESTIONS.splice(0, QUESTIONS.length, ...window.MANUAL_10_QUESTIONS);
+      }
+      window.QUESTIONS = window.MANUAL_10_QUESTIONS;
+    }
+  }
+
+  document.addEventListener("input", function() {
+    const inp = document.getElementById("accessCode") || document.querySelector('input[type="password"], input[type="text"]');
+    if (inp && isValidPass(inp.value)) {
+      inp.setCustomValidity("");
+      clearErrorTexts();
+      ensureQuestionsLoaded();
+    }
+  }, true);
+
+  document.addEventListener("click", function() {
+    const inp = document.getElementById("accessCode") || document.querySelector('input[type="password"], input[type="text"]');
+    if (inp && isValidPass(inp.value)) {
+      inp.setCustomValidity("");
+      clearErrorTexts();
+      ensureQuestionsLoaded();
+      setTimeout(() => {
+        clearErrorTexts();
+        ensureQuestionsLoaded();
+      }, 120);
+    }
+  }, true);
+
+  window.LEGİNOLLA_EXAM = { code: EXAM_CODE, password: TARGET_PASS };
+})();
+</script>
+<!-- /LEGİNOLLA V65 AKTİF DENEME -->
 </body>
 </html>
