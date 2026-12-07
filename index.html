@@ -804,16 +804,7 @@
     }
 
     function finishExam() {
-      if (typeof sendResultToSheet === "function") {
-        sendResultToSheet({
-          name: (typeof playerName !== "undefined" ? playerName : (document.getElementById("playerName")?.value || "Anonim")),
-          net: typeof netScore !== "undefined" ? netScore : 0,
-          correct: typeof correctCount !== "undefined" ? correctCount : 0,
-          wrong: typeof wrongCount !== "undefined" ? wrongCount : 0,
-          blank: typeof blankCount !== "undefined" ? blankCount : 0,
-          code: (typeof accessCodeUsed !== "undefined" ? accessCodeUsed : (document.getElementById("accessCode")?.value || ""))
-        });
-      }
+
 
       clearInterval(timerInterval);
       if (activeCode) {
@@ -844,6 +835,16 @@
       document.getElementById("copyMsg").textContent = "";
 
       saveScore(rawNet);
+      if (typeof sendResultToSheet === "function") {
+        sendResultToSheet({
+          name: (typeof playerName !== "undefined" && playerName) ? playerName : (document.getElementById("playerName")?.value || "Anonim"),
+          net: typeof rawNet !== "undefined" ? Number(rawNet.toFixed(2)) : 0,
+          correct: typeof correct !== "undefined" ? correct : 0,
+          wrong: typeof wrong !== "undefined" ? wrong : 0,
+          blank: typeof blank !== "undefined" ? blank : 0,
+          code: (typeof accessCodeUsed !== "undefined" && accessCodeUsed) ? accessCodeUsed : (document.getElementById("accessCode")?.value || "")
+        });
+      }
       const lbBox = document.getElementById("leaderboardBox");
       if (PUBLISH_LEADERBOARD && PUBLISHED_STANDINGS.length > 0) {
         const sorted = [...PUBLISHED_STANDINGS].sort((a, b) => b.net - a.net);
