@@ -797,7 +797,6 @@
       const codeInput = document.getElementById("accessCode");
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
-      try {
   if (enteredCode === "RONALDO" || enteredCode === "MESSI") {
     try {
       const usedRaw = localStorage.getItem("leginolla_used_codes_v1");
@@ -846,10 +845,6 @@
 
       startTimer();
       renderQuestion();
-      } catch (err) {
-        console.error('startExam hata:', err);
-        if (authMsg) authMsg.textContent = 'Başlatılırken hata oluştu: ' + err.message;
-      }
     }
 
     function renderQuestionNav() {
@@ -1050,7 +1045,6 @@
       }
       const fallbackRates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
       const pct = fallbackRates[idx % fallbackRates.length];
-    }
 
   
     function applyCorrectRateBadgesToReview() {
@@ -1079,7 +1073,6 @@
       return `Öğrencilerin %${r}'i doğru yaptı`;
     }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-    }
 
     function renderLeginollaReviewWithRates() {
       const box = document.getElementById("reviewBox");
@@ -1155,8 +1148,7 @@
         if (Array.isArray(c) && c.length > 0 && typeof c[0] === "object") return c;
       }
       for (const key of Object.keys(window)) {
-        try {
-          const val = window[key];
+            const val = window[key];
           if (Array.isArray(val) && val.length >= 3 && val.length <= 60 && val[0] && typeof val[0] === "object") {
             const sampleKeys = Object.keys(val[0]).join(" ").toLowerCase();
             if (sampleKeys.includes("soru") || sampleKeys.includes("question") || sampleKeys.includes("cozum") || sampleKeys.includes("solution") || sampleKeys.includes("tuzak") || sampleKeys.includes("trap") || sampleKeys.includes("ans") || sampleKeys.includes("dogru")) {
@@ -1166,7 +1158,6 @@
         } catch (_) {}
       }
       return null;
-    }
 
     function leginollaFillReviewBox() {
       const box = document.getElementById("reviewBox");
@@ -1232,7 +1223,6 @@
       if (q && typeof q.rate === "number" && !Number.isNaN(q.rate)) {
       }
       const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-    }
 
     function leginollaGetQuestions() {
       const pool = [
@@ -1245,8 +1235,7 @@
         if (Array.isArray(item) && item.length > 0 && typeof item[0] === "object") return item;
       }
       for (const k of Object.keys(window)) {
-        try {
-          const v = window[k];
+            const v = window[k];
           if (Array.isArray(v) && v.length >= 2 && v.length <= 100 && v[0] && typeof v[0] === "object") {
             const keys = Object.keys(v[0]).join(" ").toLowerCase();
             if (keys.includes("soru") || keys.includes("question") || keys.includes("cozum") || keys.includes("solution") || keys.includes("tuzak") || keys.includes("trap") || keys.includes("ans") || keys.includes("dogru")) {
@@ -1256,7 +1245,6 @@
         } catch (_) {}
       }
       return null;
-    }
 
     function leginollaRenderAnalysis() {
       // Sonucu Kopyala butonu kalmissa gizle
