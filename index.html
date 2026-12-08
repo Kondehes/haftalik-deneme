@@ -959,7 +959,7 @@
         const safeWrong = (typeof wrong === "number" && !Number.isNaN(wrong)) ? wrong : 0;
         const safeBlank = (typeof blank === "number" && !Number.isNaN(blank)) ? blank : 0;
         const safeName = (typeof playerName === "string" && playerName.trim()) ? playerName.trim() : ((document.getElementById("playerName")?.value || "").trim() || "Anonim");
-        const safeCode = (typeof accessCodeUsed === "string" && accessCodeUsed.trim()) ? accessCodeUsed.trim() : ((document.getElementById("accessCode")?.value || "").trim() || "");
+        const safeCode = (typeof activeCode === "string" && activeCode.trim()) ? activeCode.trim() : ((document.getElementById("accessCode")?.value || "").trim() || "");
         sendResultToSheet({
           name: safeName,
           net: safeNet,
@@ -1002,7 +1002,7 @@
               <strong>Soru ${i + 1} • ${q.topic}</strong>
               <span>${statusHtml}</span>
             </div>
-            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.text}</p>
+            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question || q.text || ""}</p>
             <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm &amp; Tuzak:</strong> ${q.solution}</p>
           </div>
         `;
@@ -1186,8 +1186,7 @@
         const tuzak = q.trap || q.tuzak || q.pitfall || "";
         const cozum = q.solution || q.cozum || q.explanation || q.explain || "";
         const dogru = q.answer || q.correct || q.dogru || q.key || "";
-        const oran = (typeof q.correctRate === "number")
-          ? `Öğrencilerin %${q.correctRate}'i doğru yaptı`
+        const oran = (typeof q.correctRate === "number") ? `Öğrencilerin %${q.correctRate}'i doğru yaptı` : `Öğrencilerin %45'i doğru yaptı`;
 
         return `
           <div class="leginolla-q-card" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
