@@ -1981,5 +1981,34 @@ window.addEventListener("error", function(e) {
   }
 });
 </script>
+<script>
+document.addEventListener("click", function(ev) {
+  var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+  if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
+  var inp = document.getElementById("accessCode");
+  var msg = document.getElementById("authMsg");
+  var code = (inp && inp.value ? inp.value : "").trim().toUpperCase();
+  if (!code) {
+    if (msg) msg.textContent = "Deneme şifresi boş bırakılamaz.";
+    return;
+  }
+  if (code !== "RONALDO" && code !== "MESSI" && code !== "LEGINOLLA10" && code !== "SEF2026") {
+    if (msg) msg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
+    return;
+  }
+  if (typeof startExam === "function") {
+    try { startExam(); } catch (e) { if (msg) msg.textContent = "startExam hata: " + e.message; }
+  }
+  var es = document.getElementById("examScreen");
+  var ss = document.getElementById("startScreen");
+  if (es && es.classList.contains("hidden")) {
+    if (ss) ss.classList.add("hidden");
+    es.classList.remove("hidden");
+    if (typeof renderQuestion === "function") {
+      try { renderQuestion(); } catch (e) {}
+    }
+  }
+});
+</script>
 </body>
 </html>
