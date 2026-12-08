@@ -690,9 +690,7 @@ function hasUsedCode(code) {
   try {
     const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
     return Array.isArray(used) && used.includes(code);
-  } catch (_) {
-    return false;
-  }
+  } catch (_) { return false; }
 }
 
 function markCodeUsed(code) {
@@ -759,8 +757,7 @@ function startExam() {
   }
 
   const nickEl = document.getElementById("nickname");
-  const nick = nickEl ? nickEl.value.trim() : "";
-  playerName = nick || "Leginolla Öğrencisi";
+  playerName = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : "Leginolla Öğrencisi";
   userAnswers = Array(QUESTIONS.length).fill(null);
   currentIndex = 0;
 
@@ -906,6 +903,9 @@ function backToHome() {
   document.getElementById("startScreen").classList.remove("hidden");
 }
 </script>
+
+</body>
+</html>
 
 </body>
 </html>
