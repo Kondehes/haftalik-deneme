@@ -1632,6 +1632,12 @@
   } catch (_) {}
 
   const quotes = [
+    "Bugün çözdüğün her tuzaklı soru, sınav gününde cebinde hazır duran bir kozdur.",
+    "Netler bir günde sıçramaz; her hatayı bir ipucuna çevirdiğin gün ivme başlar.",
+    "Hız, acele etmek değil; kurguyu ilk okumada doğru yere oturtmaktır.",
+    "Boş bıraktığın her soru bir kayıp değil, hangi çizgide durduğunu gösteren net bir haritadır.",
+    "Ters köşeler en çok ezberleyenleri vurur; mantığını kavrayanlar bir adım önde kalır.",
+    "Küçük ama düzenli adımlar, son haftadaki panik koşusundan her zaman daha güçlüdür.",
     "Bugünkü analizde fark ettiğin tek bir detay, yarın seni onlarca adayın önüne taşır."
   ];
 
@@ -1967,5 +1973,13 @@
 })();
 </script>
 <!-- /LEGİNOLLA SORU BAĞLAYICI -->
+<script>
+window.addEventListener("error", function(e) {
+  var el = document.getElementById("authMsg");
+  if (el) {
+    el.textContent = "JS Hatası: " + (e.message || "Bilinmeyen hata") + " (Satır: " + (e.lineno || "?") + ")";
+  }
+});
+</script>
 </body>
 </html>
