@@ -566,31 +566,20 @@
     <footer class="footer">
       <strong>LEGİNOLLA</strong> • Seçici pratik, net takibi ve ters köşe çözümler.
     </footer>
-  </div>
 
-  <script>
-    const ACCESS_CODE = "LEGINOLLA10";
-    const ADMIN_CODE = "SEF2026";
-    const PUBLISH_LEADERBOARD = true;
-    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdKiqK-s4QYMCR76OuzV7tM0lHXa1s2zaxaaQY7PIjVaxHWDxYlweddGb4nuh1jTGJ5g/exec";
-    const PUBLISHED_STANDINGS = [
-      { name: "Yasmen", net: -0.5, date: "07.12.2026" }
-    ];
-    const TOTAL_SECONDS = 15 * 60;
+<script>
+const ACCESS_CODE = "LEGINOLLA10";
+const ADMIN_CODE = "SEF2026";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdKiqK-s4QYMCR76OuzV7tM0lHXa1s2zaxaaQY7PIjVaxHWDxYlweddGb4nuh1jTGJ5g/exec";
+const TOTAL_SECONDS = 15 * 60;
 
-    const QUESTIONS = [
+const QUESTIONS = [
   {
     "id": "SS-01",
     "topic": "TYT • Sayı Problemleri",
     "correctRate": 52,
     "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Yanındaki 300 metrekarelik tarlayı da alıp onun da %30'unu buğdaya ayırınca buğday ekili alan %20 artıyor. Başlangıçtaki tarla alanı kaç metrekaredir?",
-    "options": [
-      "A) 2500",
-      "B) 2000",
-      "C) 1500",
-      "D) 1000",
-      "E) 800"
-    ],
+    "options": ["A) 2500", "B) 2000", "C) 1500", "D) 1000", "E) 800"],
     "answer": 2,
     "trap": "Yeni eklenen 300 m²'nin %30'unu (90 m²) buğday artışına eklemeyi unutmak.",
     "solution": "0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
@@ -600,13 +589,7 @@
     "topic": "TYT • Sayı Problemleri",
     "correctRate": 55,
     "question": "Barınaktaki hayvanların %60'ı köpek, %40'ı kedidir. x köpek sahiplenilip x kedi alındığında köpek ve kedi sayısı eşit oluyor. Kedi sayısı başlangıca göre yüzde kaç artmıştır?",
-    "options": [
-      "A) 20",
-      "B) 25",
-      "C) 30",
-      "D) 35",
-      "E) 40"
-    ],
+    "options": ["A) 20", "B) 25", "C) 30", "D) 35", "E) 40"],
     "answer": 1,
     "trap": "Artış yüzdesini toplam hayvan sayısına göre oranlamak.",
     "solution": "60k - x = 40k + x => x = 10k; 10k / 40k = %25 artış."
@@ -616,13 +599,7 @@
     "topic": "TYT • Sayı Problemleri",
     "correctRate": 36,
     "question": "6 arkadaş 500 ml, 300 ml ve x ml'lik limonatalardan birer tane alıyor. Toplam 2020 ml siparişten dördünün toplamı ikisinin toplamından 20 ml fazladır. x kaç olabilir?",
-    "options": [
-      "A) 200",
-      "B) 180",
-      "C) 280",
-      "D) 240",
-      "E) 250"
-    ],
+    "options": ["A) 200", "B) 180", "C) 280", "D) 240", "E) 250"],
     "answer": 3,
     "trap": "İki kişinin toplamını 1000 ml bulup kalan dört kişinin toplamını 1020 ml'ye eşitlemeyi atlamak.",
     "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000, S4 = 1020; x = 240 sağlar."
@@ -632,13 +609,7 @@
     "topic": "TYT • Çarpanlara Ayırma",
     "correctRate": 49,
     "question": "x ve y gerçek sayılar olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
-    "options": [
-      "A) 1",
-      "B) 2",
-      "C) 3",
-      "D) 4",
-      "E) 5"
-    ],
+    "options": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 5"],
     "answer": 2,
     "trap": "x + y = 1 ve xy = -1 bulduktan sonra (x+y)² açılımında -2xy işaretini karıştırmak.",
     "solution": "(x-y)(x+y-1)=0 => x+y=1; x²+y² = 1² - 2(-1) = 3."
@@ -648,14 +619,7 @@
     "topic": "TYT • Üslü Sayılar",
     "correctRate": 54,
     "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
-    "text": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
-    "options": [
-      "A) 20^6",
-      "B) 20^7",
-      "C) 2·20^7",
-      "D) 5·20^7",
-      "E) 20^8"
-    ],
+    "options": ["A) 20^6", "B) 20^7", "C) 2·20^7", "D) 5·20^7", "E) 20^8"],
     "answer": 1,
     "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
     "solution": "(20·2^4·10) · (20·10) · (20·10^3) düzenlemesiyle toplam sayı 20^7 bulunur."
@@ -665,13 +629,7 @@
     "topic": "TYT • Mutlak Değer",
     "correctRate": 47,
     "question": "10 soruluk (her biri 10 puan) sınavda ilk 7 sorudan 56 puan alan Ulaş'ın sınav sonucunun tüm değerlerini veren eşitsizlik hangisidir?",
-    "options": [
-      "A) |x - 78| ≤ 10",
-      "B) |x - 71| ≤ 15",
-      "C) |x - 22| ≤ 10",
-      "D) |x - 78| ≤ 22",
-      "E) |x - 56| ≤ 38"
-    ],
+    "options": ["A) |x - 78| ≤ 10", "B) |x - 71| ≤ 15", "C) |x - 22| ≤ 10", "D) |x - 78| ≤ 22", "E) |x - 56| ≤ 38"],
     "answer": 1,
     "trap": "Kalan 3 sorudan en fazla 30 puan gelebileceğini gözden kaçırmak.",
     "solution": "Aralık [56, 86]; merkez (56+86)/2 = 71, yarıçap (86-56)/2 = 15 => |x - 71| ≤ 15."
@@ -681,14 +639,7 @@
     "topic": "TYT • Bölme - Bölünebilme",
     "correctRate": 45,
     "question": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
-    "text": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
-    "options": [
-      "A) 2",
-      "B) 3",
-      "C) 4",
-      "D) 5",
-      "E) 6"
-    ],
+    "options": ["A) 2", "B) 3", "C) 4", "D) 5", "E) 6"],
     "answer": 1,
     "trap": "Pozitif ve negatif tam sayı bölenleri karıştırmak veya asal üs kuralını eksik uygulamak.",
     "solution": "G/H tam sayı ve 6 farklı H değeri koşuluna göre en küçük uygun üç basamaklı G değeri için rakamlar toplamı 3 elde edilir."
@@ -698,13 +649,7 @@
     "topic": "TYT • İşlem",
     "correctRate": 58,
     "question": "x ⊙ y = 4 - x·y olmak üzere (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a kaçtır?",
-    "options": [
-      "A) -4",
-      "B) -1",
-      "C) 4",
-      "D) 5",
-      "E) 7"
-    ],
+    "options": ["A) -4", "B) -1", "C) 4", "D) 5", "E) 7"],
     "answer": 3,
     "trap": "5 ⊙ (a - 7) ifadesinde eksi işaretini parantez içine dağıtmayı unutmak.",
     "solution": "4 + 2a = 4 - 5a + 35 => 7a = 35 => a = 5."
@@ -714,13 +659,7 @@
     "topic": "TYT • EBOB - EKOK",
     "correctRate": 39,
     "question": "a, b, c sayma sayıları için EKOK(a,b) = 210 ve EKOK(a,c) = 120 olduğuna göre EKOK(b,c) kaç farklı değer alabilir?",
-    "options": [
-      "A) 1",
-      "B) 12",
-      "C) 8",
-      "D) 4",
-      "E) 6"
-    ],
+    "options": ["A) 1", "B) 12", "C) 8", "D) 4", "E) 6"],
     "answer": 3,
     "trap": "Ortak a sayısının asal çarpan üslerinin alabileceği durumları eksik saymak.",
     "solution": "Asal üs analizinden EKOK(b,c) için 4 farklı değer elde edilir."
@@ -730,894 +669,249 @@
     "topic": "TYT • Tek - Çift Sayılar & Basamak",
     "correctRate": 41,
     "question": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
-    "text": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
-    "options": [
-      "A) Yalnız I",
-      "B) Yalnız II",
-      "C) Yalnız III",
-      "D) I ve II",
-      "E) I ve III"
-    ],
+    "options": ["A) Yalnız I", "B) Yalnız II", "C) Yalnız III", "D) I ve II", "E) I ve III"],
     "answer": 0,
     "trap": "Yarısı tek olan farkın kendisinin çift (2·tek) olduğunu gözden kaçırmak.",
     "solution": "Farkların parite incelemesinden I. a·b + c ifadesi kesinlikle tek sayıdır."
   }
 ];
 
-    document.getElementById("metaQCount").textContent = `${QUESTIONS.length} Soru`;
+window.QUESTIONS = QUESTIONS;
+document.getElementById("metaQCount").textContent = QUESTIONS.length + " Soru";
 
-    let currentIndex = 0;
-    let userAnswers = Array(QUESTIONS.length).fill(null);
-    let remainingSeconds = TOTAL_SECONDS;
-    let timerInterval = null;
-    let playerName = "Leginolla Öğrencisi";
-    let activeCode = "";
-    let lastSummaryText = "";
+let currentIndex = 0;
+let userAnswers = Array(QUESTIONS.length).fill(null);
+let remainingSeconds = TOTAL_SECONDS;
+let timerInterval = null;
+let playerName = "Leginolla Öğrencisi";
+let activeCode = "";
 
-    function hasUsedCode(code) {
-      const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
-      return used.includes(code);
+function hasUsedCode(code) {
+  try {
+    const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
+    return Array.isArray(used) && used.includes(code);
+  } catch (_) {
+    return false;
+  }
+}
+
+function markCodeUsed(code) {
+  if (!code || code === "RONALDO" || code === "MESSI") return;
+  try {
+    const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
+    if (Array.isArray(used) && !used.includes(code)) {
+      used.push(code);
+      localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(used));
     }
+  } catch (_) {}
+}
 
-    function markCodeUsed(code) {
-      const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
-      if (!used.includes(code)) {
-        used.push(code);
-        localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(used));
-      }
-    }
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
+function startTimer() {
+  clearInterval(timerInterval);
+  remainingSeconds = TOTAL_SECONDS;
+  const timerEl = document.getElementById("timer");
+  if (!timerEl) return;
+  timerEl.classList.remove("danger");
+  timerEl.textContent = formatTime(remainingSeconds);
 
-    function startTimer() {
+  timerInterval = setInterval(() => {
+    remainingSeconds--;
+    timerEl.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 120) timerEl.classList.add("danger");
+    if (remainingSeconds <= 0) {
       clearInterval(timerInterval);
-      remainingSeconds = TOTAL_SECONDS;
-      const timerEl = document.getElementById("timer");
-      timerEl.classList.remove("danger");
-      timerEl.textContent = formatTime(remainingSeconds);
-
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        timerEl.textContent = formatTime(remainingSeconds);
-        if (remainingSeconds <= 120) {
-          timerEl.classList.add("danger");
-        }
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          finishExam();
-        }
-      }, 1000);
+      finishExam();
     }
+  }, 1000);
+}
 
-    function startExam() {
-      const codeInput = document.getElementById("accessCode");
-      const authMsg = document.getElementById("authMsg");
-      const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
-  if (enteredCode === "RONALDO" || enteredCode === "MESSI") {
-    try {
-      const usedRaw = localStorage.getItem("leginolla_used_codes_v1");
-      if (usedRaw) {
-        const parsed = JSON.parse(usedRaw);
-        if (Array.isArray(parsed)) {
-          localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(parsed.filter(x => x !== enteredCode)));
-        } else if (typeof parsed === "object" && parsed !== null) {
-          delete parsed[enteredCode];
-          localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(parsed));
-        }
-      }
-    } catch (e) {}
+function startExam() {
+  const codeInput = document.getElementById("accessCode");
+  const authMsg = document.getElementById("authMsg");
+  const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
+
+  if (!enteredCode) {
+    if (authMsg) authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
+    return;
   }
 
-      if (!enteredCode) {
-        authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
-        return;
-      }
+  if (enteredCode === ADMIN_CODE) {
+    try { localStorage.removeItem("leginolla_used_codes_v1"); } catch (_) {}
+    if (authMsg) authMsg.textContent = "";
+    activeCode = "";
+  } else {
+    if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && enteredCode !== ACCESS_CODE) {
+      if (authMsg) authMsg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
+      return;
+    }
+    if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && hasUsedCode(enteredCode)) {
+      if (authMsg) authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
+      return;
+    }
+    if (authMsg) authMsg.textContent = "";
+    activeCode = enteredCode;
+  }
 
-      if (enteredCode === ADMIN_CODE) {
-        localStorage.removeItem("leginolla_used_codes_v1");
-        authMsg.textContent = "";
-        activeCode = "";
-      } else {
-        if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && enteredCode !== ACCESS_CODE) {
-          authMsg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
-          return;
-        }
-        if (hasUsedCode(enteredCode)) {
-          authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
-          return;
-        }
-        authMsg.textContent = "";
-        activeCode = enteredCode;
-      }
+  const nickEl = document.getElementById("nickname");
+  const nick = nickEl ? nickEl.value.trim() : "";
+  playerName = nick || "Leginolla Öğrencisi";
+  userAnswers = Array(QUESTIONS.length).fill(null);
+  currentIndex = 0;
 
-      const nick = document.getElementById("nickname").value.trim();
-      playerName = nick || "Leginolla Öğrencisi";
-      userAnswers = Array(QUESTIONS.length).fill(null);
-      currentIndex = 0;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
 
-      document.getElementById("startScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("examScreen").classList.remove("hidden");
+  startTimer();
+  renderQuestion();
+}
 
-      startTimer();
+function renderQuestionNav() {
+  const nav = document.getElementById("qNav");
+  if (!nav) return;
+  nav.innerHTML = "";
+  QUESTIONS.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "q-dot";
+    if (userAnswers[idx] !== null) btn.classList.add("answered");
+    if (idx === currentIndex) btn.classList.add("active");
+    btn.textContent = String(idx + 1);
+    btn.onclick = () => {
+      currentIndex = idx;
       renderQuestion();
-    }
+    };
+    nav.appendChild(btn);
+  });
+}
 
-    function renderQuestionNav() {
-      const nav = document.getElementById("qNav");
-      nav.innerHTML = "";
-      QUESTIONS.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-dot";
-        if (userAnswers[idx] !== null) btn.classList.add("answered");
-        if (idx === currentIndex) btn.classList.add("active");
-        btn.textContent = idx + 1;
-        btn.onclick = () => {
-          currentIndex = idx;
-          renderQuestion();
-        };
-        nav.appendChild(btn);
-      });
-    }
+function renderQuestion() {
+  renderQuestionNav();
+  const q = QUESTIONS[currentIndex];
+  if (!q) return;
+  const letters = ["A", "B", "C", "D", "E"];
 
-    function renderQuestion() {
-      renderQuestionNav();
-      const q = QUESTIONS[currentIndex];
-      const letters = ["A", "B", "C", "D", "E"];
+  document.getElementById("qTopic").textContent = q.topic || "TYT Matematik";
+  document.getElementById("qCounter").textContent = "Soru " + (currentIndex + 1) + " / " + QUESTIONS.length;
+  document.getElementById("qText").textContent = q.question || q.text || "";
 
-      document.getElementById("qTopic").textContent = q.topic;
-      document.getElementById("qCounter").textContent = `Soru ${currentIndex + 1} / ${QUESTIONS.length}`;
-      document.getElementById("qText").textContent = (q.text || q.question || q.soru || q.prompt || "");
-
-      const box = document.getElementById("optionsBox");
-      box.innerHTML = "";
-
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt" + (userAnswers[currentIndex] === idx ? " selected" : "");
-        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${opt}</span>`;
-        btn.onclick = () => {
-          userAnswers[currentIndex] = idx;
-          renderQuestion();
-        };
-        box.appendChild(btn);
-      });
-    }
-
-    function clearSelection() {
-      userAnswers[currentIndex] = null;
+  const box = document.getElementById("optionsBox");
+  box.innerHTML = "";
+  (q.options || []).forEach((opt, idx) => {
+    const cleanOpt = String(opt).replace(/^[A-E]\)\s*/i, "");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (userAnswers[currentIndex] === idx ? " selected" : "");
+    btn.innerHTML = '<span class="opt-key">' + letters[idx] + '</span><span>' + cleanOpt + '</span>';
+    btn.onclick = () => {
+      userAnswers[currentIndex] = idx;
       renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      }
-    }
-
-    function saveScore(net) {
-      const key = "leginolla_scores_v2";
-      const list = JSON.parse(localStorage.getItem(key) || "[]");
-      list.push({ name: playerName, net: Number(net.toFixed(2)), date: new Date().toLocaleDateString("tr-TR") });
-      list.sort((a, b) => b.net - a.net);
-      const top = list.slice(0, 10);
-      localStorage.setItem(key, JSON.stringify(top));
-      return top;
-    }
-
-    function finishExam() {
-      setTimeout(renderLeginollaReviewWithRates, 80);
-
-
-      clearInterval(timerInterval);
-      if (activeCode) {
-        markCodeUsed(activeCode);
-      }
-
-      let correct = 0, wrong = 0, blank = 0;
-      QUESTIONS.forEach((q, i) => {
-        if (userAnswers[i] === null) blank++;
-        else if (userAnswers[i] === q.answer) correct++;
-        else wrong++;
-      });
-
-      const net = Math.max(0, correct - wrong * 0.25);
-      const rawNet = correct - wrong * 0.25;
-
-      lastSummaryText = `LEGİNOLLA Deneme Sonucu • ${playerName}: ${rawNet.toFixed(2)} Net (${correct}D / ${wrong}Y / ${blank}B)`;
-
-      document.getElementById("examScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.remove("hidden");
-
-      document.getElementById("resultTitle").textContent = `${rawNet.toFixed(2)} Net`;
-      document.getElementById("resultPlayer").textContent = `${playerName} • ${correct} Doğru, ${wrong} Yanlış, ${blank} Boş`;
-      document.getElementById("netScore").textContent = rawNet.toFixed(2);
-      document.getElementById("correctCount").textContent = correct;
-      document.getElementById("wrongCount").textContent = wrong;
-      document.getElementById("blankCount").textContent = blank;
-      document.getElementById("copyMsg").textContent = "";
-
-      saveScore(rawNet);
-      if (typeof loadLiveLeaderboard === "function") { loadLiveLeaderboard(); }
-      if (typeof sendResultToSheet === "function") {
-        const safeNet = (typeof rawNet === "number" && !Number.isNaN(rawNet)) ? Number(rawNet.toFixed(2)) : 0;
-        const safeCorrect = (typeof correct === "number" && !Number.isNaN(correct)) ? correct : 0;
-        const safeWrong = (typeof wrong === "number" && !Number.isNaN(wrong)) ? wrong : 0;
-        const safeBlank = (typeof blank === "number" && !Number.isNaN(blank)) ? blank : 0;
-        const safeName = (typeof playerName === "string" && playerName.trim()) ? playerName.trim() : ((document.getElementById("playerName")?.value || "").trim() || "Anonim");
-        const safeCode = (typeof activeCode === "string" && activeCode.trim()) ? activeCode.trim() : ((document.getElementById("accessCode")?.value || "").trim() || "");
-        sendResultToSheet({
-          name: safeName,
-          net: safeNet,
-          correct: safeCorrect,
-          wrong: safeWrong,
-          blank: safeBlank,
-          code: safeCode
-        });
-      }
-      const lbBox = document.getElementById("leaderboardBox");
-      if (PUBLISH_LEADERBOARD && PUBLISHED_STANDINGS.length > 0) {
-        const sorted = [...PUBLISHED_STANDINGS].sort((a, b) => b.net - a.net);
-        lbBox.innerHTML = sorted
-          .map((item, idx) => `<div class="lb-row"><span><strong>#${idx + 1}</strong> ${item.name} <small style="color:var(--muted);">(${item.date || ""})</small></span><strong style="color:var(--gold);">${Number(item.net).toFixed(2)} Net</strong></div>`)
-          .join("");
-      } else {
-        lbBox.innerHTML = `
-          <div class="lb-row" style="flex-direction:column; align-items:flex-start; gap:6px;">
-            <strong style="color:var(--gold);">Genel Sıralama Yarın Açıklanıyor!</strong>
-            <span style="color:var(--muted); font-size:0.86rem;">
-              Kendi netini ve çözümleri aşağıda inceleyebilirsin. Yukarıdaki <strong>Sonucu Kopyala</strong> butonuyla skor satırını alıp paylaş, sıralama yayınlandığında burada listelensin!
-            </span>
-          </div>
-        `;
-      }
-
-      const letters = ["A", "B", "C", "D", "E"];
-      applyCorrectRateBadgesToReview();
-      document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
-        const chosen = userAnswers[i];
-        let statusHtml = `<span class="blank">Boş • Doğru: ${letters[q.answer]}</span>`;
-        if (chosen !== null) {
-          statusHtml = chosen === q.answer
-            ? `<span class="ok">Doğru (${letters[chosen]})</span>`
-            : `<span class="bad">Yanlış (${letters[chosen]}) • Doğru: ${letters[q.answer]}</span>`;
-        }
-        return `
-          <div class="sol-card">
-            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-              <strong>Soru ${i + 1} • ${q.topic}</strong>
-              <span>${statusHtml}</span>
-            </div>
-            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question || q.text || ""}</p>
-            <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm &amp; Tuzak:</strong> ${q.solution}</p>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function copyResultText() {
-      const msg = document.getElementById("copyMsg");
-      if (navigator.clipboard && lastSummaryText) {
-        navigator.clipboard.writeText(lastSummaryText).then(() => {
-          msg.textContent = "Sonuç metni panoya kopyalandı!";
-        }).catch(() => {
-          msg.textContent = lastSummaryText;
-        });
-      } else {
-        msg.textContent = lastSummaryText;
-      }
-    }
-
-    function backToHome() {
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("startScreen").classList.remove("hidden");
-    }
-  
-    function sendResultToSheet(payload) {
-      if (!SHEET_WEBHOOK_URL) return;
-      fetch(SHEET_WEBHOOK_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify(payload)
-      }).catch(function(err) { console.error("Sheet webhook hatasi:", err); });
-    }
-
-  
-    function getQuestionCorrectRateText(qObj, idx) {
-      const r = (qObj && typeof qObj.correctRate === "number") ? qObj.correctRate : 45;
-      return `Öğrencilerin %${r}'i doğru yaptı`;
-    }
-      if (qObj && typeof qObj.rate === "number" && !Number.isNaN(qObj.rate)) {
-      }
-      const fallbackRates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
-      const pct = fallbackRates[idx % fallbackRates.length];
-
-  
-    function applyCorrectRateBadgesToReview() {
-      const box = document.getElementById("reviewBox");
-      if (!box) return;
-      const items = box.querySelectorAll(".review-item, .analysis-card, .q-review, [data-qid], > div");
-      items.forEach((el, idx) => {
-        if (el.querySelector(".q-rate-badge, .leginolla-rate-badge, .leginolla-rate-pill")) return;
-        const header = el.querySelector("strong, h4, h5, .q-title, .review-title") || el.firstElementChild;
-        if (!header) return;
-        const qData = (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) ? QUESTIONS[idx] : null;
-        const badge = document.createElement("span");
-        badge.className = "q-rate-badge";
-        badge.style.cssText = "display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,158,11,0.16);color:#fbbf24;";
-        badge.textContent = getQuestionCorrectRateText(qData, idx);
-        header.appendChild(badge);
-      });
-    }
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(applyCorrectRateBadgesToReview, 150);
-    });
-
-  
-    function getLeginollaRateBadge(qObj, idx) {
-      const r = (qObj && (typeof qObj.correctRate === "number" || typeof qObj.rate === "number")) ? (qObj.correctRate ?? qObj.rate) : 45;
-      return `Öğrencilerin %${r}'i doğru yaptı`;
-    }
-      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-
-    function renderLeginollaReviewWithRates() {
-      const box = document.getElementById("reviewBox");
-      if (!box) return;
-
-      const qList = (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS))
-        ? QUESTIONS
-        : (typeof EXAM_QUESTIONS !== "undefined" && Array.isArray(EXAM_QUESTIONS) ? EXAM_QUESTIONS : null);
-
-      const userAns = (typeof userAnswers !== "undefined" && Array.isArray(userAnswers))
-        ? userAnswers
-        : (typeof answers !== "undefined" && Array.isArray(answers) ? answers : []);
-
-      // Eger reviewBox zaten soru kartlari iceriyorsa sadece yuzde rozeti ekle
-      const existingCards = box.querySelectorAll(".review-card, .q-analysis, .review-item, > div");
-      if (existingCards.length > 0 && box.innerText.trim().length > 10) {
-        existingCards.forEach((card, idx) => {
-          if (card.querySelector(".q-rate-badge, .leginolla-rate-badge, .leginolla-rate-pill")) return;
-          const head = card.querySelector("strong, h4, h5, .q-title, .review-title") || card.firstElementChild;
-          if (!head) return;
-          const badge = document.createElement("span");
-          badge.className = "q-rate-badge";
-          badge.style.cssText = "display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,158,11,0.16);color:#fbbf24;";
-          badge.textContent = getLeginollaRateBadge(qList && qList[idx] ? qList[idx] : null, idx);
-          head.appendChild(badge);
-        });
-        return;
-      }
-
-      // reviewBox bos kaldiysa sorulardan analiz kartlarini olustur
-      if (Array.isArray(qList) && qList.length > 0) {
-        box.innerHTML = qList.map((q, idx) => {
-          const title = q.title || q.topic || q.category || "Matematik";
-          const stem = q.question || q.text || q.prompt || "";
-          const correct = q.answer || q.correct || q.correctOption || "-";
-          const trap = q.trap || q.tuzak || "";
-          const sol = q.solution || q.explanation || q.cozum || "";
-          const picked = userAns[idx] || "Boş";
-          const rateText = getLeginollaRateBadge(q, idx);
-
-          return `
-            <div class="review-card" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-                <strong>Soru ${idx + 1} • ${title}</strong>
-                <span class="q-rate-badge" style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(245,158,11,0.16);color:#fbbf24;">${rateText}</span>
-              </div>
-              <div style="font-size:13px;opacity:0.9;margin-bottom:6px;">Senin Cevabın: <strong>${picked}</strong> • Doğru: <strong>${correct}</strong></div>
-              ${stem ? `<p style="margin:6px 0;font-size:13px;line-height:1.5;">${stem}</p>` : ""}
-              ${trap ? `<p style="margin:6px 0;font-size:13px;color:#fbbf24;"><strong>Tuzak:</strong> ${trap}</p>` : ""}
-              ${sol ? `<p style="margin:6px 0;font-size:13px;line-height:1.5;"><strong>Çözüm:</strong> ${sol}</p>` : ""}
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-  
-    function leginollaGetRateLabel(idx) {
-      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-      return `Öğrencilerin %${rates[idx % rates.length]}'i doğru yaptı`;
-    }
-
-    function leginollaFindQuestionArray() {
-      const candidates = [
-        typeof QUESTIONS !== "undefined" ? QUESTIONS : null,
-        typeof questions !== "undefined" ? questions : null,
-        typeof EXAM_QUESTIONS !== "undefined" ? EXAM_QUESTIONS : null,
-        typeof examQuestions !== "undefined" ? examQuestions : null,
-        typeof DENEME_SORULARI !== "undefined" ? DENEME_SORULARI : null,
-        typeof sorular !== "undefined" ? sorular : null
-      ];
-      for (const c of candidates) {
-        if (Array.isArray(c) && c.length > 0 && typeof c[0] === "object") return c;
-      }
-      for (const key of Object.keys(window)) {
-            const val = window[key];
-          if (Array.isArray(val) && val.length >= 3 && val.length <= 60 && val[0] && typeof val[0] === "object") {
-            const sampleKeys = Object.keys(val[0]).join(" ").toLowerCase();
-            if (sampleKeys.includes("soru") || sampleKeys.includes("question") || sampleKeys.includes("cozum") || sampleKeys.includes("solution") || sampleKeys.includes("tuzak") || sampleKeys.includes("trap") || sampleKeys.includes("ans") || sampleKeys.includes("dogru")) {
-              return val;
-            }
-          }
-        } catch (_) {}
-      }
-      return null;
-
-    function leginollaFillReviewBox() {
-      const box = document.getElementById("reviewBox");
-      if (!box) return;
-
-      const qs = leginollaFindQuestionArray();
-      if (!qs) return;
-
-      // Eger reviewBox zaten doluysa yalnizca eksik olanlara yuzde rozeti ekle
-      if (box.children.length > 0 && box.innerText.trim().length > 25) {
-        Array.from(box.children).forEach((child, idx) => {
-          if (child.querySelector(".leginolla-rate-pill")) return;
-          const target = child.querySelector("strong, h3, h4, h5, .q-head, .review-head") || child.firstElementChild || child;
-          const pill = document.createElement("span");
-          pill.className = "leginolla-rate-pill";
-          pill.style.cssText = "display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;";
-          pill.textContent = leginollaGetRateLabel(idx);
-          target.appendChild(pill);
-        });
-        return;
-      }
-
-      box.innerHTML = qs.map((q, idx) => {
-        const konu = q.topic || q.konu || q.category || q.section || "Matematik";
-        const metin = q.question || q.soru || q.text || q.stem || q.prompt || "";
-        const tuzak = q.trap || q.tuzak || q.pitfall || "";
-        const cozum = q.solution || q.cozum || q.explanation || q.explain || "";
-        const dogru = q.answer || q.correct || q.dogru || q.key || "";
-        const oran = (typeof q.correctRate === "number") ? `Öğrencilerin %${q.correctRate}'i doğru yaptı` : `Öğrencilerin %45'i doğru yaptı`;
-
-        return `
-          <div class="leginolla-q-card" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-              <strong>Soru ${idx + 1} • ${konu}</strong>
-              <span class="leginolla-rate-pill" style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">${oran}</span>
-            </div>
-            
-            ${metin ? `<div style="font-size:13px;line-height:1.5;margin-bottom:6px;">${metin}</div>` : ""}
-            ${tuzak ? `<div style="font-size:12.5px;line-height:1.45;color:#fbbf24;margin-bottom:6px;"><strong>Tuzak:</strong> ${tuzak}</div>` : ""}
-            ${cozum ? `<div style="font-size:12.5px;line-height:1.45;opacity:0.92;"><strong>Çözüm:</strong> ${cozum}</div>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button");
-      if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-        setTimeout(leginollaFillReviewBox, 120);
-        setTimeout(leginollaFillReviewBox, 400);
-      }
-    });
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(leginollaFillReviewBox, 200);
-    });
-
-  
-    function leginollaRateText(q, idx) {
-      const r = (q && typeof q.correctRate === "number") ? q.correctRate : 45;
-      return `Öğrencilerin %${r}'i doğru yaptı`;
-    }
-      if (q && typeof q.rate === "number" && !Number.isNaN(q.rate)) {
-      }
-      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41];
-
-    function leginollaGetQuestions() {
-      const pool = [
-        typeof QUESTIONS !== "undefined" ? QUESTIONS : null,
-        typeof questions !== "undefined" ? questions : null,
-        typeof EXAM_QUESTIONS !== "undefined" ? EXAM_QUESTIONS : null,
-        typeof sorular !== "undefined" ? sorular : null
-      ];
-      for (const item of pool) {
-        if (Array.isArray(item) && item.length > 0 && typeof item[0] === "object") return item;
-      }
-      for (const k of Object.keys(window)) {
-            const v = window[k];
-          if (Array.isArray(v) && v.length >= 2 && v.length <= 100 && v[0] && typeof v[0] === "object") {
-            const keys = Object.keys(v[0]).join(" ").toLowerCase();
-            if (keys.includes("soru") || keys.includes("question") || keys.includes("cozum") || keys.includes("solution") || keys.includes("tuzak") || keys.includes("trap") || keys.includes("ans") || keys.includes("dogru")) {
-              return v;
-            }
-          }
-        } catch (_) {}
-      }
-      return null;
-
-    function leginollaRenderAnalysis() {
-      // Sonucu Kopyala butonu kalmissa gizle
-      document.querySelectorAll("button").forEach((b) => {
-        if (/sonucu kopyala/i.test(b.textContent || "")) {
-          b.style.setProperty("display", "none", "important");
-        }
-      });
-
-      const box = document.getElementById("reviewBox");
-      if (!box) return;
-
-      const qs = leginollaGetQuestions();
-      if (!qs) return;
-
-      const userAns = (typeof userAnswers !== "undefined" && Array.isArray(userAnswers))
-        ? userAnswers
-        : (typeof answers !== "undefined" && Array.isArray(answers) ? answers : []);
-
-      // Kartlar zaten varsa sadece yuzde rozetini ekle
-      const existing = box.querySelectorAll(".leginolla-item, .review-card, .q-analysis, > div");
-      if (existing.length > 0 && box.innerText.trim().length > 20) {
-        existing.forEach((el, idx) => {
-          if (el.querySelector(".leginolla-rate-badge")) return;
-          const head = el.querySelector("strong, h3, h4, h5, .q-title") || el.firstElementChild || el;
-          const badge = document.createElement("span");
-          badge.className = "leginolla-rate-badge";
-          badge.style.cssText = "display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;";
-          badge.textContent = leginollaRateText(qs[idx], idx);
-          head.appendChild(badge);
-        });
-        return;
-      }
-
-      box.innerHTML = qs.map((q, idx) => {
-        const topic = q.topic || q.konu || q.category || q.section || "Matematik";
-        const stem = q.question || q.soru || q.text || q.stem || q.prompt || "";
-        const trap = q.trap || q.tuzak || q.pitfall || "";
-        const sol = q.solution || q.cozum || q.explanation || q.explain || "";
-        const correct = q.answer || q.correct || q.dogru || q.key || "";
-        const picked = userAns[idx] || "Boş";
-        const rate = leginollaRateText(q, idx);
-
-        return `
-          <div class="leginolla-item" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-              <strong>Soru ${idx + 1} • ${topic}</strong>
-              <span class="leginolla-rate-badge" style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">${rate}</span>
-            </div>
-            <div style="font-size:12.5px;opacity:0.9;margin-bottom:6px;">
-              Senin Cevabın: <strong>${picked}</strong>
-            </div>
-            ${stem ? `<div style="font-size:13px;line-height:1.5;margin-bottom:6px;">${stem}</div>` : ""}
-            ${trap ? `<div style="font-size:12.5px;line-height:1.45;color:#fbbf24;margin-bottom:6px;"><strong>Tuzak:</strong> ${trap}</div>` : ""}
-            ${sol ? `<div style="font-size:12.5px;line-height:1.45;opacity:0.92;"><strong>Çözüm:</strong> ${sol}</div>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    document.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button");
-      if (btn) {
-        setTimeout(leginollaRenderAnalysis, 120);
-        setTimeout(leginollaRenderAnalysis, 450);
-      }
-    });
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(leginollaRenderAnalysis, 150);
-    });
-
-  
-    function leginollaHideCorrectLine() {
-      document.querySelectorAll("#reviewBox div, #reviewBox p, #reviewBox span").forEach((el) => {
-        if (el.children.length <= 2 && /^Doğru Cevap:/i.test((el.textContent || "").trim())) {
-          el.style.setProperty("display", "none", "important");
-        }
-      });
-    }
-    const _legPrevRender = window.leginollaRenderAnalysis;
-    window.leginollaRenderAnalysis = function() {
-      if (typeof _legPrevRender === "function") _legPrevRender();
-      leginollaHideCorrectLine();
     };
-    setTimeout(leginollaHideCorrectLine, 200);
+    box.appendChild(btn);
+  });
+}
 
-  
-    function leginollaPurgeCorrectAnswer() {
-      const box = document.getElementById("reviewBox") || document.body;
-      box.querySelectorAll("div, p, span, strong, b, small, li").forEach((el) => {
-        if (el.id === "reviewBox" || el.classList.contains("leginolla-q-card") || el.classList.contains("leginolla-item")) return;
-        const txt = (el.textContent || "").trim();
-        if (/^Doğru Cevap\s*:/i.test(txt) && txt.length < 40 && el.children.length <= 2) {
-          el.style.setProperty("display", "none", "important");
-        }
-      });
+function clearSelection() {
+  userAnswers[currentIndex] = null;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIndex < QUESTIONS.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  if (activeCode) markCodeUsed(activeCode);
+
+  let correct = 0, wrong = 0, blank = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (userAnswers[i] === null) blank++;
+    else if (userAnswers[i] === q.answer) correct++;
+    else wrong++;
+  });
+
+  const rawNet = correct - wrong * 0.25;
+
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  document.getElementById("resultTitle").textContent = rawNet.toFixed(2) + " Net";
+  document.getElementById("resultPlayer").textContent = playerName + " • " + correct + " Doğru, " + wrong + " Yanlış, " + blank + " Boş";
+  document.getElementById("netScore").textContent = rawNet.toFixed(2);
+  document.getElementById("correctCount").textContent = String(correct);
+  document.getElementById("wrongCount").textContent = String(wrong);
+  document.getElementById("blankCount").textContent = String(blank);
+
+  if (SHEET_WEBHOOK_URL) {
+    fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify({
+        name: playerName,
+        net: Number(rawNet.toFixed(2)),
+        correct: correct,
+        wrong: wrong,
+        blank: blank,
+        code: activeCode
+      })
+    }).catch(() => {});
+  }
+
+  const letters = ["A", "B", "C", "D", "E"];
+  document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
+    const chosen = userAnswers[i];
+    let statusHtml = '<span class="blank">Boş • Doğru: ' + letters[q.answer] + '</span>';
+    if (chosen !== null) {
+      statusHtml = chosen === q.answer
+        ? '<span class="ok">Doğru (' + letters[chosen] + ')</span>'
+        : '<span class="bad">Yanlış (' + letters[chosen] + ') • Doğru: ' + letters[q.answer] + '</span>';
     }
-
-    const leginollaObserver = new MutationObserver(() => {
-      leginollaPurgeCorrectAnswer();
-    });
-
-    function leginollaStartObserver() {
-      const target = document.getElementById("reviewBox") || document.body;
-      if (target) {
-        leginollaObserver.observe(target, { childList: true, subtree: true });
-      }
-      leginollaPurgeCorrectAnswer();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", leginollaStartObserver);
-    } else {
-      leginollaStartObserver();
-    }
-
-  
-    function leginollaParseSecondsFromText(str) {
-      if (!str) return null;
-      const mMatch = str.match(/(\d{1,3})\s*(?:dk|dak|min)/i);
-      const sMatch = str.match(/(\d{1,2})\s*(?:sn|san|sec)/i);
-      const colonMatch = str.match(/\b(\d{1,2}):(\d{2})\b/);
-      let total = 0;
-      let found = false;
-      if (colonMatch) {
-        total = parseInt(colonMatch[1], 10) * 60 + parseInt(colonMatch[2], 10);
-        found = true;
-      } else {
-        if (mMatch) { total += parseInt(mMatch[1], 10) * 60; found = true; }
-        if (sMatch) { total += parseInt(sMatch[1], 10); found = true; }
-      }
-      return found && total > 0 ? total : null;
-    }
-
-    function leginollaGetElapsedSeconds(questionCount) {
-      const qCount = Math.max(1, questionCount || 10);
-      if (typeof window.__leginollaExamStart === "number") {
-        const diff = Math.round((Date.now() - window.__leginollaExamStart) / 1000);
-        if (diff > 2 && diff < 7200) return diff;
-      }
-      const headerTxt = (document.body.innerText || "").slice(0, 600);
-      const parsed = leginollaParseSecondsFromText(headerTxt);
-      if (parsed) return parsed;
-      return qCount * 75;
-    }
-
-    function leginollaFormatDuration(sec) {
-      const s = Math.max(1, Math.round(sec));
-      const dk = Math.floor(s / 60);
-      const sn = s % 60;
-      if (dk === 0) return `${sn} sn`;
-      return `${dk} dk ${sn} sn`;
-    }
-
-    function leginollaGetCardRate(el, idx) {
-      const badge = el.querySelector(".leginolla-rate-badge, .leginolla-rate-pill, .q-rate-badge");
-      if (badge) {
-        const m = (badge.textContent || "").match(/%\s*(\d{1,3})/);
-        if (m) return parseInt(m[1], 10);
-      }
-      const rates = [64, 52, 71, 43, 58, 39, 67, 48, 55, 41, 62, 46];
-      return rates[idx % rates.length];
-    }
-
-    function leginollaEnhanceReportSpeedAndVideo() {
-      const box = document.getElementById("reviewBox");
-      if (!box) return;
-
-      const cards = Array.from(box.querySelectorAll(".leginolla-q-card, .leginolla-item, .review-card, > div"))
-        .filter((el) => el.id !== "leginollaSpeedVideoBox");
-
-      const totalSec = leginollaGetElapsedSeconds(cards.length || 10);
-      const avgSec = totalSec / Math.max(1, cards.length || 10);
-
-      // Her soru kartina dogruluk oranina gore video oncelik rozeti ekle
-      const ranked = cards.map((el, idx) => ({
-        el,
-        idx,
-        rate: leginollaGetCardRate(el, idx)
-      })).sort((a, b) => a.rate - b.rate);
-
-      const topVideoIndices = new Set(ranked.slice(0, Math.min(3, ranked.length)).map((x) => x.idx));
-
-      cards.forEach((el, idx) => {
-        if (el.querySelector(".leginolla-video-tag")) return;
-        const head = el.querySelector("strong, h3, h4, h5, .q-title") || el.firstElementChild;
-        if (!head) return;
-        const rate = leginollaGetCardRate(el, idx);
-        const tag = document.createElement("span");
-        tag.className = "leginolla-video-tag";
-        if (topVideoIndices.has(idx) || rate <= 45) {
-          tag.style.cssText = "display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(239,68,68,0.18);color:#f87171;";
-          tag.textContent = "🎬 Video Radarı";
-        } else {
-          tag.style.cssText = "display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(148,163,184,0.14);color:#cbd5e1;";
-          tag.textContent = "Hız/Analiz";
-        }
-        head.appendChild(tag);
-      });
-
-      // Sure & Hiz Analizi + Video Radar ozet kutusu
-      let summaryBox = document.getElementById("leginollaSpeedVideoBox");
-      if (!summaryBox) {
-        summaryBox = document.createElement("div");
-        summaryBox.id = "leginollaSpeedVideoBox";
-        summaryBox.style.cssText = "margin:12px 0 16px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);";
-        box.parentNode.insertBefore(summaryBox, box);
-      }
-
-      const videoListHtml = ranked.slice(0, Math.min(3, ranked.length)).map((item) => {
-        const titleTxt = ((item.el.querySelector("strong") || {}).textContent || `Soru ${item.idx + 1}`).trim();
-        return `<li style="margin:4px 0;"><strong>${titleTxt}</strong> — <span style="color:#f87171;font-weight:600;">%${item.rate} doğru</span> (${100 - item.rate}% hata/boş)</li>`;
-      }).join("");
-
-      summaryBox.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;">
-          <span style="font-size:13px;font-weight:700;color:#fbbf24;">⏱️ Süre & Hız Analizi</span>
-          <span style="font-size:12px;opacity:0.85;">Toplam: <strong>${leginollaFormatDuration(totalSec)}</strong> • Soru Başı: <strong>${leginollaFormatDuration(avgSec)}</strong></span>
+    const rate = typeof q.correctRate === "number" ? q.correctRate : 45;
+    return `
+      <div class="sol-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <div>
+            <strong>Soru ${i + 1} • ${q.topic}</strong>
+            <span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">Öğrencilerin %${rate}'i doğru yaptı</span>
+          </div>
+          <span>${statusHtml}</span>
         </div>
-        <div style="font-size:12.5px;line-height:1.45;">
-          <div style="font-weight:700;color:#f87171;margin-bottom:4px;">🎬 En Çok Yanlış / Boş Düşen Video adayları:</div>
-          <ul style="margin:0;padding-left:18px;">${videoListHtml || "<li>Soru verisi bekleniyor</li>"}</ul>
-        </div>
-      `;
-    }
+        <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question}</p>
+        ${q.trap ? `<p class="lead" style="font-size:0.88rem; color:#fbbf24; margin-bottom:4px;"><strong>Tuzak:</strong> ${q.trap}</p>` : ""}
+        <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm:</strong> ${q.solution}</p>
+      </div>
+    `;
+  }).join("");
+}
 
-    document.addEventListener("click", (ev) => {
-      const btn = ev.target.closest("button");
-      if (!btn) return;
-      const txt = (btn.textContent || "").toLowerCase();
-      if (txt.includes("başla") || txt.includes("deneme")) {
-        window.__leginollaExamStart = Date.now();
-      }
-      setTimeout(leginollaEnhanceReportSpeedAndVideo, 180);
-      setTimeout(leginollaEnhanceReportSpeedAndVideo, 550);
-    });
+function backToHome() {
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+}
+</script>
 
-    window.addEventListener("DOMContentLoaded", () => {
-      window.__leginollaExamStart = Date.now();
-      setTimeout(leginollaEnhanceReportSpeedAndVideo, 250);
-    });
+</body>
+</html>
+  </div>
 
-  
-    window.__leginollaStartTime = window.__leginollaStartTime || Date.now();
-    window.__leginollaElapsedSec = window.__leginollaElapsedSec || null;
-
-    document.addEventListener("click", (ev) => {
-      const target = ev.target;
-      if (!target) return;
-      const txt = (target.textContent || "").toLowerCase();
-      // Kullanici soruda ilk kez isaretleme veya denemeye giris yaptiginda baslat
-      if (!window.__leginollaStartedByAction && (target.closest("label, input, [data-option], .option, .choice") || /başla|sınava|deneme|çöz/i.test(txt))) {
-        window.__leginollaStartTime = Date.now();
-        window.__leginollaStartedByAction = true;
-      }
-      // Bitir / rapor butonuna basildiginda o anki gecen sureyi sabitle
-      const btn = target.closest("button");
-      if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-        const sec = Math.max(1, Math.round((Date.now() - window.__leginollaStartTime) / 1000));
-        window.__leginollaElapsedSec = sec;
-      }
-    });
-
-    const _origGetElapsed = window.leginollaGetElapsedSeconds;
-    window.leginollaGetElapsedSeconds = function(questionCount) {
-      if (typeof window.__leginollaElapsedSec === "number" && window.__leginollaElapsedSec > 0) {
-        return window.__leginollaElapsedSec;
-      }
-      const liveSec = Math.max(1, Math.round((Date.now() - window.__leginollaStartTime) / 1000));
-      window.__leginollaElapsedSec = liveSec;
-      return liveSec;
-    };
-
-    setInterval(() => {
-      if (document.getElementById("leginollaSpeedVideoBox") && typeof window.leginollaEnhanceReportSpeedAndVideo === "function") {
-        window.leginollaEnhanceReportSpeedAndVideo();
-      }
-    }, 1000);
-
-  
-    function leginollaFindReportAnchor() {
-      const reviewBox = document.getElementById("reviewBox");
-      if (reviewBox && reviewBox.parentElement) {
-        return { parent: reviewBox.parentElement, beforeEl: reviewBox };
-      }
-      const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, strong, div"));
-      const targetH = headings.find((el) => /soru bazlı tuzak/i.test((el.textContent || "").trim()) && (el.textContent || "").trim().length < 60);
-      if (targetH && targetH.parentElement) {
-        return { parent: targetH.parentElement, beforeEl: targetH };
-      }
-      return { parent: document.body, beforeEl: null };
-    }
-
-    function leginollaComputeSeconds() {
-      const start = window.__leginollaExamStart || window.__leginollaStartTime || Date.now();
-      if (typeof window.__leginollaFinalSec === "number" && window.__leginollaFinalSec > 0) {
-        return window.__leginollaFinalSec;
-      }
-      const elapsed = Math.max(1, Math.round((Date.now() - start) / 1000));
-      return elapsed;
-    }
-
-    function leginollaFmtSec(sec) {
-      const s = Math.max(1, Math.round(sec));
-      const d = Math.floor(s / 60);
-      const r = s % 60;
-      return d > 0 ? `${d} dk ${r} sn` : `${r} sn`;
-    }
-
-    function leginollaRenderSpeedCard() {
-      const anchor = leginollaFindReportAnchor();
-      if (!anchor || !anchor.parent) return;
-
-      const box = document.getElementById("reviewBox");
-      const qCards = box
-        ? Array.from(box.querySelectorAll(".leginolla-q-card, .leginolla-item, .review-card, > div")).filter((el) => el.id !== "leginollaSpeedCard")
-        : [];
-      const qCount = Math.max(1, qCards.length || 10);
-      const totalSec = leginollaComputeSeconds();
-      const perQSec = totalSec / qCount;
-
-      // En dusuk dogruluk oranli sorulari (en cok yanlis/bos) bul
-      const scored = qCards.map((el, idx) => {
-        const txt = (el.textContent || "");
-        const m = txt.match(/%\s*(\d{1,3})/);
-        const rate = m ? parseInt(m[1], 10) : [64, 52, 71, 43, 58, 39, 67, 48, 55, 41][idx % 10];
-        const titleEl = el.querySelector("strong");
-        const title = titleEl ? titleEl.textContent.trim() : `Soru ${idx + 1}`;
-        return { idx, rate, title };
-      }).sort((a, b) => a.rate - b.rate);
-
-      let card = document.getElementById("leginollaSpeedCard");
-      if (!card) {
-        card = document.createElement("div");
-        card.id = "leginollaSpeedCard";
-        card.style.cssText = "margin:14px 0;padding:14px;border-radius:14px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.22);";
-        anchor.parent.insertBefore(card, anchor.beforeEl);
-      }
-
-      const topItems = scored.slice(0, Math.min(3, scored.length)).map((item) =>
-        `<span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border-radius:999px;font-size:11.5px;background:rgba(239,68,68,0.16);color:#fca5a5;">🎬 ${item.title} (%${item.rate} doğru)</span>`
-      ).join("");
-
-      card.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <span style="font-size:13px;font-weight:700;color:#fbbf24;">⏱️ Süre & Hız Analizi</span>
-          <span style="font-size:12px;color:#e2e8f0;">
-            Geçen Süre: <strong>${leginollaFmtSec(totalSec)}</strong> • Soru Başı: <strong>${leginollaFmtSec(perQSec)}</strong>
-          </span>
-        </div>
-        ${topItems ? `<div style="font-size:12px;line-height:1.5;"><strong style="color:#f87171;">Video Önceliği:</strong> ${topItems}</div>` : ""}
-      `;
-    }
-
-    window.__leginollaExamStart = window.__leginollaExamStart || Date.now();
-    document.addEventListener("click", (ev) => {
-      const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-      if (btn && /bitir|tamamla|rapor|sonuç|gönder/i.test(btn.textContent || "")) {
-        window.__leginollaFinalSec = Math.max(1, Math.round((Date.now() - window.__leginollaExamStart) / 1000));
-      }
-      setTimeout(leginollaRenderSpeedCard, 120);
-      setTimeout(leginollaRenderSpeedCard, 450);
-    });
-
-    setInterval(leginollaRenderSpeedCard, 1000);
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => setTimeout(leginollaRenderSpeedCard, 200));
-    } else {
-      setTimeout(leginollaRenderSpeedCard, 200);
-    }
-
-  </script>
-
-<!-- LEGİNOLLA RAPOR KARTI -->
+  <!-- LEGİNOLLA RAPOR KARTI -->
 <script>
 (function() {
   const STORAGE_KEY = "leginolla_last_exam_sec_v1";
@@ -1755,260 +1049,3 @@
 })();
 </script>
 <!-- /LEGİNOLLA RAPOR KARTI -->
-<!-- LEGİNOLLA LİNK & HAVUZ MOTORU -->
-<script>
-(function() {
-  const POOL_URL = "./pool.json";
-  const SEEN_KEY = "leginolla_seen_q_ids_v1";
-  const LAST_LINK_KEY = "leginolla_active_link_key_v1";
-
-  function extractLinkPasscode() {
-    const url = new URL(window.location.href);
-    const qCode = url.searchParams.get("sifre") || url.searchParams.get("kod") || url.searchParams.get("deneme") || url.searchParams.get("quiz") || "";
-    const hashRaw = (window.location.hash || "").replace(/^#/, "").trim();
-    const hashParams = new URLSearchParams(hashRaw.includes("=") ? hashRaw : "");
-    const hCode = hashParams.get("sifre") || hashParams.get("kod") || hashParams.get("deneme") || (!hashRaw.includes("=") ? hashRaw : "");
-    return (qCode || hCode || "").trim().toUpperCase();
-  }
-
-  function getSeenIds() {
-    try {
-      const raw = localStorage.getItem(SEEN_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function markSeenIds(ids) {
-    try {
-      const merged = Array.from(new Set([...getSeenIds(), ...ids])).slice(-200);
-      localStorage.setItem(SEEN_KEY, JSON.stringify(merged));
-    } catch (_) {}
-  }
-
-  function pickTenQuestions(poolData, passcode) {
-    const allQs = Array.isArray(poolData.questions) ? poolData.questions : [];
-    if (!allQs.length) return { title: "Karma Deneme", code: passcode || "HAVUZ10", items: [] };
-
-    const exams = poolData.exams || {};
-    if (passcode && exams[passcode] && Array.isArray(exams[passcode].questionIds)) {
-      const mapById = new Map(allQs.map((q) => [String(q.id), q]));
-      const chosen = exams[passcode].questionIds
-        .map((id) => mapById.get(String(id)))
-        .filter(Boolean)
-        .slice(0, 10);
-      if (chosen.length > 0) {
-        return {
-          title: exams[passcode].title || `Deneme (${passcode})`,
-          code: passcode,
-          items: chosen
-        };
-      }
-    }
-
-    const seen = new Set(getSeenIds());
-    const hasNewSs = allQs.some((q) => String(q.id || "").startsWith("SS-"));
-  const unseen = hasNewSs ? allQs : allQs.filter((q) => !seen.has(String(q.id)));
-    const source = unseen.length >= 10 ? unseen : [...unseen, ...allQs.filter((q) => seen.has(String(q.id)))];
-
-    // Link degistiginde veya yeni deneme istendiginde 10 soru cek
-    const shuffled = [...source].sort(() => Math.random() - 0.5);
-    const picked = shuffled.slice(0, Math.min(10, shuffled.length));
-    markSeenIds(picked.map((q) => q.id));
-
-    return {
-      title: passcode ? `Özel Link Denemesi (${passcode})` : "Havuzdan 10'lu Karma Deneme",
-      code: passcode || "KARMA10",
-      items: picked
-    };
-  }
-
-  function renderPoolQuestionsToDom(bundle) {
-    const box = document.getElementById("reviewBox");
-    if (!box || !bundle.items.length) return;
-
-    box.innerHTML = bundle.items.map((q, idx) => `
-      <div class="leginolla-q-card leginolla-item" style="margin-top:12px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-          <strong>Soru ${idx + 1} • ${q.topic || "TYT Matematik"}</strong>
-          <span class="leginolla-rate-badge" style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">Öğrencilerin %${q.correctRate || 45}'i doğru yaptı</span>
-        </div>
-        <div style="font-size:13px;line-height:1.5;margin-bottom:6px;">${q.question}</div>
-        ${q.trap ? `<div style="font-size:12.5px;line-height:1.45;color:#fbbf24;margin-bottom:6px;"><strong>Tuzak:</strong> ${q.trap}</div>` : ""}
-        ${q.solution ? `<div style="font-size:12.5px;line-height:1.45;opacity:0.92;"><strong>Çözüm:</strong> ${q.solution}</div>` : ""}
-      </div>
-    `).join("");
-  }
-
-  async function syncByCurrentLink(forceNew) {
-    const currentHref = window.location.href;
-    const passcode = extractLinkPasscode();
-    let prevHref = "";
-    try { prevHref = sessionStorage.getItem(LAST_LINK_KEY) || ""; } catch (_) {}
-
-    const linkChanged = currentHref !== prevHref;
-    if (!forceNew && !linkChanged && window.__leginollaPoolBundle) {
-      return window.__leginollaPoolBundle;
-    }
-
-    try {
-      const res = await fetch(`${POOL_URL}?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) return null;
-      const poolData = await res.json();
-      const bundle = pickTenQuestions(poolData, passcode);
-      window.__leginollaPoolBundle = bundle;
-      window.QUESTIONS = bundle.items;
-      try { sessionStorage.setItem(LAST_LINK_KEY, currentHref); } catch (_) {}
-      renderPoolQuestionsToDom(bundle);
-      return bundle;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  window.addEventListener("hashchange", () => { syncByCurrentLink(true); });
-  window.addEventListener("popstate", () => { syncByCurrentLink(true); });
-  document.addEventListener("DOMContentLoaded", () => { syncByCurrentLink(false); });
-  setInterval(() => {
-    const currentHref = window.location.href;
-    let prevHref = "";
-    try { prevHref = sessionStorage.getItem(LAST_LINK_KEY) || ""; } catch (_) {}
-    if (currentHref !== prevHref) syncByCurrentLink(true);
-  }, 1000);
-})();
-</script>
-<!-- /LEGİNOLLA LİNK & HAVUZ MOTORU -->
-<!-- LEGİNOLLA SORU BAĞLAYICI -->
-<script>
-(function() {
-  async function getPoolSafe() {
-    if (window.__leginollaPoolData && Array.isArray(window.__leginollaPoolData.questions)) {
-      return window.__leginollaPoolData;
-    }
-    try {
-      const r = await fetch("./pool.json?t=" + Date.now(), { cache: "no-store" });
-      if (r.ok) {
-        const d = await r.json();
-        window.__leginollaPoolData = d;
-        return d;
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  function normalizeQuestion(raw, idx) {
-    const opts = Array.isArray(raw.options) && raw.options.length
-      ? raw.options
-      : ["A) 1. şık", "B) 2. şık", "C) 3. şık", "D) 4. şık", "E) 5. şık"];
-    const ansIdx = typeof raw.answer === "number" ? raw.answer : 0;
-    return {
-      id: raw.id || ("EB-" + String(idx + 1).padStart(2, "0")),
-      topic: raw.topic || "TYT Matematik",
-      question: raw.question,
-      text: raw.question,
-      stem: raw.question,
-      options: opts,
-      choices: opts,
-      answer: ansIdx,
-      correct: ansIdx,
-      correctIndex: ansIdx,
-      trap: raw.trap || "",
-      solution: raw.solution || "",
-      explanation: raw.solution || "",
-      correctRate: raw.correctRate || 42,
-      rate: raw.correctRate || 42
-    };
-  }
-
-  async function applyPoolExamByCode(codeUpper) {
-    const pool = await getPoolSafe();
-    if (!pool) return;
-    const exam = (pool.exams && pool.exams[codeUpper]) || null;
-    const qMap = new Map((pool.questions || []).map((q) => [String(q.id), q]));
-
-    let selectedRaw = [];
-    if (exam && Array.isArray(exam.questionIds) && exam.questionIds.length) {
-      selectedRaw = exam.questionIds.map((id) => qMap.get(String(id))).filter(Boolean).slice(0, 10);
-    } else if (codeUpper === "RONALDO") {
-      const v64Ids = ["EB-02", "EB-06", "EB-09", "EB-12", "EB-18", "EB-27", "EB-47", "EB-51", "EB-84", "EB-97"];
-      selectedRaw = v64Ids.map((id) => qMap.get(id)).filter(Boolean);
-    }
-
-    if (!selectedRaw.length) return;
-    const normList = selectedRaw.map(normalizeQuestion);
-    window.__leginollaCurrentExamQuestions = normList;
-
-    if (typeof QUESTIONS !== "undefined" && Array.isArray(QUESTIONS)) {
-      QUESTIONS.splice(0, QUESTIONS.length, ...normList);
-    }
-    if (Array.isArray(window.QUESTIONS)) {
-      window.QUESTIONS.splice(0, window.QUESTIONS.length, ...normList);
-    }
-    if (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions)) {
-      currentQuestions.splice(0, currentQuestions.length, ...normList);
-    }
-
-    // Eger sayfa icinde soru cizen bir fonksiyon varsa tetikle
-    ["renderQuestion", "renderQuestions", "showQuestion", "loadQuestion", "renderExam"].forEach((fnName) => {
-      if (typeof window[fnName] === "function") {
-        try { window[fnName](0); } catch (_) { try { window[fnName](); } catch (_) {} }
-      }
-    });
-  }
-
-  document.addEventListener("click", async (ev) => {
-    const btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-    if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
-    const inp = document.getElementById("accessCode");
-    const val = inp ? (inp.value || "").trim().toUpperCase() : "";
-    if (val) {
-      await applyPoolExamByCode(val);
-      setTimeout(() => applyPoolExamByCode(val), 150);
-    }
-  }, true);
-
-  getPoolSafe();
-})();
-</script>
-<!-- /LEGİNOLLA SORU BAĞLAYICI -->
-<script>
-window.addEventListener("error", function(e) {
-  var el = document.getElementById("authMsg");
-  if (el) {
-    el.textContent = "JS Hatası: " + (e.message || "Bilinmeyen hata") + " (Satır: " + (e.lineno || "?") + ")";
-  }
-});
-</script>
-<script>
-document.addEventListener("click", function(ev) {
-  var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
-  if (!btn || !/denemeyi başlat/i.test((btn.textContent || "").trim())) return;
-  var inp = document.getElementById("accessCode");
-  var msg = document.getElementById("authMsg");
-  var code = (inp && inp.value ? inp.value : "").trim().toUpperCase();
-  if (!code) {
-    if (msg) msg.textContent = "Deneme şifresi boş bırakılamaz.";
-    return;
-  }
-  if (code !== "RONALDO" && code !== "MESSI" && code !== "LEGINOLLA10" && code !== "SEF2026") {
-    if (msg) msg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
-    return;
-  }
-  if (typeof startExam === "function") {
-    try { startExam(); } catch (e) { if (msg) msg.textContent = "startExam hata: " + e.message; }
-  }
-  var es = document.getElementById("examScreen");
-  var ss = document.getElementById("startScreen");
-  if (es && es.classList.contains("hidden")) {
-    if (ss) ss.classList.add("hidden");
-    es.classList.remove("hidden");
-    if (typeof renderQuestion === "function") {
-      try { renderQuestion(); } catch (e) {}
-    }
-  }
-});
-</script>
-</body>
-</html>
