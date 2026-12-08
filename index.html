@@ -432,6 +432,12 @@
       line-height: 1.6;
     }
 
+
+    #examScreen {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     .hidden { display: none; }
   </style>
 <!-- LEGİNOLLA HAVUZ ÖNYÜKLEYİCİ -->
@@ -686,6 +692,17 @@ let timerInterval = null;
 let playerName = "Leginolla Öğrencisi";
 let activeCode = "";
 
+let examSubmitted = false;
+let tabSwitches = 0;
+
+document.addEventListener("visibilitychange", function() {
+  const es = document.getElementById("examScreen");
+  if (document.hidden && es && !es.classList.contains("hidden") && !examSubmitted) {
+    tabSwitches++;
+  }
+});
+
+
 function hasUsedCode(code) {
   try {
     const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
@@ -760,6 +777,8 @@ function startExam() {
   playerName = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : "Leginolla Öğrencisi";
   userAnswers = Array(QUESTIONS.length).fill(null);
   currentIndex = 0;
+  examSubmitted = false;
+  tabSwitches = 0;
 
   document.getElementById("startScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.add("hidden");
@@ -834,6 +853,8 @@ function nextQuestion() {
 }
 
 function finishExam() {
+  if (examSubmitted) return;
+  examSubmitted = true;
   clearInterval(timerInterval);
   if (activeCode) markCodeUsed(activeCode);
 
