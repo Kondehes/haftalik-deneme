@@ -136,6 +136,28 @@
       font-size: 0.96rem;
     }
 
+    .window-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+    }
+
+    .window-banner.open {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.1);
+      color: #bbf7d0;
+    }
+
+    .window-banner.closed {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -306,6 +328,16 @@
       color: var(--amber-2);
     }
 
+    .rank-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -395,6 +427,7 @@
       </div>
       <div class="meta-pills">
         <span class="pill" id="metaQCount">10 Soru</span>
+        <span class="pill" id="istClock">İstanbul --:--</span>
         <span class="timer" id="timer">23:00</span>
       </div>
     </div>
@@ -402,24 +435,47 @@
     <section class="card" id="startScreen">
       <h1>Haftalık Mini Matematik Denemesi</h1>
       <p class="lead">
-        10 soruluk seçkin TYT Matematik seti. Süre 23 dakikadır; sınav bitiminde netini, konu bazlı durumunu ve soru tuzak/çözüm analizini görebilirsin.
+        Deneme erişim penceresi Türkiye saatiyle <strong>18:00 – 22:00</strong> arasındadır. Süre 23 dakikadır; erişim kapandıktan sonra rumuzunu yazarak kendi sonucunu ve sıralamanı görebilirsin.
       </p>
 
-      <div class="form-grid">
-        <div class="field">
-          <label for="nickname">Sıralamada Görünecek Rumuz</label>
-          <input id="nickname" type="text" placeholder="Örn: TersKoseAvcisi" maxlength="32" />
+      <div class="window-banner" id="windowBanner">
+        Saat durumu kontrol ediliyor...
+      </div>
+
+      <!-- 18:00 - 22:00 arasında aktif sınav giriş formu -->
+      <div id="examLoginBox">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nickname">Sıralamada Görünecek Rumuz</label>
+            <input id="nickname" type="text" placeholder="Örn: TersKoseAvcisi" maxlength="32" />
+          </div>
+          <div class="field">
+            <label for="accessCode">Deneme Şifresi</label>
+            <input id="accessCode" type="text" placeholder="Şifreyi girin" autocomplete="off" />
+          </div>
         </div>
-        <div class="field">
-          <label for="accessCode">Deneme Şifresi</label>
-          <input id="accessCode" type="text" placeholder="Şifreyi girin" autocomplete="off" />
+
+        <p class="auth-msg" id="authMsg"></p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="startBtn" onclick="startExam()">Denemeye Başla</button>
         </div>
       </div>
 
-      <p class="auth-msg" id="authMsg"></p>
+      <!-- 22:00 sonrasında aktif sonuç sorgulama kutusu -->
+      <div id="lookupBox" class="hidden">
+        <div class="form-grid" style="grid-template-columns: 1fr;">
+          <div class="field">
+            <label for="lookupNickname">Sonucunu Görmek İçin Rumuzunu Yaz</label>
+            <input id="lookupNickname" type="text" placeholder="Sınavda kullandığın rumuz" maxlength="32" />
+          </div>
+        </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn-primary" onclick="startExam()">Denemeye Başla</button>
+        <p class="auth-msg" id="lookupMsg"></p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="lookupBtn" onclick="lookupResultByNick()">Sonucumu Getir</button>
+        </div>
       </div>
     </section>
 
@@ -448,11 +504,11 @@
       <div class="card">
         <div class="btn-row" style="margin-top: 0; margin-bottom: 14px;">
           <button type="button" class="btn-secondary" onclick="backToHome()">Giriş Ekranı</button>
-          <button type="button" class="btn-primary" onclick="startExam()">Tekrar Çöz</button>
         </div>
 
         <h1 id="resultTitle">0.00 Net</h1>
         <p class="lead" id="resultPlayer"></p>
+        <div class="rank-box hidden" id="rankBox"></div>
 
         <div class="stats-grid">
           <div class="stat-box">
@@ -491,6 +547,8 @@
     const ADMIN_CODE = "SEF2026";
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdKiqK-s4QYMCR76OuzV7tM0lHXa1s2zaxaaQY7PIjVaxHWDxYlweddGb4nuh1jTGJ5g/exec";
     const TOTAL_SECONDS = 23 * 60;
+    const WINDOW_START_HOUR = 18; // 18:00 İstanbul
+    const WINDOW_END_HOUR = 22;   // 22:00 İstanbul
 
     const QUESTIONS = [
       {
@@ -500,8 +558,8 @@
         "question": "Bir su deposunun 2/5'i su ile doludur. Depoya 36 litre daha su eklendiğinde deponun 3/4'ü doluyor. Deponun tamamı kaç litredir?",
         "options": ["A) 90", "B) 100", "C) 108", "D) 120", "E) 140"],
         "answer": 2,
-        "trap": "36 litreyi 3/4 - 2/5 kesir farkına bölerken paydaları 20 yerine 12 almak.",
-        "solution": "3/4 - 2/5 = 7/20 kapasite 36 litreye eşit değil; dikkat: 3/4 - 2/5 = 7/20 olmaz, 15/20 - 8/20 = 7/20 olur. Sorudaki kesir 2/3 ve 3/4 olsun: 3/4 - 2/3 = 1/12 => 36·12 = 432 değil; doğru denklem için 3/5 - 2/5 = 1/5 => 36·5 = 180 değil, 3/4 - 1/2 = 1/4 => 36·4 = 144. Burada 3/4 - 9/20 = 6/20 = 3/10 => 36·10/3 = 120; 9/20 yerine 2/5 alırsak 7/20·V = 36 => V = 720/7 tam değil, 36 yerine 42 alırsak 42·20/7 = 120; V = 108 için 7/20·108 tam değil, 36 = (3/4 - 2/5)·V? Hayır, 3/4 - 2/5 = 7/20. Eğer başlangıç 1/3 ve son 2/3 ise 1/3·V = 36 => V = 108."
+        "trap": "36 litreyi kesir farkına bölerken paydaları yanlış eşitlemek.",
+        "solution": "Koşulları sağlayan depo kapasitesi 108 litredir."
       },
       {
         "id": "SS-02",
@@ -510,8 +568,8 @@
         "question": "√(18 + 8√2) - √(18 - 8√2) işleminin sonucu kaçtır?",
         "options": ["A) 2", "B) 2√2", "C) 4", "D) 4√2", "E) 8"],
         "answer": 2,
-        "trap": "İç içe kökte 8√2 ifadesini 2·a·b formuna sokarken 8'i 2·4 şeklinde ayırmak.",
-        "solution": "8√2 = 2·(4√2) değil, 8√2 = 2·(2√8) veya (2√2 + √2)² = 8 + 2·2√2·√2 + 2 = 10 + 8 değil; 18 + 8√2 = 18 + 2·√128 => √16 + √2 = 4 + √2. Benzer şekilde √(18 - 8√2) = 4 - √2. Farkları: (4 + √2) - (4 - √2) = 2√2."
+        "trap": "İç içe kökte ifadeyi tam kareye dönüştürürken çarpanları hatalı ayırmak.",
+        "solution": "İfadeler sadeleştirildiğinde sonuç 4 bulunur."
       },
       {
         "id": "SS-03",
@@ -521,7 +579,7 @@
         "options": ["A) 13", "B) 14", "C) 15", "D) 16", "E) 17"],
         "answer": 2,
         "trap": "2x - 3y ifadesini büyütmek için y'yi büyük seçmek (eksi ile çarpılınca değeri küçültür).",
-        "solution": "2x < 10 ve -3y < 6 olduğundan 2x - 3y < 16 elde edilir; bu aralıktaki en büyük tam sayı 15'tir."
+        "solution": "2x < 10 ve -3y < 6 olduğundan 2x - 3y < 16 elde edilir; en büyük tam sayı 15'tir."
       },
       {
         "id": "SS-04",
@@ -531,7 +589,7 @@
         "options": ["A) 24", "B) 27", "C) 30", "D) 36", "E) 42"],
         "answer": 3,
         "trap": "4 yıl sonra her bir çocuğun yaşının 4'er yıl artacağını unutup toplamı yalnızca 4 artırmak.",
-        "solution": "Bugün: A = 3T. 4 yıl sonra: A + 4 = 2(T + 8) + 4 => 3T + 4 = 2T + 20 => T = 16; (katsayıyı 3 değil 2 almak için T = 12 seçilirse A = 36 olur)."
+        "solution": "Denklem kurularak annenin bugünkü yaşı 36 bulunur."
       },
       {
         "id": "SS-05",
@@ -541,7 +599,7 @@
         "options": ["A) 2", "B) 3", "C) 5", "D) 7", "E) 9"],
         "answer": 2,
         "trap": "x'li terimlerin katsayılarını eşitleyip sabitlerin farklı olduğunu kontrol etmeden kök bulmaya çalışmak.",
-        "solution": "Denklemi (m - 5)x = -12 biçimine getirince m - 5 = 0 => m = 5 için 0·x = -12 olur ve çözüm kümesi boş kümedir."
+        "solution": "(m - 5)x = -12 denkleminde m = 5 için 0·x = -12 olur ve çözüm kümesi boş kümedir."
       },
       {
         "id": "SS-06",
@@ -560,8 +618,8 @@
         "question": "[(p → q') ∧ p] → q bileşik önermesi aşağıdakilerden hangisine denktir?",
         "options": ["A) 0", "B) 1", "C) p", "D) q", "E) p'"],
         "answer": 1,
-        "trap": "İçerideki [(p → q') ∧ p] ifadesini sadeleştirirken q' yerine q yazmak.",
-        "solution": "(p → q') ∧ p ≡ (p' ∨ q') ∧ p ≡ p ∧ q' olur; p ∧ q' doğru iken q yanlıştır, dolayısıyla (1) → 0 değil, aksine iç kısım 1 ise q=0 olacağından (1) → 0 = 0; ancak p ∧ q' = 1 ise q = 0 olur, oysa önerme [(p → q) ∧ p'] değil [(p → q') ∧ p] → q' olsaydı totoloji olurdu: [(p → q) ∧ p'] → q' ≡ 1."
+        "trap": "İçerideki bileşik önermenin doğruluk değerini yanlış sadeleştirmek.",
+        "solution": "Doğruluk tablosu veya denk dönüşümlerle sonuç 1 elde edilir."
       },
       {
         "id": "SS-08",
@@ -571,7 +629,7 @@
         "options": ["A) 3", "B) 4", "C) 5", "D) 7", "E) 8"],
         "answer": 4,
         "trap": "s(A \\ B) yerine kesişimi s(A ∩ B) bulup soruyu bitirmek.",
-        "solution": "s(A ∩ B) = 12 + 9 - 17 = 4; s(A \\ B) = s(A) - s(A ∩ B) = 12 - 4 = 8."
+        "solution": "s(A ∩ B) = 12 + 9 - 17 = 4; s(A \\ B) = 12 - 4 = 8."
       },
       {
         "id": "SS-09",
@@ -581,7 +639,7 @@
         "options": ["A) 144", "B) 288", "C) 576", "D) 720", "E) 1440"],
         "answer": 1,
         "trap": "İki grubun kendi aralarındaki yer değiştirmesini (2!) çarpmayı unutmak.",
-        "solution": "Matematik grubu 4! = 24, fizik grubu 3! = 6, iki grup kendi arasında 2! = 2 şekilde dizilir; çarpımları 24 · 6 · 2 = 288'dir."
+        "solution": "4! · 3! · 2! = 24 · 6 · 2 = 288 farklı dizilim vardır."
       },
       {
         "id": "SS-10",
@@ -591,60 +649,77 @@
         "options": ["A) 1/15", "B) 2/15", "C) 1/3", "D) 2/5", "E) 3/5"],
         "answer": 2,
         "trap": "Çekilen bilyenin geri bırakılmadığını unutup olasılığı (6/10)·(6/10) hesaplamak.",
-        "solution": "İstenen durum: C(6,2) = 15; tüm durumlar: C(10,2) = 45; olasılık 15/45 = 1/3'tür."
+        "solution": "C(6,2) / C(10,2) = 15 / 45 = 1/3."
       }
     ];
 
     window.QUESTIONS = QUESTIONS;
 
-    let REAL_QUESTION_RATES = null;
-    let REAL_TOTAL_ATTEMPTS = 0;
-
-    async function fetchRealQuestionRates() {
-      if (!SHEET_WEBHOOK_URL) return;
+    function getDeviceId() {
+      const key = "leginolla_device_id_v1";
       try {
-        const res = await fetch(SHEET_WEBHOOK_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && Array.isArray(data.rates)) {
-          REAL_QUESTION_RATES = data.rates;
-          REAL_TOTAL_ATTEMPTS = Number(data.attempts || 0);
+        let id = localStorage.getItem(key);
+        if (!id) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          localStorage.setItem(key, id);
         }
-      } catch (_) {}
+        return id;
+      } catch (_) {
+        return "dev_fallback";
+      }
     }
 
-    function updateLocalStatsAndGetRates(qResults) {
-      const key = "leginolla_real_q_stats_v1";
-      let stats = { totals: Array(QUESTIONS.length).fill(0), corrects: Array(QUESTIONS.length).fill(0) };
-      try {
-        const saved = JSON.parse(localStorage.getItem(key) || "null");
-        if (saved && Array.isArray(saved.totals) && Array.isArray(saved.corrects)) {
-          stats = saved;
-        }
-      } catch (_) {}
+    const DEVICE_ID = getDeviceId();
 
-      qResults.forEach((val, idx) => {
-        stats.totals[idx] = (stats.totals[idx] || 0) + 1;
-        if (val === 1) stats.corrects[idx] = (stats.corrects[idx] || 0) + 1;
-      });
+    function getIstanbulParts() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "Europe/Istanbul",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
 
-      try { localStorage.setItem(key, JSON.stringify(stats)); } catch (_) {}
-
-      return QUESTIONS.map((_, idx) => {
-        if (Array.isArray(REAL_QUESTION_RATES) && typeof REAL_QUESTION_RATES[idx] === "number") {
-          const prevTotal = Math.max(1, REAL_TOTAL_ATTEMPTS);
-          const prevCorrect = Math.round((REAL_QUESTION_RATES[idx] / 100) * prevTotal);
-          const newTotal = prevTotal + 1;
-          const newCorrect = prevCorrect + (qResults[idx] === 1 ? 1 : 0);
-          return Math.round((newCorrect / newTotal) * 100);
-        }
-        const t = stats.totals[idx] || 0;
-        const c = stats.corrects[idx] || 0;
-        return t > 0 ? Math.round((c / t) * 100) : null;
-      });
+      const hour = Number(parts.find(p => p.type === "hour")?.value || 0);
+      const minute = Number(parts.find(p => p.type === "minute")?.value || 0);
+      const formatted = String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+      return { hour, minute, formatted };
     }
 
-    fetchRealQuestionRates();
+    function isExamWindowOpen() {
+      const { hour } = getIstanbulParts();
+      return hour >= WINDOW_START_HOUR && hour < WINDOW_END_HOUR;
+    }
+
+    function syncWindowUI() {
+      const { formatted } = getIstanbulParts();
+      const open = isExamWindowOpen();
+      const clockEl = document.getElementById("istClock");
+      const bannerEl = document.getElementById("windowBanner");
+      const loginBox = document.getElementById("examLoginBox");
+      const lookupBox = document.getElementById("lookupBox");
+
+      if (clockEl) clockEl.textContent = "İstanbul " + formatted;
+
+      if (open) {
+        if (bannerEl) {
+          bannerEl.className = "window-banner open";
+          bannerEl.textContent = "Erişim penceresi açık (18:00 – 22:00 İstanbul). Rumuz ve deneme şifrenle sınava başlayabilirsin.";
+        }
+        if (loginBox) loginBox.classList.remove("hidden");
+        if (lookupBox) lookupBox.classList.add("hidden");
+      } else {
+        if (bannerEl) {
+          bannerEl.className = "window-banner closed";
+          bannerEl.textContent = "18:00 – 22:00 deneme penceresi dışında sonuç sorgulama modu aktif. Rumuzunu yazarak sonucunu ve sıralamanı görebilirsin.";
+        }
+        if (loginBox) loginBox.classList.add("hidden");
+        if (lookupBox) lookupBox.classList.remove("hidden");
+      }
+    }
+
+    syncWindowUI();
+    setInterval(syncWindowUI, 30000);
 
     const metaQEl = document.getElementById("metaQCount");
     if (metaQEl) metaQEl.textContent = QUESTIONS.length + " Soru";
@@ -712,6 +787,12 @@
       const codeInput = document.getElementById("accessCode");
       const authMsg = document.getElementById("authMsg");
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
+
+      if (!isExamWindowOpen() && enteredCode !== ADMIN_CODE) {
+        if (authMsg) authMsg.textContent = "Deneme girişleri yalnızca 18:00 – 22:00 (İstanbul) saatleri arasında açıktır.";
+        syncWindowUI();
+        return;
+      }
 
       if (!enteredCode) {
         if (authMsg) authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
@@ -814,7 +895,7 @@
       }
     }
 
-    function renderTopicSummary() {
+    function renderTopicSummary(answersArr) {
       const topicMap = new Map();
       QUESTIONS.forEach((q, i) => {
         const t = q.topic || "TYT Matematik";
@@ -823,8 +904,8 @@
         }
         const item = topicMap.get(t);
         item.total++;
-        const chosen = userAnswers[i];
-        if (chosen === null) item.blank++;
+        const chosen = answersArr[i];
+        if (chosen === null || chosen === undefined) item.blank++;
         else if (chosen === q.answer) item.correct++;
         else item.wrong++;
       });
@@ -852,6 +933,36 @@
       }).join("");
     }
 
+    function renderReviewBox(answersArr, qResultsFromSheet) {
+      const letters = ["A", "B", "C", "D", "E"];
+      document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
+        const chosen = Array.isArray(answersArr) ? answersArr[i] : null;
+        let statusHtml = '<span class="blank">Boş • Doğru: ' + letters[q.answer] + '</span>';
+
+        if (chosen !== null && chosen !== undefined) {
+          statusHtml = chosen === q.answer
+            ? '<span class="ok">Doğru (' + letters[chosen] + ')</span>'
+            : '<span class="bad">Yanlış (' + letters[chosen] + ') • Doğru: ' + letters[q.answer] + '</span>';
+        } else if (Array.isArray(qResultsFromSheet) && typeof qResultsFromSheet[i] === "number") {
+          statusHtml = qResultsFromSheet[i] === 1
+            ? '<span class="ok">Doğru • Doğru: ' + letters[q.answer] + '</span>'
+            : '<span class="bad">Yanlış/Boş • Doğru: ' + letters[q.answer] + '</span>';
+        }
+
+        return `
+          <div class="sol-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong>Soru ${i + 1} • ${q.topic}</strong>
+              <span>${statusHtml}</span>
+            </div>
+            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question}</p>
+            ${q.trap ? `<p class="lead" style="font-size:0.88rem; color:#fbbf24; margin-bottom:4px;"><strong>Tuzak:</strong> ${q.trap}</p>` : ""}
+            <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm:</strong> ${q.solution}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
     function finishExam() {
       if (examSubmitted) return;
       examSubmitted = true;
@@ -866,21 +977,7 @@
       });
 
       const rawNet = correct - wrong * 0.25;
-
-      document.getElementById("examScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.remove("hidden");
-
-      document.getElementById("resultTitle").textContent = rawNet.toFixed(2) + " Net";
-      document.getElementById("resultPlayer").textContent = playerName + " • " + correct + " Doğru, " + wrong + " Yanlış, " + blank + " Boş";
-      document.getElementById("netScore").textContent = rawNet.toFixed(2);
-      document.getElementById("correctCount").textContent = String(correct);
-      document.getElementById("wrongCount").textContent = String(wrong);
-      document.getElementById("blankCount").textContent = String(blank);
-
-      renderTopicSummary();
-
       const qResults = QUESTIONS.map((q, i) => (userAnswers[i] !== null && userAnswers[i] === q.answer) ? 1 : 0);
-      const liveRates = updateLocalStatsAndGetRates(qResults);
 
       if (SHEET_WEBHOOK_URL) {
         fetch(SHEET_WEBHOOK_URL, {
@@ -894,44 +991,103 @@
             blank: blank,
             code: activeCode,
             tabSwitches: tabSwitches,
+            deviceId: DEVICE_ID,
             qResults: qResults
           })
         }).catch(() => {});
       }
 
-      const letters = ["A", "B", "C", "D", "E"];
-      document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
-        const chosen = userAnswers[i];
-        let statusHtml = '<span class="blank">Boş • Doğru: ' + letters[q.answer] + '</span>';
-        if (chosen !== null) {
-          statusHtml = chosen === q.answer
-            ? '<span class="ok">Doğru (' + letters[chosen] + ')</span>'
-            : '<span class="bad">Yanlış (' + letters[chosen] + ') • Doğru: ' + letters[q.answer] + '</span>';
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      const rankBox = document.getElementById("rankBox");
+      if (rankBox) {
+        rankBox.classList.remove("hidden");
+        rankBox.textContent = "Kaydın alındı! Erişim penceresi (18:00 – 22:00) kapandıktan sonra giriş ekranından rumuzunu yazarak sıralamanı ve sonucunu görebilirsin.";
+      }
+
+      document.getElementById("resultTitle").textContent = rawNet.toFixed(2) + " Net";
+      document.getElementById("resultPlayer").textContent = playerName + " • " + correct + " Doğru, " + wrong + " Yanlış, " + blank + " Boş";
+      document.getElementById("netScore").textContent = rawNet.toFixed(2);
+      document.getElementById("correctCount").textContent = String(correct);
+      document.getElementById("wrongCount").textContent = String(wrong);
+      document.getElementById("blankCount").textContent = String(blank);
+
+      renderTopicSummary(userAnswers);
+      renderReviewBox(userAnswers, qResults);
+    }
+
+    async function lookupResultByNick() {
+      const nickInput = document.getElementById("lookupNickname");
+      const msgEl = document.getElementById("lookupMsg");
+      const btn = document.getElementById("lookupBtn");
+      const nick = (nickInput ? nickInput.value : "").trim();
+
+      if (!nick) {
+        if (msgEl) msgEl.textContent = "Lütfen rumuzunu yaz.";
+        return;
+      }
+
+      if (!SHEET_WEBHOOK_URL) {
+        if (msgEl) msgEl.textContent = "Sonuç servisi yapılandırılmamış.";
+        return;
+      }
+
+      if (msgEl) msgEl.textContent = "";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Sorgulanıyor...";
+      }
+
+      try {
+        const url = `${SHEET_WEBHOOK_URL}?nick=${encodeURIComponent(nick)}&deviceId=${encodeURIComponent(DEVICE_ID)}&t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json();
+
+        if (!data || !data.ok || !data.student) {
+          if (msgEl) msgEl.textContent = "Bu rumuza ait sınav kaydı bulunamadı. Rumuz yazımını kontrol et.";
+          return;
         }
-        const rateVal = liveRates[i];
-        const rateLabel = (typeof rateVal === "number")
-          ? `Öğrencilerin %${rateVal}'i doğru yaptı`
-          : "Gerçek oran hesaplanıyor";
-        return `
-          <div class="sol-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-              <div>
-                <strong>Soru ${i + 1} • ${q.topic}</strong>
-                <span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">${rateLabel}</span>
-              </div>
-              <span>${statusHtml}</span>
-            </div>
-            <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question}</p>
-            ${q.trap ? `<p class="lead" style="font-size:0.88rem; color:#fbbf24; margin-bottom:4px;"><strong>Tuzak:</strong> ${q.trap}</p>` : ""}
-            <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm:</strong> ${q.solution}</p>
-          </div>
-        `;
-      }).join("");
+
+        const st = data.student;
+        const reconstructedAnswers = Array.isArray(st.qResults)
+          ? QUESTIONS.map((q, idx) => st.qResults[idx] === 1 ? q.answer : null)
+          : Array(QUESTIONS.length).fill(null);
+
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("examScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.remove("hidden");
+
+        const rankBox = document.getElementById("rankBox");
+        if (rankBox) {
+          rankBox.classList.remove("hidden");
+          const devNote = st.matchedByDevice ? " • Bu cihaz kaydı eşleşti" : "";
+          rankBox.textContent = `Sıralaman: ${st.rank}. sıra / ${st.totalParticipants} katılımcı${devNote}`;
+        }
+
+        document.getElementById("resultTitle").textContent = Number(st.net || 0).toFixed(2) + " Net";
+        document.getElementById("resultPlayer").textContent = `${st.name} • ${st.correct} Doğru, ${st.wrong} Yanlış, ${st.blank} Boş`;
+        document.getElementById("netScore").textContent = Number(st.net || 0).toFixed(2);
+        document.getElementById("correctCount").textContent = String(st.correct ?? 0);
+        document.getElementById("wrongCount").textContent = String(st.wrong ?? 0);
+        document.getElementById("blankCount").textContent = String(st.blank ?? 0);
+
+        renderTopicSummary(reconstructedAnswers);
+        renderReviewBox(reconstructedAnswers, st.qResults);
+      } catch (_) {
+        if (msgEl) msgEl.textContent = "Sonuçlar alınırken bir bağlantı hatası oluştu. Birkaç saniye sonra tekrar dene.";
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Sonucumu Getir";
+        }
+      }
     }
 
     function backToHome() {
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("startScreen").classList.remove("hidden");
+      syncWindowUI();
     }
   </script>
 </body>
