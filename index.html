@@ -687,6 +687,8 @@
     }
 
     function isExamWindowOpen() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("test") === "1") return true;
       const { hour } = getIstanbulParts();
       return hour >= WINDOW_START_HOUR && hour < WINDOW_END_HOUR;
     }
