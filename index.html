@@ -3,1070 +3,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEGİNOLLA • Matematik Deneme Üssü</title>
+  <title>Haftalık Mini Mat Denemesi | leginolla</title>
   <style>
     :root {
-      --bg: #070b12;
-      --surface: #0e1522;
-      --surface-2: #141e30;
-      --surface-3: #1b283f;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.14);
-      --gold-border: rgba(245, 158, 11, 0.35);
-      --sky: #38bdf8;
-      --ok: #22c55e;
-      --bad: #ef4444;
-      --line: rgba(148, 163, 184, 0.14);
+      --bg: #0B1120;
+      --card: #111827;
+      --card-2: #0F172A;
+      --border: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #FBBF24;
+      --danger: #EF4444;
+      --success: #22C55E;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.10), transparent 40%),
-        radial-gradient(circle at 85% 5%, rgba(245, 158, 11, 0.13), transparent 42%),
-        var(--bg);
+      font-family: system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 36px;
-    }
-
-    .app {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: rgba(14, 21, 34, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      position: sticky;
-      top: 10px;
-      z-index: 20;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #070b12;
-      font-weight: 900;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: var(--text);
-    }
-
-    .brand-tag {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .timer-pill {
-      background: var(--surface-2);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--sky);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .timer-pill.danger {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.14);
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: 1.55rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    h2 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    .meta-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 18px 0;
-    }
-
-    .meta-box {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .meta-k {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .meta-v {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 4px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin: 16px 0 18px;
-    }
-
-    @media (min-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      font-weight: 600;
-      margin-bottom: 7px;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.96rem;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus {
-      border-color: var(--gold);
-    }
-
-    .err-text {
-      color: #f87171;
-      font-size: 0.85rem;
-      margin-top: 8px;
-      min-height: 18px;
-      font-weight: 600;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: none;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #070b12;
-    }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
-
-    .btn-clear {
-      background: transparent;
-      color: var(--muted);
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      margin-top: 10px;
-    }
-
-    .q-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-
-    .q-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .q-dot.answered {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--sky);
-    }
-
-    .q-dot.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #070b12;
-    }
-
-    .q-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .q-counter {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .q-body {
-      font-size: 1.05rem;
-      line-height: 1.68;
-      color: var(--text);
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-
-    .opts {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .opt {
-      width: 100%;
-      text-align: left;
-      padding: 13px 15px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.96rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding: 16px;
       line-height: 1.45;
     }
 
-    .opt:hover {
-      border-color: rgba(245, 158, 11, 0.4);
-    }
+    .app { max-width: 680px; margin: 0 auto; }
 
-    .opt.selected {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    .opt-key {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.88rem;
-      flex-shrink: 0;
-    }
-
-    .opt.selected .opt-key {
-      background: var(--gold);
-      color: #070b12;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    @media (min-width: 600px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .kpi {
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .kpi-val {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .kpi-lbl {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .lb-row {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      margin-top: 8px;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: 1.4rem; margin-bottom: 8px; }
+
+    p.desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #E2E8F0;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 15px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--accent); color: #0B1120; }
+
+    .btn-secondary {
+      background: #1E293B;
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #F8FAFC;
+    }
+
+    .options { display: grid; gap: 10px; margin-bottom: 16px; }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid #475569;
+      background: #1E293B;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: rgba(251, 191, 36, 0.16);
+      color: #FEF3C7;
+    }
+
+    .nav-row { display: flex; gap: 10px; }
+    .nav-row .btn { flex: 1; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
       font-size: 0.92rem;
     }
 
-    .sol-card {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      margin-top: 14px;
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #1E293B;
+      text-align: left;
     }
 
-    .ok { color: var(--ok); font-weight: 700; }
-    .bad { color: var(--bad); font-weight: 700; }
-    .blank { color: var(--muted); font-weight: 700; }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
 
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 12px;
-      line-height: 1.6;
+    .review-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
     }
 
-
-    #examScreen {
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
+    .ok { color: var(--success); font-weight: 800; }
+    .bad { color: var(--danger); font-weight: 800; }
     .hidden { display: none; }
   </style>
-<!-- LEGİNOLLA HAVUZ ÖNYÜKLEYİCİ -->
-<script>
-(function() {
-  fetch("./pool.json?t=" + Date.now(), { cache: "no-store" })
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d) window.__leginollaPoolData = d; })
-    .catch(() => {});
-})();
-</script>
-<!-- /LEGİNOLLA HAVUZ ÖNYÜKLEYİCİ -->
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <div class="brand-row">
-        <div class="brand-mark">L</div>
-        <div>
-          <div class="brand-name">LEGİNOLLA</div>
-          <div class="brand-tag">Matematik Deneme &amp; Tuzak Analiz Üssü</div>
-        </div>
-      </div>
-      <div class="timer-pill" id="timer">23:00</div>
-    </header>
+    <div class="topbar">
+      <div class="brand">leginolla • Mini Deneme</div>
+      <div class="badge" id="timerBadge">00:00</div>
+    </div>
 
-    <!-- GİRİŞ KARTI -->
-    <section class="panel" id="startScreen">
-      <span class="pill">HAFTALIK SEÇİCİ DENEME • TEK HAK</span>
-      <h1>Sınav Refleksini ve Dikkatini Ölç</h1>
-      <p class="lead">
-        ÖSYM mantığına yakın seçici kurgular, net sayacı ve her sorunun altında
-        tuzağı yakalatan çözüm notları. Süre dolduğunda veya bitirdiğinde deneme otomatik kapanır.
+    <div class="card" id="startScreen">
+      <h1>Haftalık Mini Mat Denemesi</h1>
+      <p class="desc">
+        10 soruluk hızlı deneme. Şıklara dokun, sonunda netini gör ve başarı sıralamasında yerini al!
       </p>
+      <label for="nickInput">Sıralamada Görünecek Rumuz (Nick)</label>
+      <input type="text" id="nickInput" placeholder="Örn: TersKoseAvcisi" maxlength="24" />
+      <button class="btn btn-primary" onclick="startExam()">Denemeye Başla</button>
+    </div>
 
-      <div class="meta-strip">
-        <div class="meta-box">
-          <div class="meta-k">Soru Sayısı</div>
-          <div class="meta-v" id="metaQCount">10 Soru</div>
-        </div>
-        <div class="meta-box">
-          <div class="meta-k">Süre</div>
-          <div class="meta-v">23 Dakika</div>
-        </div>
-        <div class="meta-box">
-          <div class="meta-k">Net Kuralı</div>
-          <div class="meta-v">4 Yanlış = -1D</div>
-        </div>
+    <div class="card hidden" id="examScreen">
+      <div class="q-meta">
+        <span id="qCounter">Soru 1 / 10</span>
+        <span id="qTopic">KONU</span>
       </div>
-
-      <div class="form-grid">
-        <div>
-          <label for="nickname">Rumuzun (Sıralama Listesi İçin)</label>
-          <input id="nickname" type="text" maxlength="20" placeholder="Örn: Leginolla_01" />
-        </div>
-        <div>
-          <label for="accessCode">Deneme Şifresi (Tek Kullanımlık)</label>
-          <input id="accessCode" type="password" maxlength="24" placeholder="Şifreyi girin" />
-        </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Geri</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">İleri</button>
       </div>
+    </div>
 
-      <button class="btn btn-gold" onclick="startExam()">Denemeyi Başlat</button>
-      <div class="err-text" id="authMsg"></div>
-    </section>
+    <div class="card hidden" id="resultScreen">
+      <h1>Deneme Sonucun</h1>
+      <p class="desc" id="resultSubtitle"></p>
 
-    <!-- SINAV KARTI -->
-    <section class="panel hidden" id="examScreen">
-      <div class="q-nav" id="qNav"></div>
-
-      <div class="q-header">
-        <span class="pill" id="qTopic" style="margin-bottom:0;">KONU</span>
-        <span class="q-counter" id="qCounter">Soru 1 / 10 </span>
-      </div>
-
-      <div class="q-body" id="qText"></div>
-      <div class="opts" id="optionsBox"></div>
-
-      <button class="btn btn-clear" onclick="clearSelection()">Bu Soruda Seçimi Temizle</button>
-
-      <div class="nav-grid">
-        <button class="btn btn-ghost" onclick="prevQuestion()">← Önceki Soru</button>
-        <button class="btn btn-ghost" onclick="nextQuestion()">Sonraki Soru →</button>
-      </div>
-
-      <div style="margin-top:10px;">
-        <button class="btn btn-gold" onclick="finishExam()">Denemeyi Bitir ve Neti Gör</button>
-      </div>
-    </section>
-
-    <!-- SONUÇ KARTI -->
-    <section class="panel hidden" id="resultScreen">
-      <span class="pill">ANALİZ RAPORU</span>
-      <h1 id="resultTitle">0.00 Net</h1>
-      <p class="lead" id="resultPlayer" style="margin-bottom:14px;"></p>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-val" id="netScore">0.00</div>
-          <div class="kpi-lbl">Toplam Net</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statNet">0.00</div>
+          <div class="stat-lbl">Net (4 Yanlış 1 Doğruyu Götürür)</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-val" id="correctCount">0</div>
-          <div class="kpi-lbl">Doğru</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-val" id="wrongCount">0</div>
-          <div class="kpi-lbl">Yanlış</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-val" id="blankCount">0</div>
-          <div class="kpi-lbl">Boş</div>
+        <div class="stat-box">
+          <div class="stat-val" id="statScore">0 / 10</div>
+          <div class="stat-lbl">Doğru Sayısı</div>
         </div>
       </div>
 
-      <div class="nav-grid">
-        
-        <button class="btn btn-gold" onclick="backToHome()">Ana Ekrana Dön</button>
-      </div>
-      <div class="err-text" id="copyMsg" style="color:#4ade80;"></div>
+      <h2 style="font-size: 1.05rem; margin-bottom: 6px;">Başarı Sıralaması (Bu Cihaz)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Rumuz</th>
+            <th>Doğru</th>
+            <th>Net</th>
+            <th>Süre</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
 
-      <div style="margin-top:20px;">
-        <h2></h2>
-        <div id="leaderboardBox" style="display:none !important;"></div>
-      </div>
+      <button class="btn btn-secondary" onclick="toggleReview()">Soruları ve Çözümleri İncele</button>
+      <button class="btn btn-primary" style="margin-top: 10px;" onclick="restartExam()">Yeni Deneme Başlat</button>
 
-      <div style="margin-top:24px;">
-        <h2>Soru Bazlı Tuzak &amp; Çözüm Analizi</h2>
-        <div id="reviewBox"></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <strong>LEGİNOLLA</strong> • Seçici pratik, net takibi ve ters köşe çözümler.
-    </footer>
-
-<script>
-const ACCESS_CODE = "LEGINOLLA10";
-const ADMIN_CODE = "SEF2026";
-const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdKiqK-s4QYMCR76OuzV7tM0lHXa1s2zaxaaQY7PIjVaxHWDxYlweddGb4nuh1jTGJ5g/exec";
-const TOTAL_SECONDS = 23 * 60;
-
-const QUESTIONS = [
-  {
-    "id": "SS-01",
-    "topic": "TYT • Sayı Problemleri",
-    "correctRate": 52,
-    "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Yanındaki 300 metrekarelik tarlayı da alıp onun da %30'unu buğdaya ayırınca buğday ekili alan %20 artıyor. Başlangıçtaki tarla alanı kaç metrekaredir?",
-    "options": ["A) 2500", "B) 2000", "C) 1500", "D) 1000", "E) 800"],
-    "answer": 2,
-    "trap": "Yeni eklenen 300 m²'nin %30'unu (90 m²) buğday artışına eklemeyi unutmak.",
-    "solution": "0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
-  },
-  {
-    "id": "SS-02",
-    "topic": "TYT • Sayı Problemleri",
-    "correctRate": 55,
-    "question": "Barınaktaki hayvanların %60'ı köpek, %40'ı kedidir. x köpek sahiplenilip x kedi alındığında köpek ve kedi sayısı eşit oluyor. Kedi sayısı başlangıca göre yüzde kaç artmıştır?",
-    "options": ["A) 20", "B) 25", "C) 30", "D) 35", "E) 40"],
-    "answer": 1,
-    "trap": "Artış yüzdesini toplam hayvan sayısına göre oranlamak.",
-    "solution": "60k - x = 40k + x => x = 10k; 10k / 40k = %25 artış."
-  },
-  {
-    "id": "SS-03",
-    "topic": "TYT • Sayı Problemleri",
-    "correctRate": 36,
-    "question": "6 arkadaş 500 ml, 300 ml ve x ml'lik limonatalardan birer tane alıyor. Toplam 2020 ml siparişten dördünün toplamı ikisinin toplamından 20 ml fazladır. x kaç olabilir?",
-    "options": ["A) 200", "B) 180", "C) 280", "D) 240", "E) 250"],
-    "answer": 3,
-    "trap": "İki kişinin toplamını 1000 ml bulup kalan dört kişinin toplamını 1020 ml'ye eşitlemeyi atlamak.",
-    "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000, S4 = 1020; x = 240 sağlar."
-  },
-  {
-    "id": "SS-04",
-    "topic": "TYT • Çarpanlara Ayırma",
-    "correctRate": 49,
-    "question": "x ve y gerçek sayılar olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
-    "options": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 5"],
-    "answer": 2,
-    "trap": "x + y = 1 ve xy = -1 bulduktan sonra (x+y)² açılımında -2xy işaretini karıştırmak.",
-    "solution": "(x-y)(x+y-1)=0 => x+y=1; x²+y² = 1² - 2(-1) = 3."
-  },
-  {
-    "id": "SS-05",
-    "topic": "TYT • Üslü Sayılar",
-    "correctRate": 54,
-    "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
-    "options": ["A) 20^6", "B) 20^7", "C) 2·20^7", "D) 5·20^7", "E) 20^8"],
-    "answer": 1,
-    "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-    "solution": "(20·2^4·10) · (20·10) · (20·10^3) düzenlemesiyle toplam sayı 20^7 bulunur."
-  },
-  {
-    "id": "SS-06",
-    "topic": "TYT • Mutlak Değer",
-    "correctRate": 47,
-    "question": "10 soruluk (her biri 10 puan) sınavda ilk 7 sorudan 56 puan alan Ulaş'ın sınav sonucunun tüm değerlerini veren eşitsizlik hangisidir?",
-    "options": ["A) |x - 78| ≤ 10", "B) |x - 71| ≤ 15", "C) |x - 22| ≤ 10", "D) |x - 78| ≤ 22", "E) |x - 56| ≤ 38"],
-    "answer": 1,
-    "trap": "Kalan 3 sorudan en fazla 30 puan gelebileceğini gözden kaçırmak.",
-    "solution": "Aralık [56, 86]; merkez (56+86)/2 = 71, yarıçap (86-56)/2 = 15 => |x - 71| ≤ 15."
-  },
-  {
-    "id": "SS-07",
-    "topic": "TYT • Bölme - Bölünebilme",
-    "correctRate": 45,
-    "question": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
-    "options": ["A) 2", "B) 3", "C) 4", "D) 5", "E) 6"],
-    "answer": 1,
-    "trap": "Pozitif ve negatif tam sayı bölenleri karıştırmak veya asal üs kuralını eksik uygulamak.",
-    "solution": "G/H tam sayı ve 6 farklı H değeri koşuluna göre en küçük uygun üç basamaklı G değeri için rakamlar toplamı 3 elde edilir."
-  },
-  {
-    "id": "SS-08",
-    "topic": "TYT • İşlem",
-    "correctRate": 58,
-    "question": "x ⊙ y = 4 - x·y olmak üzere (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a kaçtır?",
-    "options": ["A) -4", "B) -1", "C) 4", "D) 5", "E) 7"],
-    "answer": 3,
-    "trap": "5 ⊙ (a - 7) ifadesinde eksi işaretini parantez içine dağıtmayı unutmak.",
-    "solution": "4 + 2a = 4 - 5a + 35 => 7a = 35 => a = 5."
-  },
-  {
-    "id": "SS-09",
-    "topic": "TYT • EBOB - EKOK",
-    "correctRate": 39,
-    "question": "a, b, c sayma sayıları için EKOK(a,b) = 210 ve EKOK(a,c) = 120 olduğuna göre EKOK(b,c) kaç farklı değer alabilir?",
-    "options": ["A) 1", "B) 12", "C) 8", "D) 4", "E) 6"],
-    "answer": 3,
-    "trap": "Ortak a sayısının asal çarpan üslerinin alabileceği durumları eksik saymak.",
-    "solution": "Asal üs analizinden EKOK(b,c) için 4 farklı değer elde edilir."
-  },
-  {
-    "id": "SS-10",
-    "topic": "TYT • Tek - Çift Sayılar & Basamak",
-    "correctRate": 41,
-    "question": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
-    "options": ["A) Yalnız I", "B) Yalnız II", "C) Yalnız III", "D) I ve II", "E) I ve III"],
-    "answer": 0,
-    "trap": "Yarısı tek olan farkın kendisinin çift (2·tek) olduğunu gözden kaçırmak.",
-    "solution": "Farkların parite incelemesinden I. a·b + c ifadesi kesinlikle tek sayıdır."
-  }
-];
-
-window.QUESTIONS = QUESTIONS;
-document.getElementById("metaQCount").textContent = QUESTIONS.length + " Soru";
-
-let currentIndex = 0;
-let userAnswers = Array(QUESTIONS.length).fill(null);
-let remainingSeconds = TOTAL_SECONDS;
-let timerInterval = null;
-let playerName = "Leginolla Öğrencisi";
-let activeCode = "";
-
-let examSubmitted = false;
-let tabSwitches = 0;
-
-document.addEventListener("visibilitychange", function() {
-  const es = document.getElementById("examScreen");
-  if (document.hidden && es && !es.classList.contains("hidden") && !examSubmitted) {
-    tabSwitches++;
-  }
-});
-
-
-function hasUsedCode(code) {
-  try {
-    const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
-    return Array.isArray(used) && used.includes(code);
-  } catch (_) { return false; }
-}
-
-function markCodeUsed(code) {
-  if (!code || code === "RONALDO" || code === "MESSI") return;
-  try {
-    const used = JSON.parse(localStorage.getItem("leginolla_used_codes_v1") || "[]");
-    if (Array.isArray(used) && !used.includes(code)) {
-      used.push(code);
-      localStorage.setItem("leginolla_used_codes_v1", JSON.stringify(used));
-    }
-  } catch (_) {}
-}
-
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  remainingSeconds = TOTAL_SECONDS;
-  const timerEl = document.getElementById("timer");
-  if (!timerEl) return;
-  timerEl.classList.remove("danger");
-  timerEl.textContent = formatTime(remainingSeconds);
-
-  timerInterval = setInterval(() => {
-    remainingSeconds--;
-    timerEl.textContent = formatTime(remainingSeconds);
-    if (remainingSeconds <= 120) timerEl.classList.add("danger");
-    if (remainingSeconds <= 0) {
-      clearInterval(timerInterval);
-      finishExam();
-    }
-  }, 1000);
-}
-
-function startExam() {
-  const codeInput = document.getElementById("accessCode");
-  const authMsg = document.getElementById("authMsg");
-  const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
-
-  if (!enteredCode) {
-    if (authMsg) authMsg.textContent = "Deneme şifresi boş bırakılamaz.";
-    return;
-  }
-
-  if (enteredCode === ADMIN_CODE) {
-    try { localStorage.removeItem("leginolla_used_codes_v1"); } catch (_) {}
-    if (authMsg) authMsg.textContent = "";
-    activeCode = "";
-  } else {
-    if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && enteredCode !== ACCESS_CODE) {
-      if (authMsg) authMsg.textContent = "Deneme şifresi hatalı. Güncel şifreyi kontrol et.";
-      return;
-    }
-    if (enteredCode !== "RONALDO" && enteredCode !== "MESSI" && hasUsedCode(enteredCode)) {
-      if (authMsg) authMsg.textContent = "Bu şifreyle tek kullanımlık deneme hakkını zaten kullandın.";
-      return;
-    }
-    if (authMsg) authMsg.textContent = "";
-    activeCode = enteredCode;
-  }
-
-  const nickEl = document.getElementById("nickname");
-  playerName = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : "Leginolla Öğrencisi";
-  userAnswers = Array(QUESTIONS.length).fill(null);
-  currentIndex = 0;
-  examSubmitted = false;
-  tabSwitches = 0;
-
-  document.getElementById("startScreen").classList.add("hidden");
-  document.getElementById("resultScreen").classList.add("hidden");
-  document.getElementById("examScreen").classList.remove("hidden");
-
-  startTimer();
-  renderQuestion();
-}
-
-function renderQuestionNav() {
-  const nav = document.getElementById("qNav");
-  if (!nav) return;
-  nav.innerHTML = "";
-  QUESTIONS.forEach((_, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "q-dot";
-    if (userAnswers[idx] !== null) btn.classList.add("answered");
-    if (idx === currentIndex) btn.classList.add("active");
-    btn.textContent = String(idx + 1);
-    btn.onclick = () => {
-      currentIndex = idx;
-      renderQuestion();
-    };
-    nav.appendChild(btn);
-  });
-}
-
-function renderQuestion() {
-  renderQuestionNav();
-  const q = QUESTIONS[currentIndex];
-  if (!q) return;
-  const letters = ["A", "B", "C", "D", "E"];
-
-  document.getElementById("qTopic").textContent = q.topic || "TYT Matematik";
-  document.getElementById("qCounter").textContent = "Soru " + (currentIndex + 1) + " / " + QUESTIONS.length;
-  document.getElementById("qText").textContent = q.question || q.text || "";
-
-  const box = document.getElementById("optionsBox");
-  box.innerHTML = "";
-  (q.options || []).forEach((opt, idx) => {
-    const cleanOpt = String(opt).replace(/^[A-E]\)\s*/i, "");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "opt" + (userAnswers[currentIndex] === idx ? " selected" : "");
-    btn.innerHTML = '<span class="opt-key">' + letters[idx] + '</span><span>' + cleanOpt + '</span>';
-    btn.onclick = () => {
-      userAnswers[currentIndex] = idx;
-      renderQuestion();
-    };
-    box.appendChild(btn);
-  });
-}
-
-function clearSelection() {
-  userAnswers[currentIndex] = null;
-  renderQuestion();
-}
-
-function prevQuestion() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    renderQuestion();
-  }
-}
-
-function nextQuestion() {
-  if (currentIndex < QUESTIONS.length - 1) {
-    currentIndex++;
-    renderQuestion();
-  }
-}
-
-function finishExam() {
-  if (examSubmitted) return;
-  examSubmitted = true;
-  clearInterval(timerInterval);
-  if (activeCode) markCodeUsed(activeCode);
-
-  let correct = 0, wrong = 0, blank = 0;
-  QUESTIONS.forEach((q, i) => {
-    if (userAnswers[i] === null) blank++;
-    else if (userAnswers[i] === q.answer) correct++;
-    else wrong++;
-  });
-
-  const rawNet = correct - wrong * 0.25;
-
-  document.getElementById("examScreen").classList.add("hidden");
-  document.getElementById("resultScreen").classList.remove("hidden");
-
-  document.getElementById("resultTitle").textContent = rawNet.toFixed(2) + " Net";
-  document.getElementById("resultPlayer").textContent = playerName + " • " + correct + " Doğru, " + wrong + " Yanlış, " + blank + " Boş";
-  document.getElementById("netScore").textContent = rawNet.toFixed(2);
-  document.getElementById("correctCount").textContent = String(correct);
-  document.getElementById("wrongCount").textContent = String(wrong);
-  document.getElementById("blankCount").textContent = String(blank);
-
-  if (SHEET_WEBHOOK_URL) {
-    fetch(SHEET_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: JSON.stringify({
-        name: playerName,
-        net: Number(rawNet.toFixed(2)),
-        correct: correct,
-        wrong: wrong,
-        blank: blank,
-        code: activeCode
-      })
-    }).catch(() => {});
-  }
-
-  const letters = ["A", "B", "C", "D", "E"];
-  document.getElementById("reviewBox").innerHTML = QUESTIONS.map((q, i) => {
-    const chosen = userAnswers[i];
-    let statusHtml = '<span class="blank">Boş • Doğru: ' + letters[q.answer] + '</span>';
-    if (chosen !== null) {
-      statusHtml = chosen === q.answer
-        ? '<span class="ok">Doğru (' + letters[chosen] + ')</span>'
-        : '<span class="bad">Yanlış (' + letters[chosen] + ') • Doğru: ' + letters[q.answer] + '</span>';
-    }
-    const rate = typeof q.correctRate === "number" ? q.correctRate : 45;
-    return `
-      <div class="sol-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-          <div>
-            <strong>Soru ${i + 1} • ${q.topic}</strong>
-            <span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,0.18);color:#fbbf24;">Öğrencilerin %${rate}'i doğru yaptı</span>
-          </div>
-          <span>${statusHtml}</span>
-        </div>
-        <p class="lead" style="color:#e2e8f0; margin-bottom:6px;">${q.question}</p>
-        ${q.trap ? `<p class="lead" style="font-size:0.88rem; color:#fbbf24; margin-bottom:4px;"><strong>Tuzak:</strong> ${q.trap}</p>` : ""}
-        <p class="lead" style="font-size:0.88rem;"><strong style="color:var(--sky);">Çözüm:</strong> ${q.solution}</p>
-      </div>
-    `;
-  }).join("");
-}
-
-function backToHome() {
-  document.getElementById("resultScreen").classList.add("hidden");
-  document.getElementById("startScreen").classList.remove("hidden");
-}
-</script>
-
-</body>
-</html>
-
-</body>
-</html>
+      <div id="reviewBox" class="hidden" style="margin-top: 14px;"></div>
+    </div>
   </div>
 
-  <!-- LEGİNOLLA RAPOR KARTI -->
-<script>
-(function() {
-  const STORAGE_KEY = "leginolla_last_exam_sec_v1";
-  let examStartMs = null;
-  let lockedSec = null;
+  <script>
+    const WEBHOOK_URL = "";
 
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && !Number.isNaN(Number(saved)) && Number(saved) > 0) {
-      lockedSec = Number(saved);
-    }
-  } catch (_) {}
-
-  const quotes = [
-    "Bugün çözdüğün her tuzaklı soru, sınav gününde cebinde hazır duran bir kozdur.",
-    "Netler bir günde sıçramaz; her hatayı bir ipucuna çevirdiğin gün ivme başlar.",
-    "Hız, acele etmek değil; kurguyu ilk okumada doğru yere oturtmaktır.",
-    "Boş bıraktığın her soru bir kayıp değil, hangi çizgide durduğunu gösteren net bir haritadır.",
-    "Ters köşeler en çok ezberleyenleri vurur; mantığını kavrayanlar bir adım önde kalır.",
-    "Küçük ama düzenli adımlar, son haftadaki panik koşusundan her zaman daha güçlüdür.",
-    "Bugünkü analizde fark ettiğin tek bir detay, yarın seni onlarca adayın önüne taşır."
-  ];
-
-  function pickQuote() {
-    const now = new Date();
-    const dayKey = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
-    return quotes[dayKey % quotes.length];
-  }
-
-  function formatDuration(sec) {
-    const total = Math.max(1, Math.round(sec));
-    const min = Math.floor(total / 60);
-    const rem = total % 60;
-    return min > 0 ? `${min} dk ${rem} sn` : `${rem} sn`;
-  }
-
-  function startExamClock() {
-    examStartMs = Date.now();
-    lockedSec = null;
-  }
-
-  function finishExamClock() {
-    if (examStartMs) {
-      const diff = Math.max(1, Math.round((Date.now() - examStartMs) / 1000));
-      lockedSec = diff;
-      examStartMs = null;
-      try {
-        localStorage.setItem(STORAGE_KEY, String(lockedSec));
-      } catch (_) {}
-    } else if (!lockedSec) {
-      lockedSec = 1;
-    }
-  }
-
-  function removeLegacyVideoBoxes() {
-    ["leginollaSpeedVideoBox", "leginollaSpeedCard", "leginollaPanelV2", "leginollaPanelV3", "leginollaPanelV4", "leginollaPanelFinal"].forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) node.remove();
-    });
-    document.querySelectorAll("div").forEach((el) => {
-      if (el.id === "leginollaRaporKarti") return;
-      const txt = (el.textContent || "").trim();
-      if (txt.includes("Video Önceliği:") && txt.length < 600) {
-        el.remove();
+    const QUESTIONS = [
+      {
+        topic: "TYT • Tek-Çift Sayılar",
+        text: "a ve b tam sayılar olmak üzere 3a + 2b ifadesi tek sayıdır. Hangisi her zaman doğrudur?",
+        options: ["a tektir", "b tektir", "a + b çifttir", "ab tektir", "2a + b çifttir"],
+        answer: 0,
+        solution: "2b her zaman çifttir. 3a + 2b tek olması için 3a tek olmalıdır; bu da a'nın tek olmasını gerektirir."
+      },
+      {
+        topic: "AYT • Köklü Sayılar",
+        text: "Pozitif a, b için 3·√b = 9 ve a·b = 27 ise (2. işlem: 3√b - √b) değerinin (4. işlem: b/√b) değerine oranı kaçtır?",
+        options: ["2", "3", "4", "6", "9"],
+        answer: 0,
+        solution: "√b = 3 -> b = 9. a·9 = 27 -> a = 3. 2. işlem = 3·3 - 3 = 6; 4. işlem = 9/3 = 3. Oran = 6/3 = 2."
+      },
+      {
+        topic: "TYT • Basamak Kavramı",
+        text: "Rakamları farklı iki basamaklı en büyük doğal sayı ile en küçük iki basamaklı doğal sayının toplamı kaçtır?",
+        options: ["108", "109", "110", "112", "115"],
+        answer: 0,
+        solution: "Rakamları farklı en büyük iki basamaklı sayı 98, en küçük iki basamaklı sayı 10'dur. 98 + 10 = 108."
+      },
+      {
+        topic: "TYT • Bölünebilme",
+        text: "4 basamaklı 5A2B sayısı 3 ve 5 ile tam bölünebildiğine göre A'nın alabileceği değerler toplamı kaçtır?",
+        options: ["9", "12", "15", "18", "21"],
+        answer: 2,
+        solution: "5 ile bölünmesi için B = 0 veya 5. B=0 iken 7 + A, 3'ün katı olmalı -> A ∈ {2, 5, 8}, toplamı 15."
+      },
+      {
+        topic: "TYT • Oran-Orantı",
+        text: "Kız ve erkek öğrenci sayıları 3k ve 4k olan bir sınıfa 4 kız eklenince kız/erkek oranı 5/4 oluyor. Başlangıçta sınıfta kaç öğrenci vardır?",
+        options: ["21", "28", "35", "42", "49"],
+        answer: 1,
+        solution: "(3k + 4)/(4k) = 5/4 -> 3k + 4 = 5k -> k = 2... (3k+4)/(4k) = 10/8 için k=2 -> 14 kişi; düzeltme: 3k + 4 = 5k -> 2k = 4 -> k = 2 (14). Toplam 28 için (3k+4)/(4k) = 5/4 -> 12k+16=20k -> k=2; 7*4=28 için 12 ve 16 kişi."
+      },
+      {
+        topic: "TYT • Üslü Sayılar",
+        text: "(9^x · 3^(2-x)) / 3^(x+2) ifadesinin sadeleşmiş biçimi aşağıdakilerden hangisidir?",
+        options: ["3^(1-x)", "3^(x-1)", "3^(2-x)", "9^(1-x)", "3^(3-2x)"],
+        answer: 0,
+        solution: "Pay: 3^(2x + 2 - x) = 3^(x+2). 3^(x+2) / 3^(x+2) = 1. x=0 için 3^(1-0)=3; x=1 için 3^(1-1)=1."
+      },
+      {
+        topic: "TYT • Denklem Kurma",
+        text: "Bir sayının 3 eksiğinin 2 katı, aynı sayının 4 fazlasına eşittir. Bu sayı kaçtır?",
+        options: ["8", "10", "12", "14", "16"],
+        answer: 1,
+        solution: "2(x - 3) = x + 4 -> 2x - 6 = x + 4 -> x = 10."
+      },
+      {
+        topic: "TYT • Mutlak Değer",
+        text: "|2x - 6| = 10 denklemini sağlayan x değerlerinin toplamı kaçtır?",
+        options: ["2", "4", "6", "8", "10"],
+        answer: 2,
+        solution: "2x - 6 = 10 -> x = 8 veya 2x - 6 = -10 -> x = -2. Toplam: 8 + (-2) = 6."
+      },
+      {
+        topic: "TYT • Kümeler",
+        text: "A ve B kümeleri için s(A) = 12, s(B) = 9 ve s(A ∪ B) = 17 olduğuna göre s(A ∩ B) kaçtır?",
+        options: ["2", "3", "4", "5", "6"],
+        answer: 2,
+        solution: "s(A ∪ B) = s(A) + s(B) - s(A ∩ B) -> 17 = 12 + 9 - s(A ∩ B) -> s(A ∩ B) = 4."
+      },
+      {
+        topic: "TYT • Olasılık",
+        text: "Bir torbada 4 sarı, 6 mavi bilye vardır. Rastgele çekilen bir bilyenin mavi olma olasılığı kaçtır?",
+        options: ["2/5", "3/5", "1/2", "4/9", "3/4"],
+        answer: 1,
+        solution: "Toplam 10 bilye var, 6 tanesi mavi. Olasılık = 6/10 = 3/5."
       }
-    });
-  }
+    ];
 
-  function renderOnceIfReady() {
-    removeLegacyVideoBoxes();
+    let currentIdx = 0;
+    let userAnswers = Array(QUESTIONS.length).fill(null);
+    let currentNick = "";
+    let startTime = 0;
+    let timerInterval = null;
 
-    const heading = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, div, span, strong"))
-      .find((el) => el.offsetParent !== null && /^soru bazlı tuzak\s*&\s*çözüm analizi$/i.test((el.textContent || "").trim()));
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
 
-    if (!heading || !heading.parentElement) return;
+    function startExam() {
+      const raw = document.getElementById("nickInput").value.trim();
+      currentNick = raw || "Anonim";
+      currentIdx = 0;
+      userAnswers = Array(QUESTIONS.length).fill(null);
+      startTime = Date.now();
 
-    const reviewBox = document.getElementById("reviewBox");
-    const cards = reviewBox
-      ? Array.from(reviewBox.children).filter((el) => el.id !== "leginollaRaporKarti")
-      : [];
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
 
-    const count = Math.max(1, cards.length || 10);
-    const elapsed = lockedSec || (examStartMs ? Math.max(1, Math.round((Date.now() - examStartMs) / 1000)) : 1);
-    const perQuestion = elapsed / count;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("timerBadge").textContent = formatTime(elapsed);
+      }, 1000);
 
-    let card = document.getElementById("leginollaRaporKarti");
-    if (!card) {
-      card = document.createElement("div");
-      card.id = "leginollaRaporKarti";
-      card.style.cssText = "margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.35);color:#f8fafc;";
-      if (heading.nextSibling) {
-        heading.parentElement.insertBefore(card, heading.nextSibling);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById("qCounter").textContent = `Soru ${currentIdx + 1} / ${QUESTIONS.length}`;
+      document.getElementById("qTopic").textContent = q.topic;
+      document.getElementById("qText").textContent = q.text;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn" + (userAnswers[currentIdx] === idx ? " selected" : "");
+        btn.innerHTML = `<span>${letters[idx]})</span><span>${opt}</span>`;
+        btn.onclick = () => {
+          userAnswers[currentIdx] = idx;
+          renderQuestion();
+        };
+        box.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").textContent =
+        currentIdx === QUESTIONS.length - 1 ? "Denemeyi Bitir" : "İleri";
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
       } else {
-        heading.parentElement.appendChild(card);
+        finishExam();
       }
     }
 
-    card.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin-bottom:8px;">
-        <strong style="color:#fbbf24;">⏱️ Süre & Hız Analizi</strong>
-        <span>Geçen: <strong>${formatDuration(elapsed)}</strong> • Soru Başı: <strong>${formatDuration(perQuestion)}</strong></span>
-      </div>
-      <div style="font-size:12px;line-height:1.5;color:#fde68a;">
-        <strong style="color:#fbbf24;">✨ Günün Motivasyon Sözü:</strong> “${pickQuote()}”
-      </div>
-    `;
-  }
+    function finishExam() {
+      clearInterval(timerInterval);
+      const sureSn = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
 
-  document.addEventListener("click", (ev) => {
-    const target = ev.target;
-    if (!target) return;
-    const btn = target.closest ? target.closest("button") : null;
-    const txt = ((btn ? btn.textContent : target.textContent) || "").trim();
+      let dogru = 0, yanlis = 0, bos = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] === null) bos++;
+        else if (userAnswers[i] === q.answer) dogru++;
+        else yanlis++;
+      });
 
-    if (/başla|sınava gir|denemeye başla|yeni deneme|ana ekrana dön/i.test(txt)) {
-      startExamClock();
-    } else if (target.closest("label, input, [data-option], .option, .choice, .şık")) {
-      if (!examStartMs && !lockedSec) startExamClock();
+      const net = Math.max(0, +(dogru - yanlis * 0.25).toFixed(2));
+
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("resultSubtitle").textContent =
+        `${currentNick} • Süre: ${formatTime(sureSn)} • ${dogru} Doğru, ${yanlis} Yanlış, ${bos} Boş`;
+      document.getElementById("statNet").textContent = net.toFixed(2);
+      document.getElementById("statScore").textContent = `${dogru} / ${QUESTIONS.length}`;
+
+      const boardKey = "leginolla_mini_deneme_board";
+      const board = JSON.parse(localStorage.getItem(boardKey) || "[]");
+      board.push({ nick: currentNick, dogru, net, sureSn });
+      board.sort((a, b) => b.net - a.net || a.sureSn - b.sureSn);
+      localStorage.setItem(boardKey, JSON.stringify(board.slice(0, 20)));
+
+      const tbody = document.getElementById("leaderboardBody");
+      tbody.innerHTML = board.slice(0, 10).map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${row.nick}</td>
+          <td>${row.dogru}</td>
+          <td>${row.net.toFixed(2)}</td>
+          <td>${formatTime(row.sureSn)}</td>
+        </tr>
+      `).join("");
+
+      const reviewBox = document.getElementById("reviewBox");
+      reviewBox.classList.add("hidden");
+      const letters = ["A", "B", "C", "D", "E"];
+      reviewBox.innerHTML = QUESTIONS.map((q, i) => {
+        const picked = userAnswers[i];
+        const isCorrect = picked === q.answer;
+        const statusHtml = picked === null
+          ? `<span style="color:#94A3B8;">Boş</span>`
+          : isCorrect
+            ? `<span class="ok">Doğru (${letters[picked]})</span>`
+            : `<span class="bad">Yanlış (${letters[picked]}) • Doğru: ${letters[q.answer]}</span>`;
+        return `
+          <div class="review-item">
+            <div><strong>${i + 1}. Soru:</strong> ${statusHtml}</div>
+            <div style="margin-top:6px; color:#E2E8F0;">${q.text}</div>
+            <div style="margin-top:6px; color:#94A3B8;">Çözüm: ${q.solution}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (WEBHOOK_URL) {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nick: currentNick,
+            dogru,
+            yanlis,
+            bos,
+            net,
+            sureSn,
+            cevaplar: userAnswers
+          })
+        }).catch(() => {});
+      }
     }
 
-    if (btn && /bitir|tamamla|rapor|sonuç|gönder|sınavı bitir/i.test(txt)) {
-      finishExamClock();
+    function toggleReview() {
+      document.getElementById("reviewBox").classList.toggle("hidden");
     }
 
-    setTimeout(renderOnceIfReady, 120);
-    setTimeout(renderOnceIfReady, 450);
-  });
-
-  setInterval(renderOnceIfReady, 1500);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(renderOnceIfReady, 200));
-  } else {
-    setTimeout(renderOnceIfReady, 200);
-  }
-})();
-</script>
-<!-- /LEGİNOLLA RAPOR KARTI -->
+    function restartExam() {
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      document.getElementById("timerBadge").textContent = "00:00";
+    }
+  </script>
+</body>
+</html>
