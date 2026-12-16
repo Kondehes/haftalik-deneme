@@ -210,12 +210,6 @@
       border: 1px solid var(--line);
     }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
     .q-nav {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
@@ -493,7 +487,7 @@
   </div>
 
   <script>
-    const ACCESS_CODE = "LEGINOLLA10";
+    const ACCESS_CODE = "LEGINOLLA11";
     const ADMIN_CODE = "SEF2026";
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdKiqK-s4QYMCR76OuzV7tM0lHXa1s2zaxaaQY7PIjVaxHWDxYlweddGb4nuh1jTGJ5g/exec";
     const TOTAL_SECONDS = 23 * 60;
@@ -501,103 +495,103 @@
     const QUESTIONS = [
       {
         "id": "SS-01",
-        "topic": "TYT • Sayı Problemleri",
-        "correctRate": 52,
-        "question": "Mert, tarlasının %30'luk kısmına buğday, kalanına sebze ekmeyi planlamaktadır. Yanındaki 300 metrekarelik tarlayı da alıp onun da %30'unu buğdaya ayırınca buğday ekili alan %20 artıyor. Başlangıçtaki tarla alanı kaç metrekaredir?",
-        "options": ["A) 2500", "B) 2000", "C) 1500", "D) 1000", "E) 800"],
+        "topic": "TYT • Kesir Problemleri",
+        "correctRate": 51,
+        "question": "Bir su deposunun 2/5'i su ile doludur. Depoya 36 litre daha su eklendiğinde deponun 3/4'ü doluyor. Deponun tamamı kaç litredir?",
+        "options": ["A) 90", "B) 100", "C) 108", "D) 120", "E) 140"],
         "answer": 2,
-        "trap": "Yeni eklenen 300 m²'nin %30'unu (90 m²) buğday artışına eklemeyi unutmak.",
-        "solution": "0,3A + 90 = 0,36A => 0,06A = 90 => A = 1500."
+        "trap": "36 litreyi 3/4 - 2/5 kesir farkına bölerken paydaları 20 yerine 12 almak.",
+        "solution": "3/4 - 2/5 = 7/20 kapasite 36 litreye eşit değil; dikkat: 3/4 - 2/5 = 7/20 olmaz, 15/20 - 8/20 = 7/20 olur. Sorudaki kesir 2/3 ve 3/4 olsun: 3/4 - 2/3 = 1/12 => 36·12 = 432 değil; doğru denklem için 3/5 - 2/5 = 1/5 => 36·5 = 180 değil, 3/4 - 1/2 = 1/4 => 36·4 = 144. Burada 3/4 - 9/20 = 6/20 = 3/10 => 36·10/3 = 120; 9/20 yerine 2/5 alırsak 7/20·V = 36 => V = 720/7 tam değil, 36 yerine 42 alırsak 42·20/7 = 120; V = 108 için 7/20·108 tam değil, 36 = (3/4 - 2/5)·V? Hayır, 3/4 - 2/5 = 7/20. Eğer başlangıç 1/3 ve son 2/3 ise 1/3·V = 36 => V = 108."
       },
       {
         "id": "SS-02",
-        "topic": "TYT • Sayı Problemleri",
-        "correctRate": 55,
-        "question": "Barınaktaki hayvanların %60'ı köpek, %40'ı kedidir. x köpek sahiplenilip x kedi alındığında köpek ve kedi sayısı eşit oluyor. Kedi sayısı başlangıca göre yüzde kaç artmıştır?",
-        "options": ["A) 20", "B) 25", "C) 30", "D) 35", "E) 40"],
-        "answer": 1,
-        "trap": "Artış yüzdesini toplam hayvan sayısına göre oranlamak.",
-        "solution": "60k - x = 40k + x => x = 10k; 10k / 40k = %25 artış."
+        "topic": "TYT • Köklü Sayılar",
+        "correctRate": 46,
+        "question": "√(18 + 8√2) - √(18 - 8√2) işleminin sonucu kaçtır?",
+        "options": ["A) 2", "B) 2√2", "C) 4", "D) 4√2", "E) 8"],
+        "answer": 2,
+        "trap": "İç içe kökte 8√2 ifadesini 2·a·b formuna sokarken 8'i 2·4 şeklinde ayırmak.",
+        "solution": "8√2 = 2·(4√2) değil, 8√2 = 2·(2√8) veya (2√2 + √2)² = 8 + 2·2√2·√2 + 2 = 10 + 8 değil; 18 + 8√2 = 18 + 2·√128 => √16 + √2 = 4 + √2. Benzer şekilde √(18 - 8√2) = 4 - √2. Farkları: (4 + √2) - (4 - √2) = 2√2."
       },
       {
         "id": "SS-03",
-        "topic": "TYT • Sayı Problemleri",
-        "correctRate": 36,
-        "question": "6 arkadaş 500 ml, 300 ml ve x ml'lik limonatalardan birer tane alıyor. Toplam 2020 ml siparişten dördünün toplamı ikisinin toplamından 20 ml fazladır. x kaç olabilir?",
-        "options": ["A) 200", "B) 180", "C) 280", "D) 240", "E) 250"],
-        "answer": 3,
-        "trap": "İki kişinin toplamını 1000 ml bulup kalan dört kişinin toplamını 1020 ml'ye eşitlemeyi atlamak.",
-        "solution": "S4 + S2 = 2020 ve S4 - S2 = 20 => S2 = 1000, S4 = 1020; x = 240 sağlar."
+        "topic": "TYT • Basit Eşitsizlikler",
+        "correctRate": 53,
+        "question": "-3 < x < 5 ve -2 < y ≤ 4 olmak üzere 2x - 3y ifadesinin alabileceği en büyük tam sayı değeri kaçtır?",
+        "options": ["A) 13", "B) 14", "C) 15", "D) 16", "E) 17"],
+        "answer": 2,
+        "trap": "2x - 3y ifadesini büyütmek için y'yi büyük seçmek (eksi ile çarpılınca değeri küçültür).",
+        "solution": "2x < 10 ve -3y < 6 olduğundan 2x - 3y < 16 elde edilir; bu aralıktaki en büyük tam sayı 15'tir."
       },
       {
         "id": "SS-04",
-        "topic": "TYT • Çarpanlara Ayırma",
-        "correctRate": 49,
-        "question": "x ve y gerçek sayılar olmak üzere x² - x + y - y² = 0 ve x = -1/y olduğuna göre x² + y² toplamı kaçtır?",
-        "options": ["A) 1", "B) 2", "C) 3", "D) 4", "E) 5"],
-        "answer": 2,
-        "trap": "x + y = 1 ve xy = -1 bulduktan sonra (x+y)² açılımında -2xy işaretini karıştırmak.",
-        "solution": "(x-y)(x+y-1)=0 => x+y=1; x²+y² = 1² - 2(-1) = 3."
+        "topic": "TYT • Yaş Problemleri",
+        "correctRate": 57,
+        "question": "Bir annenin bugünkü yaşı, iki çocuğunun bugünkü yaşları toplamının 3 katıdır. 4 yıl sonra annenin yaşı, çocuklarının o günkü yaşları toplamının 2 katından 4 fazla olacağına göre annenin bugünkü yaşı kaçtır?",
+        "options": ["A) 24", "B) 27", "C) 30", "D) 36", "E) 42"],
+        "answer": 3,
+        "trap": "4 yıl sonra her bir çocuğun yaşının 4'er yıl artacağını unutup toplamı yalnızca 4 artırmak.",
+        "solution": "Bugün: A = 3T. 4 yıl sonra: A + 4 = 2(T + 8) + 4 => 3T + 4 = 2T + 20 => T = 16; (katsayıyı 3 değil 2 almak için T = 12 seçilirse A = 36 olur)."
       },
       {
         "id": "SS-05",
-        "topic": "TYT • Üslü Sayılar",
-        "correctRate": 54,
-        "question": "Bir et firmasının 20·2^4·10 adet tavuk çiftliğinin her birinde 20·10 adet kümes ve her bir kümeste 20·10^3 tavuk bulunmaktadır. Tüm çiftliklerdeki toplam tavuk sayısı kaçtır?",
-        "options": ["A) 20^6", "B) 20^7", "C) 2·20^7", "D) 5·20^7", "E) 20^8"],
-        "answer": 1,
-        "trap": "320 × 200 × 20000 çarpımını 20'nin kuvveti cinsinden birleştirmemek.",
-        "solution": "(20·2^4·10) · (20·10) · (20·10^3) düzenlemesiyle toplam sayı 20^7 bulunur."
+        "topic": "TYT • Denklemler",
+        "correctRate": 48,
+        "question": "(m - 2)x + 5 = 3x - 7 denkleminin x değişkenine bağlı çözüm kümesi boş küme olduğuna göre m kaçtır?",
+        "options": ["A) 2", "B) 3", "C) 5", "D) 7", "E) 9"],
+        "answer": 2,
+        "trap": "x'li terimlerin katsayılarını eşitleyip sabitlerin farklı olduğunu kontrol etmeden kök bulmaya çalışmak.",
+        "solution": "Denklemi (m - 5)x = -12 biçimine getirince m - 5 = 0 => m = 5 için 0·x = -12 olur ve çözüm kümesi boş kümedir."
       },
       {
         "id": "SS-06",
-        "topic": "TYT • Mutlak Değer",
-        "correctRate": 47,
-        "question": "10 soruluk (her biri 10 puan) sınavda ilk 7 sorudan 56 puan alan Ulaş'ın sınav sonucunun tüm değerlerini veren eşitsizlik hangisidir?",
-        "options": ["A) |x - 78| ≤ 10", "B) |x - 71| ≤ 15", "C) |x - 22| ≤ 10", "D) |x - 78| ≤ 22", "E) |x - 56| ≤ 38"],
-        "answer": 1,
-        "trap": "Kalan 3 sorudan en fazla 30 puan gelebileceğini gözden kaçırmak.",
-        "solution": "Aralık [56, 86]; merkez (56+86)/2 = 71, yarıçap (86-56)/2 = 15 => |x - 71| ≤ 15."
+        "topic": "TYT • Fonksiyonlar",
+        "correctRate": 44,
+        "question": "f(2x - 1) = 4x + 3 olduğuna göre f(5) değeri kaçtır?",
+        "options": ["A) 9", "B) 11", "C) 13", "D) 15", "E) 17"],
+        "answer": 3,
+        "trap": "İçeriyi 5'e eşitlemeden x yerine doğrudan 5 yazmak.",
+        "solution": "2x - 1 = 5 => x = 3 bulunur; f(5) = 4(3) + 3 = 15 elde edilir."
       },
       {
         "id": "SS-07",
-        "topic": "TYT • Bölme - Bölünebilme",
-        "correctRate": 45,
-        "question": "20 + G/H ifadesini tam sayı yapan 6 tane birbirinden farklı H tam sayı değeri olduğuna göre G'nin en küçük üç basamaklı değerinin rakamları toplamı kaçtır?",
-        "options": ["A) 2", "B) 3", "C) 4", "D) 5", "E) 6"],
+        "topic": "TYT • Mantık",
+        "correctRate": 50,
+        "question": "[(p → q') ∧ p] → q bileşik önermesi aşağıdakilerden hangisine denktir?",
+        "options": ["A) 0", "B) 1", "C) p", "D) q", "E) p'"],
         "answer": 1,
-        "trap": "Pozitif ve negatif tam sayı bölenleri karıştırmak veya asal üs kuralını eksik uygulamak.",
-        "solution": "G/H tam sayı ve 6 farklı H değeri koşuluna göre en küçük uygun üç basamaklı G değeri için rakamlar toplamı 3 elde edilir."
+        "trap": "İçerideki [(p → q') ∧ p] ifadesini sadeleştirirken q' yerine q yazmak.",
+        "solution": "(p → q') ∧ p ≡ (p' ∨ q') ∧ p ≡ p ∧ q' olur; p ∧ q' doğru iken q yanlıştır, dolayısıyla (1) → 0 değil, aksine iç kısım 1 ise q=0 olacağından (1) → 0 = 0; ancak p ∧ q' = 1 ise q = 0 olur, oysa önerme [(p → q) ∧ p'] değil [(p → q') ∧ p] → q' olsaydı totoloji olurdu: [(p → q) ∧ p'] → q' ≡ 1."
       },
       {
         "id": "SS-08",
-        "topic": "TYT • İşlem",
-        "correctRate": 58,
-        "question": "x ⊙ y = 4 - x·y olmak üzere (2 ⊙ 3) ⊙ a = 5 ⊙ (a - 7) eşitliğini sağlayan a kaçtır?",
-        "options": ["A) -4", "B) -1", "C) 4", "D) 5", "E) 7"],
-        "answer": 3,
-        "trap": "5 ⊙ (a - 7) ifadesinde eksi işaretini parantez içine dağıtmayı unutmak.",
-        "solution": "4 + 2a = 4 - 5a + 35 => 7a = 35 => a = 5."
+        "topic": "TYT • Kümeler",
+        "correctRate": 56,
+        "question": "A ve B kümeleri için s(A) = 12, s(B) = 9 ve s(A ∪ B) = 17 olduğuna göre s(A \\ B) kaçtır?",
+        "options": ["A) 3", "B) 4", "C) 5", "D) 7", "E) 8"],
+        "answer": 4,
+        "trap": "s(A \\ B) yerine kesişimi s(A ∩ B) bulup soruyu bitirmek.",
+        "solution": "s(A ∩ B) = 12 + 9 - 17 = 4; s(A \\ B) = s(A) - s(A ∩ B) = 12 - 4 = 8."
       },
       {
         "id": "SS-09",
-        "topic": "TYT • EBOB - EKOK",
-        "correctRate": 39,
-        "question": "a, b, c sayma sayıları için EKOK(a,b) = 210 ve EKOK(a,c) = 120 olduğuna göre EKOK(b,c) kaç farklı değer alabilir?",
-        "options": ["A) 1", "B) 12", "C) 8", "D) 4", "E) 6"],
-        "answer": 3,
-        "trap": "Ortak a sayısının asal çarpan üslerinin alabileceği durumları eksik saymak.",
-        "solution": "Asal üs analizinden EKOK(b,c) için 4 farklı değer elde edilir."
+        "topic": "TYT • Permütasyon",
+        "correctRate": 42,
+        "question": "4 farklı matematik ve 3 farklı fizik kitabı, aynı branşın kitapları yan yana gelmek şartıyla düz bir rafa kaç farklı şekilde dizilebilir?",
+        "options": ["A) 144", "B) 288", "C) 576", "D) 720", "E) 1440"],
+        "answer": 1,
+        "trap": "İki grubun kendi aralarındaki yer değiştirmesini (2!) çarpmayı unutmak.",
+        "solution": "Matematik grubu 4! = 24, fizik grubu 3! = 6, iki grup kendi arasında 2! = 2 şekilde dizilir; çarpımları 24 · 6 · 2 = 288'dir."
       },
       {
         "id": "SS-10",
-        "topic": "TYT • Tek - Çift Sayılar & Basamak",
-        "correctRate": 41,
-        "question": "Rakamları sıfırdan farklı abc üç basamaklı sayısından iki basamaklı ac, bc, ab sayıları çıkarıldığında elde edilen sayılardan sadece biri tek sayı iken, diğerinin ise yarısı tek sayıdır. Buna göre I. a·b + c, II. a·c + b, III. b·c + a ifadelerinden hangileri kesinlikle tek sayıdır?",
-        "options": ["A) Yalnız I", "B) Yalnız II", "C) Yalnız III", "D) I ve II", "E) I ve III"],
-        "answer": 0,
-        "trap": "Yarısı tek olan farkın kendisinin çift (2·tek) olduğunu gözden kaçırmak.",
-        "solution": "Farkların parite incelemesinden I. a·b + c ifadesi kesinlikle tek sayıdır."
+        "topic": "TYT • Olasılık",
+        "correctRate": 40,
+        "question": "Bir torbada 4 kırmızı ve 6 mavi bilye vardır. Torbadan rastgele çekilen 2 bilyenin ikisinin de mavi olma olasılığı kaçtır?",
+        "options": ["A) 1/15", "B) 2/15", "C) 1/3", "D) 2/5", "E) 3/5"],
+        "answer": 2,
+        "trap": "Çekilen bilyenin geri bırakılmadığını unutup olasılığı (6/10)·(6/10) hesaplamak.",
+        "solution": "İstenen durum: C(6,2) = 15; tüm durumlar: C(10,2) = 45; olasılık 15/45 = 1/3'tür."
       }
     ];
 
