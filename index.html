@@ -435,7 +435,7 @@
     <section class="card" id="startScreen">
       <h1>Haftalık Mini Matematik Denemesi</h1>
       <p class="lead">
-        Deneme erişim penceresi Türkiye saatiyle <strong>18:00 – 22:00</strong> arasındadır. Süre 23 dakikadır; erişim kapandıktan sonra rumuzunu yazarak kendi sonucunu ve sıralamanı görebilirsin.
+        Deneme erişim penceresi Türkiye saatiyle <strong>Cumartesi 12:00 – 22:00</strong> arasındadır. Süre 23 dakikadır; erişim kapandıktan sonra rumuzunu yazarak kendi sonucunu ve sıralamanı görebilirsin.
       </p>
 
       <div class="window-banner" id="windowBanner">
@@ -547,8 +547,8 @@
     const ADMIN_CODE = "SEF2026";
     const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwFcDxAEpYokf9vAnNRCdi53yH3BF12XppKUU2bdFPIJQ2ELLE-G6mOd7XR9pnuVyJs1A/exec";
     const TOTAL_SECONDS = 23 * 60;
-    const WINDOW_START_HOUR = 18; // 18:00 İstanbul
-    const WINDOW_END_HOUR = 22;   // 22:00 İstanbul
+    const WINDOW_START_HOUR = 12; // Cumartesi 12:00 Istanbul
+    const WINDOW_END_HOUR = 22;   // Cumartesi 22:00 Istanbul
 
     const QUESTIONS = [
       {
@@ -675,22 +675,23 @@
       const now = new Date();
       const parts = new Intl.DateTimeFormat("tr-TR", {
         timeZone: "Europe/Istanbul",
+        weekday: "short",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
       }).formatToParts(now);
 
+      const wdRaw = (parts.find(p => p.type === "weekday")?.value || "").toLowerCase();
+      const isSaturday = wdRaw.startsWith("cmt") || wdRaw.startsWith("cumartesi") || wdRaw.startsWith("sat");
       const hour = Number(parts.find(p => p.type === "hour")?.value || 0);
       const minute = Number(parts.find(p => p.type === "minute")?.value || 0);
       const formatted = String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
-      return { hour, minute, formatted };
+      return { isSaturday, hour, minute, formatted };
     }
 
     function isExamWindowOpen() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("test") === "1") return true;
-      const { hour } = getIstanbulParts();
-      return hour >= WINDOW_START_HOUR && hour < WINDOW_END_HOUR;
+      const { isSaturday, hour } = getIstanbulParts();
+      return isSaturday && hour >= WINDOW_START_HOUR && hour < WINDOW_END_HOUR;
     }
 
     function syncWindowUI() {
@@ -706,14 +707,14 @@
       if (open) {
         if (bannerEl) {
           bannerEl.className = "window-banner open";
-          bannerEl.textContent = "Erişim penceresi açık (18:00 – 22:00 İstanbul). Rumuz ve deneme şifrenle sınava başlayabilirsin.";
+          bannerEl.textContent = "Erişim penceresi açık (Cumartesi 12:00 – 22:00 İstanbul). Rumuz ve deneme şifrenle sınava başlayabilirsin.";
         }
         if (loginBox) loginBox.classList.remove("hidden");
         if (lookupBox) lookupBox.classList.add("hidden");
       } else {
         if (bannerEl) {
           bannerEl.className = "window-banner closed";
-          bannerEl.textContent = "18:00 – 22:00 deneme penceresi dışında sonuç sorgulama modu aktif. Rumuzunu yazarak sonucunu ve sıralamanı görebilirsin.";
+          bannerEl.textContent = "Cumartesi 12:00 – 22:00 deneme penceresi dışında sonuç sorgulama modu aktif. Rumuzunu yazarak sonucunu ve sıralamanı görebilirsin.";
         }
         if (loginBox) loginBox.classList.add("hidden");
         if (lookupBox) lookupBox.classList.remove("hidden");
@@ -791,7 +792,7 @@
       const enteredCode = (codeInput ? codeInput.value : "").trim().toUpperCase();
 
       if (!isExamWindowOpen() && enteredCode !== ADMIN_CODE) {
-        if (authMsg) authMsg.textContent = "Deneme girişleri yalnızca 18:00 – 22:00 (İstanbul) saatleri arasında açıktır.";
+        if (authMsg) authMsg.textContent = "Deneme girişleri yalnızca Cumartesi 12:00 – 22:00 (İstanbul) saatleri arasında açıktır.";
         syncWindowUI();
         return;
       }
@@ -1005,7 +1006,7 @@
       const rankBox = document.getElementById("rankBox");
       if (rankBox) {
         rankBox.classList.remove("hidden");
-        rankBox.textContent = "Kaydın alındı! Erişim penceresi (18:00 – 22:00) kapandıktan sonra giriş ekranından rumuzunu yazarak sıralamanı ve sonucunu görebilirsin.";
+        rankBox.textContent = "Kaydın alındı! Erişim penceresi (Cumartesi 12:00 – 22:00) kapandıktan sonra giriş ekranından rumuzunu yazarak sıralamanı ve sonucunu görebilirsin.";
       }
 
       document.getElementById("resultTitle").textContent = rawNet.toFixed(2) + " Net";
